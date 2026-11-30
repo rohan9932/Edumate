@@ -1,12 +1,5 @@
-import { StubScreen } from '@/components/common/StubScreen';
+import { QuickTaskForm } from '@/components/quick-add/QuickTaskForm';
 
 export default function QuickAddTaskRoute() {
-  return (
-    <StubScreen
-      variant="secondary"
-      title="New Task"
-      chunk="QAD-01"
-      description="Quick-add task creation form."
-    />
-  );
+  return <QuickTaskForm />;
 }

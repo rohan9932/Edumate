@@ -5,7 +5,7 @@ import { ScrollView, View } from 'react-native';
 
 import { ConfirmModal } from '@/components/common/ConfirmModal';
 import { EmptyState } from '@/components/common/EmptyState';
-import { FloatingAddButton } from '@/components/common/FloatingAddButton';
+import { QuickAddMenu } from '@/components/common/QuickAddMenu';
 import { CourseCard } from '@/components/courses/CourseCard';
 import {
   CourseFormModal,
@@ -198,7 +198,7 @@ export function CoursesScreen() {
         </ScrollView>
       )}
 
-      <FloatingAddButton onPress={handleAddPress} accessibilityLabel="Add course" />
+      <QuickAddMenu />
 
       <SemesterPromptModal
         open={semesterPromptOpen}

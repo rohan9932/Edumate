@@ -62,7 +62,7 @@
 ### Quick Add (`quick-add`)
 | Status | ID | Title | Wave | Depends | Chunk file | Owner | Started | Finished |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| [~] | `QAD-01` | Quick-add floating menu and Task/Topic/Exam forms | 6 | `TSK-01`, `CRS-02` | [QAD-01-quick-add.md](file:///home/rohan/Documents/Edumate/docs/plan/quick-add/QAD-01-quick-add.md) | Rohan / Antigravity | 2026-12-01 | |
+| [x] | `QAD-01` | Quick-add floating menu and Task/Topic/Exam forms | 6 | `TSK-01`, `CRS-02` | [QAD-01-quick-add.md](file:///home/rohan/Documents/Edumate/docs/plan/quick-add/QAD-01-quick-add.md) | Rohan / Antigravity | 2026-12-01 | 2026-12-01 |
 
 ### Dashboard (`dashboard`)
 | Status | ID | Title | Wave | Depends | Chunk file | Owner | Started | Finished |
@@ -105,6 +105,7 @@
 | 2026-11-30 | `NTF-01` | Rohan | Antigravity | Replaced `notifications.ts` stub with `src/services/notifications/` (`channels.ts` for 5 Android 8+ channels, `permissions.ts` for in-context & Android 14+ exact-alarm checks, `scheduler.ts` wrapper, and `index.ts`). | `npm run check` passed 0 errors; physical phone check pending manual test. | `feat/NTF-01-notifications-base` |
 | 2026-11-30 | `NTF-02` | Rohan | Antigravity | Implemented pure 14-day/60-cap notification planner (`src/lib/notifications.ts`) + unit tests, `src/db/repositories/notifications.ts`, `reconcile.ts` wired into `_layout.tsx`, `useNotifications`, `NotificationsScreen`, and `src/app/notifications.tsx`. | `npm run check` passed 0 errors; physical phone check pending manual test. | `feat/NTF-02-notifications-reconcile-and-history` |
 | 2026-11-30 | `POM-01` | Rohan | Antigravity | Implemented pure Pomodoro state/restore math (`src/lib/pomodoro.ts`) + unit tests, `src/db/repositories/pomodoro.ts`, `usePomodoro` hook with OS alert schedule/cancel, `PomodoroScreen` with shrinking SVG progress ring around centered countdown, and `(tabs)/pomodoro.tsx`. | `npm run check` passed 0 errors; physical phone check pending manual test. | `feat/POM-01-pomodoro` |
+| 2026-12-01 | `QAD-01` | Rohan | Antigravity | Implemented `useQuickAdd` hook, shared `QuickAddMenu` wired into `TasksScreen` and `CoursesScreen`, `QuickCoursePicker`, full-screen `QuickTaskForm`, `QuickTopicForm`, `QuickExamForm`, and `src/app/quick-add/*` routes. | `npm run check` passed 0 errors; physical phone check pending manual test. | `feat/QAD-01-quick-add` |
 
 ---
 
