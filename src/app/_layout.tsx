@@ -10,9 +10,13 @@ import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import * as SystemUI from 'expo-system-ui';
 import * as React from 'react';
+import { View } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
+import { ToastProvider } from '@/components/common/Toast';
+import { Text } from '@/components/ui/text';
+import { DbProvider, useDbStatus } from '@/db/DbProvider';
 import { SwipeLockProvider } from '@/hooks/useSwipeLock';
 import { ThemePreferenceProvider, useThemePreference } from '@/hooks/useThemePreference';
 
@@ -20,24 +24,39 @@ SplashScreen.preventAutoHideAsync();
 
 function RootNavigator() {
   const { navTheme, resolvedTheme } = useThemePreference();
+  const { isReady: dbReady, error: dbError } = useDbStatus();
   const [fontsLoaded, fontError] = useFonts({
     Geist_400Regular,
     Geist_500Medium,
     Geist_600SemiBold,
   });
 
+  const fontsReady = fontsLoaded || Boolean(fontError);
+  const bootReady = fontsReady && (dbReady || Boolean(dbError));
+
   React.useEffect(() => {
     SystemUI.setBackgroundColorAsync(resolvedTheme === 'dark' ? '#0a0a0a' : '#ffffff');
   }, [resolvedTheme]);
 
   React.useEffect(() => {
-    if (fontsLoaded || fontError) {
+    if (bootReady) {
       SplashScreen.hideAsync();
     }
-  }, [fontsLoaded, fontError]);
+  }, [bootReady]);
 
-  if (!fontsLoaded && !fontError) {
+  if (!bootReady) {
     return null;
+  }
+
+  if (dbError) {
+    return (
+      <View className="flex-1 items-center justify-center bg-background px-6">
+        <Text className="font-semibold text-base text-destructive">Database Initialization Failed</Text>
+        <Text variant="muted" className="mt-2 text-center text-xs">
+          {dbError.message}
+        </Text>
+      </View>
+    );
   }
 
   return (
@@ -51,16 +70,20 @@ function RootNavigator() {
   );
 }
 
-/** Root layout hosting gesture, safe-area, theme, swipe-lock, and navigation providers. */
+/** Root layout gating splash screen on fonts, theme, and SQLite migrations. */
 export default function RootLayout() {
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
       <SafeAreaProvider>
-        <ThemePreferenceProvider>
-          <SwipeLockProvider>
-            <RootNavigator />
-          </SwipeLockProvider>
-        </ThemePreferenceProvider>
+        <DbProvider>
+          <ThemePreferenceProvider>
+            <SwipeLockProvider>
+              <ToastProvider>
+                <RootNavigator />
+              </ToastProvider>
+            </SwipeLockProvider>
+          </ThemePreferenceProvider>
+        </DbProvider>
       </SafeAreaProvider>
     </GestureHandlerRootView>
   );

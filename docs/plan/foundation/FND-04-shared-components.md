@@ -28,13 +28,13 @@ React Native Reusables gives us buttons, cards, and inputs, but Edumate also nee
 5. **App Boot Gate:** Wire `DbProvider` into `src/app/_layout.tsx` so the themed splash screen stays visible until fonts, theme, and SQLite migrations are ready.
 
 ## Tasks
-- [ ] Build `StatRing` with `react-native-svg` and `0/0` edge case handling
-- [ ] Build `BottomSheet` (with back-button & swipe-lock integration) and `DateTimePicker`
-- [ ] Build `FloatingAddButton`, `EmptyState`, `ConfirmModal`, and `Toast`
-- [ ] Wire `DbProvider` into `src/app/_layout.tsx` behind the splash screen gate
+- [x] Build `StatRing` with `react-native-svg` and `0/0` edge case handling
+- [x] Build `BottomSheet` (with back-button & swipe-lock integration) and `DateTimePicker`
+- [x] Build `FloatingAddButton`, `EmptyState`, `ConfirmModal`, and `Toast`
+- [x] Wire `DbProvider` into `src/app/_layout.tsx` behind the splash screen gate
 
 ## Acceptance Checks
-- [ ] `npm run check` passes
+- [x] `npm run check` passes
 - [ ] **Manual (test phone):** Verify `BottomSheet` closes on Android back button, `DateTimePicker` works in Light & Dark mode, and splash hides cleanly after DB init
 
 ## Out of Scope
