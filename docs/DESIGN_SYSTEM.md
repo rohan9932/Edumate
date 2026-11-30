@@ -116,11 +116,11 @@ Built strictly from the CSS/theme tokens above:
 - `StatRing`: Circular progress ring using `react-native-svg` and `chart-*` tokens.
 - `FormDialog`: Centered overlayed modal dialog for all create/edit forms across the app, with `KeyboardAvoidingView` adjustment for the on-screen keyboard, scrollable body, swipe-lock while open, and Android system-back dismissal (`src/components/common/FormDialog.tsx`).
 - `BottomSheet`: Accessible modal/sheet (for pickers/action sheets) with keyboard avoidance that closes on Android system back first.
-- `DateTimePicker`: Date (`YYYY-MM-DD`) and time (`HH:MM`) picker wrapper.
+- `DateTimePicker`: Custom monochrome calendar (`YYYY-MM-DD`) and time (`HH:MM`) picker rendered inside `FormDialog` using design tokens (no system native picker dialogs).
 - `FloatingAddButton`: Quick-add FAB (`h-12 w-12` / `rounded-full`) using primary tokens.
 - `EmptyState`: Centered monochrome icon, title, subtitle, and optional CTA button.
 - `ConfirmModal`: Destructive/warning confirmation dialog built on `AlertDialog`.
-- `Toast`: Non-blocking feedback banner.
+- `Toast`: Deprecated/unused (screens rely on immediate reactive UI updates and haptics instead of toast banners).
 - `CalendarHeatmap`: Habit completion grid using `chart-*` and `muted` tokens (in `src/components/habits/` or `common/`).
 - `RoutineGrid`: Horizontal-scrolling timetable with fixed day column & time header, supporting edit and read-only modes (`RTN-01`, placed in `src/components/common/` so Archived Semesters can reuse it).
 

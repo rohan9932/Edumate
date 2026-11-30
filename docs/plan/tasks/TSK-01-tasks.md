@@ -20,18 +20,18 @@ Notice how we separate **pure sorting/cleanup logic** (`src/lib/tasks.ts`) from 
 ## Specification
 1. **Fields:** `name` (required), `priority` (`P1`–`P4`, default `P4`), `description` (optional), `dueDate` (optional `YYYY-MM-DD`).
 2. **Grouping & sorting:** Overdue pending (show due date), Today, Future, Undated; inside each group sort `P1` → `P4`. Priority always displays text label + `PD-15` colour.
-3. **Completion & 24h cleanup:** Checking sets `completedAt = Date.now()` and shows strikethrough. "Clear completed" sets `hiddenAt = Date.now()` so rows disappear without lowering today's ring count. Purge rows where `completedAt < Date.now() - 24h` on load/app active.
+3. **Completion & 24h cleanup:** Checking sets `completedAt = Date.now()` and shows strikethrough. Purge rows where `completedAt < Date.now() - 24h` on load/app active.
 4. **Task Detail:** Displays name, priority, date, description, toggle, edit, and delete (`ConfirmModal`).
 
 ## Tasks
 - [x] Implement `src/lib/tasks.ts` (grouping, priority sort, ring math, 24h purge predicate) + unit tests
 - [x] Implement `src/db/repositories/tasks.ts` and `useTasks` hook
-- [x] Build `TasksScreen` (with `FlashList` & Clear completed) and `TaskFormModal`
+- [x] Build `TasksScreen` (`FlashList`) and `TaskFormModal`
 - [x] Build `TaskDetailScreen` and wire `src/app/(tabs)/tasks.tsx` and `src/app/tasks/[id].tsx`
 
 ## Acceptance Checks
 - [x] `npm run check` passes (including `tasks.test.ts`)
-- [ ] **Manual (test phone):** Create tasks across all 4 groups, check/uncheck, tap Clear completed, open Task Detail, edit and delete
+- [ ] **Manual (test phone):** Create tasks across all 4 groups, check/uncheck, open Task Detail, edit and delete
 
 ## Out of Scope
 - Due times, per-task reminders, subtasks, recurrence, course links.

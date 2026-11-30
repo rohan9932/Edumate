@@ -5,7 +5,6 @@ import { ScrollView, View } from 'react-native';
 
 import { ConfirmModal } from '@/components/common/ConfirmModal';
 import { EmptyState } from '@/components/common/EmptyState';
-import { useToast } from '@/components/common/Toast';
 import { ScreenShell } from '@/components/layout/ScreenShell';
 import { TopBar } from '@/components/layout/TopBar';
 import { TaskFormModal, type TaskFormValues } from '@/components/tasks/TaskFormModal';
@@ -45,24 +44,21 @@ export function TaskDetailScreen() {
   const taskId = Number.isInteger(parsedId) && parsedId > 0 ? parsedId : -1;
 
   const { task, toggleTask, editTask, removeTask } = useTaskDetail(taskId);
-  const { showToast } = useToast();
   const [editOpen, setEditOpen] = React.useState(false);
   const [deleteOpen, setDeleteOpen] = React.useState(false);
 
   const handleEditSubmit = React.useCallback(
     (values: TaskFormValues) => {
       editTask(values);
-      showToast('Task updated');
     },
-    [editTask, showToast]
+    [editTask]
   );
 
   const handleDeleteConfirm = React.useCallback(() => {
     setDeleteOpen(false);
     removeTask();
-    showToast('Task deleted');
     goBackOrTasks();
-  }, [removeTask, showToast]);
+  }, [removeTask]);
 
   const rightSlot = task ? (
     <View className="flex-row items-center gap-1">

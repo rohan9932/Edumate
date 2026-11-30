@@ -10,8 +10,6 @@
 +---------------------------------------+
 | Edumate               [Bell] [Gear]   |  <- Fixed TopBar
 +---------------------------------------+
-| [Clear completed] (when any completed)|
-|                                       |
 | OVERDUE                               |
 | [ ] Submit assignment   [P1] 2026-11-28|
 |                                       |
@@ -31,14 +29,13 @@
 ```
 
 ## Components Used
-- `TopBar`, `ScreenShell`, `FlashList`, `FormDialog` (`TaskFormModal`), `Checkbox`, `Badge` (priority `P1`–`P4` with label + `PD-15` colour), `Button` (`Clear completed`), `FloatingAddButton`, `EmptyState`.
+- `TopBar`, `ScreenShell`, `FlashList`, `FormDialog` (`TaskFormModal`), `Checkbox`, `Badge` (priority `P1`–`P4` with label + `PD-15` colour), `FloatingAddButton`, `EmptyState`.
 
 ## States
 - **Empty:** `EmptyState` (`"No tasks yet"`, CTA `"Add a task"`).
-- **Completed:** Row shows strikethrough text; remains visible for 24h unless user taps **Clear completed** (which sets `hidden_at` so today's Home ring count is preserved).
+- **Completed:** Row shows strikethrough text; remains visible for 24h before auto-purge.
 
 ## Actions
 - Tap checkbox → toggles `completed_at`, triggers light haptic, calls `requestReconcile()`.
 - Tap task row → `/tasks/[id]` (Task Detail).
-- Tap **Clear completed** → sets `hidden_at = Date.now()` on all visible completed tasks.
 - Tap FAB (`+`) → opens `TaskFormModal` (`FormDialog` overlayed dialog) or Quick-Add menu (`QAD-01`).

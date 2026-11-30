@@ -104,8 +104,7 @@ Displays five sections in this exact order:
 - **Completion & cleanup:**
   - Completing a task shows a strikethrough line.
   - Completed tasks are removed automatically **24 hours** after completion.
-  - A **"Clear completed"** button removes completed tasks from the list immediately at any moment.
-  - **Ring preservation:** Clearing sets `hiddenAt` so the row disappears from the UI without lowering today's Tasks ring count. Rows are permanently purged from SQLite once `completedAt` is older than 24 hours.
+  - **Ring preservation:** Completed tasks completed today continue counting toward today's Tasks ring count until permanently purged from SQLite once `completedAt` is older than 24 hours.
 - **Out of scope:** Due time, per-task reminder, course link, recurrence, subtasks.
 
 ### 2.4 Pomodoro

@@ -6,19 +6,16 @@ import { View } from 'react-native';
 
 import { EmptyState } from '@/components/common/EmptyState';
 import { FloatingAddButton } from '@/components/common/FloatingAddButton';
-import { useToast } from '@/components/common/Toast';
 import { ScreenShell } from '@/components/layout/ScreenShell';
 import { TaskFormModal, type TaskFormValues } from '@/components/tasks/TaskFormModal';
 import { TaskRow } from '@/components/tasks/TaskRow';
-import { Button } from '@/components/ui/button';
 import { Text } from '@/components/ui/text';
 import { useTasks } from '@/hooks/tasks/useTasks';
 import type { TaskListItem } from '@/lib/tasks';
 
-/** Main Tasks tab screen with grouped FlashList, Clear completed, and Quick-Add FAB. */
+/** Main Tasks tab screen with grouped FlashList and Quick-Add FAB. */
 export function TasksScreen() {
-  const { items, completedCount, addTask, toggleTask, clearCompleted } = useTasks();
-  const { showToast } = useToast();
+  const { items, addTask, toggleTask } = useTasks();
   const [formOpen, setFormOpen] = React.useState(false);
 
   const handleOpenTask = React.useCallback((id: number) => {
@@ -28,15 +25,9 @@ export function TasksScreen() {
   const handleCreate = React.useCallback(
     (values: TaskFormValues) => {
       addTask(values);
-      showToast('Task added');
     },
-    [addTask, showToast]
+    [addTask]
   );
-
-  const handleClearCompleted = React.useCallback(() => {
-    clearCompleted();
-    showToast('Completed tasks cleared');
-  }, [clearCompleted, showToast]);
 
   const renderItem = React.useCallback(
     ({ item }: { item: TaskListItem }) => {
@@ -64,14 +55,6 @@ export function TasksScreen() {
 
   return (
     <ScreenShell edges={[]} className="relative">
-      {completedCount > 0 ? (
-        <View className="flex-row items-center justify-end border-b border-border py-2">
-          <Button variant="outline" size="sm" onPress={handleClearCompleted}>
-            <Text>Clear completed</Text>
-          </Button>
-        </View>
-      ) : null}
-
       {items.length === 0 ? (
         <View className="flex-1 justify-center">
           <EmptyState
