@@ -130,7 +130,7 @@ Displays five sections in this exact order:
 - **Course detail** has three sections:
   - **Due topics:** `title`, optional `dueDate`, `isDone` state.
   - **Assignments:** `title`, `status` (`Not started` default, `Working`, `Finished`), optional `description` & `dueDate` (`PD-05`).
-  - **Exams:** `type` (`Quiz`, `Mid`, or `Final`), `date` (required), optional `startTime`, `notes`, `alertLeadDays` override (`PD-05`).
+  - **Exams:** `title` (required), `date` (required), linked to a course (`PD-05`).
 - **No marks or grade/CGPA tracking.**
 - **Archive semester:**
   - "Archive semester" button (`PD-12`: on Courses screen) opens a warning modal.

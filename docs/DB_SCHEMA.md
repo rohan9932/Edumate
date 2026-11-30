@@ -83,11 +83,8 @@ erDiagram
     exams {
         int id PK
         int course_id FK
-        text type
+        text title
         text date
-        text start_time
-        text notes
-        int alert_lead_days
         int created_at
     }
     tasks {
@@ -249,11 +246,8 @@ erDiagram
 | --- | --- | --- | --- |
 | `id` | `INTEGER` | PK, autoincrement | |
 | `course_id` | `INTEGER` | `NOT NULL`, FK → `courses.id` `ON DELETE CASCADE` | |
-| `type` | `TEXT` | `NOT NULL` | `'quiz'` \| `'mid'` \| `'final'` |
-| `date` | `TEXT` | `NOT NULL` | `YYYY-MM-DD` |
-| `start_time` | `TEXT` | `NULL` | Optional `HH:MM` (`PD-05`) |
-| `notes` | `TEXT` | `NULL` | Optional (`PD-05`) |
-| `alert_lead_days` | `INTEGER` | `NULL` | Optional per-exam override (`PD-05`) |
+| `title` | `TEXT` | `NOT NULL` | Exam title (e.g., `"Quiz 1"`, `"Midterm"`) (`PD-05`) |
+| `date` | `TEXT` | `NOT NULL` | `YYYY-MM-DD` (`PD-05`) |
 | `created_at` | `INTEGER` | `NOT NULL` | Epoch ms |
 
 **Index:** `idx_exams_course` on `(course_id)`, `idx_exams_date` on `(date)`.
