@@ -23,14 +23,21 @@ const TAB_CONFIG: Record<string, { label: string; icon: LucideIcon }> = {
   courses: { label: 'Courses', icon: BookOpen },
 };
 
-/** Custom 5-item bottom navigation bar with native-driver position cross-fade for instant highlight. */
+interface BottomNavProps extends MaterialTopTabBarProps {
+  tapTarget: number | null;
+  onTabTapStart: (index: number) => void;
+}
+
+/** Custom 5-item bottom navigation bar: optimistic on swipe, direct target-only highlight on tap. */
 export function BottomNav({
   state,
   descriptors,
   emitter,
   jumpTo,
   position,
-}: MaterialTopTabBarProps) {
+  tapTarget,
+  onTabTapStart,
+}: BottomNavProps) {
   const insets = useSafeAreaInsets();
   const { tokens } = useThemePreference();
   const routesLength = state.routes.length;
@@ -46,19 +53,27 @@ export function BottomNav({
           const label = descriptor?.options.title ?? config.label;
 
           const activeOpacity =
-            routesLength > 1
-              ? position.interpolate({
-                  ...buildTabOpacityInterpolation(routesLength, index, true),
-                  extrapolate: 'clamp',
-                })
-              : 1;
+            tapTarget !== null
+              ? tapTarget === index
+                ? 1
+                : 0
+              : routesLength > 1
+                ? position.interpolate({
+                    ...buildTabOpacityInterpolation(routesLength, index, true),
+                    extrapolate: 'clamp',
+                  })
+                : 1;
           const inactiveOpacity =
-            routesLength > 1
-              ? position.interpolate({
-                  ...buildTabOpacityInterpolation(routesLength, index, false),
-                  extrapolate: 'clamp',
-                })
-              : 0;
+            tapTarget !== null
+              ? tapTarget === index
+                ? 0
+                : 1
+              : routesLength > 1
+                ? position.interpolate({
+                    ...buildTabOpacityInterpolation(routesLength, index, false),
+                    extrapolate: 'clamp',
+                  })
+                : 0;
 
           const onPress = () => {
             const event = emitter.emit({
@@ -67,6 +82,7 @@ export function BottomNav({
               canPreventDefault: true,
             });
             if (!isFocused && !event.defaultPrevented) {
+              onTabTapStart(index);
               jumpTo(route.key);
             }
           };
@@ -79,7 +95,7 @@ export function BottomNav({
             <Pressable
               key={route.key}
               accessibilityRole="tab"
-              accessibilityState={{ selected: isFocused }}
+              accessibilityState={{ selected: tapTarget !== null ? tapTarget === index : isFocused }}
               accessibilityLabel={label}
               onPress={onPress}
               onLongPress={onLongPress}

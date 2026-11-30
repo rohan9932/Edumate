@@ -109,7 +109,7 @@ Installed via `@react-native-reusables/cli`:
 ### 3.2 Layout Components (`src/components/layout/`, Chunk `FND-02`)
 - `ScreenShell`: Safe-area wrapper with consistent horizontal padding and background token.
 - `TopBar`: Main screen variant (fixed above `TopTabs` pager; bold Geist `700` `"Edumate"` app title + Notifications icon + Settings icon) and Secondary screen variant (left `ChevronLeft` ghost icon button + bold Geist `700` screen title).
-- `BottomNav`: Custom 5-item bottom bar that highlights optimistically during `TopTabs` swipes using bold Geist `700` on the active tab.
+- `BottomNav`: Custom 5-item bottom bar that highlights optimistically during `TopTabs` swipes using bold Geist `700` on the active tab, and highlights only the target tab when tapped directly (skipping intermediate tabs).
 
 ### 3.3 Custom Shared Components (`src/components/common/`, Chunk `FND-04` & `RTN-01`)
 Built strictly from the CSS/theme tokens above:
