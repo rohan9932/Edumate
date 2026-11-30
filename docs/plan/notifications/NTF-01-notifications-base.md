@@ -22,13 +22,13 @@ Android handles notifications differently across versions: Android 8 requires No
 3. **Scheduler wrapper:** `scheduleLocalNotification(...)`, `cancelLocalNotification(osId)`, `getAllScheduledNotifications()`.
 
 ## Tasks
-- [ ] Create Android notification channels in `channels.ts`
-- [ ] Implement permission & exact-alarm helpers in `permissions.ts`
-- [ ] Implement `scheduler.ts` wrapper around `expo-notifications`
-- [ ] Update `src/services/notifications/index.ts` exports
+- [x] Create Android notification channels in `channels.ts`
+- [x] Implement permission & exact-alarm helpers in `permissions.ts`
+- [x] Implement `scheduler.ts` wrapper around `expo-notifications`
+- [x] Update `src/services/notifications/index.ts` exports
 
 ## Acceptance Checks
-- [ ] `npm run check` passes
+- [x] `npm run check` passes
 - [ ] **Manual (test phone + Android 8 check):** Verify channels register on API 26+, permission prompt works on Android 13+, and exact-alarm check degrades cleanly on Android 14+
 
 ## Out of Scope
