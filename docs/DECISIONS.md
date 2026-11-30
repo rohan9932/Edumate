@@ -19,6 +19,7 @@ This file tracks all settled architectural/product decisions, Proposed Defaults 
 | 2026-11-30 | **Pomodoro round reset (`OQ-02`):** After `rounds_before_long` (default 4) focus rounds and 1 long break, the round counter resets to `1` automatically. | Completes the Pomodoro cycle cleanly. |
 | 2026-11-30 | **Routine entries (`OQ-03`):** Section label (e.g., `C1`) is **not needed** and omitted from routine entries. Tapping a cell with 2 stacked entries opens a sheet listing both for edit/delete. | Simplifies entry creation while keeping 2-entry stacking support. |
 | 2026-11-30 | **Wave 2 `_layout.tsx` ownership (`OQ-05`):** `FND-04` (Wave 3) wires `DbProvider` / `useMigrations` into `src/app/_layout.tsx` so `FND-02` and `FND-03` run in parallel without merge conflicts. | Prevents Wave 2 file conflicts. |
+| 2026-11-30 | **Fixed `Edumate` main `TopBar`, Geist `700` bold emphasis, & `BottomNav` highlighting:** Main tabs share one fixed `TopBar` displaying `"Edumate"` above `TopTabs`; `TopBar` headers and active `BottomNav` labels use Geist `700`; swipes highlight optimistically via `position`, while taps highlight only the target tab directly. | Keeps main header steady during swipes, ensures crisp Android bold weight, and prevents flashing intermediate tabs on tap. |
 
 ---
 
