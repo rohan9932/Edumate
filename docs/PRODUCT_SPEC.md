@@ -138,8 +138,9 @@ Displays five sections in this exact order:
   - On confirm: current semester is marked archived (data kept), its courses and routine disappear from active views, its scheduled reminders are cancelled, and a new semester can be started.
 - **Archived semesters screen (read-only):**
   - Lists all archived semesters (with an empty state if none).
+  - Each archived semester can be **Revived** (restored as the active semester; if an active semester already exists, a warning modal confirms archiving the current semester before reviving), and a **Delete all** button permanently deletes all archived semesters after confirmation.
   - Opening one shows its Theory and Lab courses, each course's details, topics, assignments, exams, and that semester's routine grid.
-  - Nothing can be edited or marked. Never appears on Home or in notifications.
+  - Items inside an archived semester cannot be edited or marked while archived, and never appear on Home or in notifications.
 
 ### 2.7 Notifications
 See [NOTIFICATIONS.md](file:///home/rohan/Documents/Edumate/docs/NOTIFICATIONS.md) for exact rules. Summary:

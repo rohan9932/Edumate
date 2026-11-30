@@ -4,7 +4,7 @@
 **Date:** 2026-11-30
 
 ## 1. What Was Built
-We implemented the read-only Archived Semesters list and detail screens: `useArchivedSemesters` and `useArchivedSemesterDetail` in `src/hooks/courses/useArchivedSemesters.ts`, `ArchivedSemestersScreen` (with `EmptyState` when empty), `ArchivedSemesterDetailScreen` (expandable read-only Theory/Lab course cards showing topics, assignments, and exams + `<RoutineGrid readOnly />`), and thin routes in `src/app/archived-semesters/index.tsx` and `src/app/archived-semesters/[id].tsx`.
+We implemented the read-only Archived Semesters list and detail screens: `useArchivedSemesters` and `useArchivedSemesterDetail` in `src/hooks/courses/useArchivedSemesters.ts`, `ArchivedSemestersScreen` (with `EmptyState`, per-semester **Revive** button with active-semester override warning, and **Delete all** button with `ConfirmModal`), `ArchivedSemesterDetailScreen` (expandable read-only Theory/Lab course cards showing topics, assignments, and exams + `<RoutineGrid readOnly />`), and thin routes in `src/app/archived-semesters/index.tsx` and `src/app/archived-semesters/[id].tsx`.
 
 ## 2. Key Concepts (Plain Words)
 - **Strict Read-Only Guarantees:** Historical semester data is never mutated—no checkboxes, add/edit/delete buttons, or editable routine cells exist on either screen.

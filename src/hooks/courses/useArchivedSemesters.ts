@@ -10,9 +10,12 @@ import {
   type TopicRecord,
 } from '@/db/repositories/courseItems';
 import {
+  activeSemesterQuery,
   allCoursesQuery,
   archivedSemestersQuery,
   coursesBySemesterQuery,
+  deleteArchivedSemesters,
+  reviveSemester,
   semesterByIdQuery,
   type SemesterRecord,
 } from '@/db/repositories/courses';
@@ -21,6 +24,8 @@ import {
   routineSettingsBySemesterQuery,
 } from '@/db/repositories/routine';
 import { buildRoutineSlots, DEFAULT_ACTIVE_DAYS, parseActiveDays } from '@/lib/routine';
+import { triggerLightHaptic } from '@/services/haptics';
+import { requestReconcile } from '@/services/notifications';
 
 export interface ArchivedSemesterSummary {
   semester: SemesterRecord;
@@ -33,12 +38,15 @@ export interface ArchivedCourseItems {
   exams: ExamRecord[];
 }
 
-/** Lists all archived semesters (newest first) with their course counts. */
-export function useArchivedSemesters(): ArchivedSemesterSummary[] {
+/** Lists all archived semesters (newest first) with course counts, plus revive and delete-all actions. */
+export function useArchivedSemesters() {
   const { data: semesters } = useLiveQuery(archivedSemestersQuery());
+  const { data: activeRows } = useLiveQuery(activeSemesterQuery());
   const { data: courses } = useLiveQuery(allCoursesQuery());
 
-  return React.useMemo(() => {
+  const activeSemester = activeRows[0] ?? null;
+
+  const archived = React.useMemo<ArchivedSemesterSummary[]>(() => {
     const counts = new Map<number, number>();
     for (const course of courses) {
       counts.set(course.semesterId, (counts.get(course.semesterId) ?? 0) + 1);
@@ -48,6 +56,24 @@ export function useArchivedSemesters(): ArchivedSemesterSummary[] {
       courseCount: counts.get(semester.id) ?? 0,
     }));
   }, [semesters, courses]);
+
+  const revive = React.useCallback((id: number) => {
+    reviveSemester(id);
+    void triggerLightHaptic();
+    requestReconcile();
+  }, []);
+
+  const deleteAllArchived = React.useCallback(() => {
+    deleteArchivedSemesters();
+    void triggerLightHaptic();
+  }, []);
+
+  return {
+    archived,
+    activeSemester,
+    revive,
+    deleteAllArchived,
+  };
 }
 
 /** Read-only live detail for one archived semester: courses, child items, and routine. */

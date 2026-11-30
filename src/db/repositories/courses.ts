@@ -1,7 +1,7 @@
 import { asc, desc, eq } from 'drizzle-orm';
 
 import { db } from '@/db/client';
-import { nowMs } from '@/db/repositories/base';
+import { nowMs, runInTransaction } from '@/db/repositories/base';
 import { courses, semesters } from '@/db/schema';
 
 export type SemesterRecord = typeof semesters.$inferSelect;
@@ -88,6 +88,31 @@ export function archiveSemester(id: number): void {
     })
     .where(eq(semesters.id, id))
     .run();
+}
+
+export function reviveSemester(id: number): void {
+  const now = nowMs();
+  runInTransaction((tx) => {
+    tx.update(semesters)
+      .set({
+        isArchived: true,
+        archivedAt: now,
+      })
+      .where(eq(semesters.isArchived, false))
+      .run();
+
+    tx.update(semesters)
+      .set({
+        isArchived: false,
+        archivedAt: null,
+      })
+      .where(eq(semesters.id, id))
+      .run();
+  });
+}
+
+export function deleteArchivedSemesters(): void {
+  db.delete(semesters).where(eq(semesters.isArchived, true)).run();
 }
 
 export function createCourse(input: CreateCourseInput): CourseRecord {

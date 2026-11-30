@@ -9,10 +9,10 @@
 ```text
 List (/archived-semesters):
 +---------------------------------------+
-| [<] Archived Semesters                |  <- TopBar (secondary back button)
+| [<] Archived Semesters   [Delete all] |  <- TopBar (secondary back + delete all)
 +---------------------------------------+
 | +-----------------------------------+ |
-| | Spring 2026                       | |
+| | Spring 2026              [Revive] | |
 | | Archived 2026-06-15 • 5 courses   | |
 | +-----------------------------------+ |
 +---------------------------------------+
@@ -32,12 +32,14 @@ Detail (/archived-semesters/[id]):
 ```
 
 ## Components Used
-- `TopBar` (secondary back button), `ScreenShell`, `Card`, `Badge`, `RoutineGrid` (`readOnly={true}` from `src/components/common/`), `EmptyState`.
+- `TopBar` (secondary back button), `ScreenShell`, `Card`, `Badge`, `Button`, `ConfirmModal`, `RoutineGrid` (`readOnly={true}` from `src/components/common/`), `EmptyState`.
 
 ## States
 - **Empty list:** `EmptyState` (`"No archived semesters"`).
-- **Strictly read-only:** No edit, delete, add, or check controls anywhere on list or detail.
+- **Read-only items:** Course items and routine inside an archived semester cannot be edited or marked while archived.
 
 ## Actions
 - Tap archived semester card → `/archived-semesters/[id]`.
+- Tap **Revive** → `ConfirmModal` (warns if an active semester currently exists, as reviving archives the current active semester and restores the selected one) → calls `requestReconcile()`.
+- Tap **Delete all** → `ConfirmModal` → permanently deletes all archived semesters and their courses/items/routines.
 - Tap a course in detail → view its read-only details (topics, assignments, exams).
