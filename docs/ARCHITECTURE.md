@@ -42,6 +42,7 @@ Only the packages in Section 1 are pre-approved. **Every other package requires 
 | `drizzle-orm`, `drizzle-kit`, `babel-plugin-inline-import` | Type-safe SQLite ORM, migrations, `.sql` inline imports | Master Prompt | `FND-01` |
 | `nativewind`, `tailwindcss` | Utility-first styling (`4.2.x` + Tailwind `3.4.x`) | Master Prompt | `FND-01` |
 | `class-variance-authority`, `clsx`, `tailwind-merge`, `tailwindcss-animate` | React Native Reusables styling utilities | Master Prompt | `FND-01` |
+| `@rn-primitives/alert-dialog`, `@rn-primitives/checkbox`, `@rn-primitives/dialog`, `@rn-primitives/dropdown-menu`, `@rn-primitives/portal`, `@rn-primitives/progress`, `@rn-primitives/select`, `@rn-primitives/separator`, `@rn-primitives/slot`, `@rn-primitives/switch` | React Native Reusables accessible primitives | Master Prompt | `FND-02` |
 | `lucide-react-native`, `react-native-svg` | Icons & stat rings | Master Prompt | `FND-01` |
 | `expo-notifications` | Local notifications & Android channels | Rohan | `FND-01` |
 | `expo-haptics` | Subtle haptic feedback | Rohan | `FND-01` |

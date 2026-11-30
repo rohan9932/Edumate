@@ -24,14 +24,14 @@ This creates the "app shell" — like Django's `base.html` plus your Tailwind `t
 5. **Splash:** Keep themed splash screen visible until fonts and theme are ready (no blank flash).
 
 ## Tasks
-- [ ] Configure `src/global.css`, `src/lib/theme.ts`, and Geist fonts (400/500/600)
-- [ ] Install React Native Reusables primitives into `src/components/ui/`
-- [ ] Build `ScreenShell`, `TopBar` (main + secondary back button), and `BottomNav`
-- [ ] Wire `TopTabs` swipeable 5-tab layout and thin route stubs in `src/app/`
-- [ ] Configure themed splash screen and Light/Dark/System theme provider
+- [x] Configure `src/global.css`, `src/lib/theme.ts`, and Geist fonts (400/500/600)
+- [x] Install React Native Reusables primitives into `src/components/ui/`
+- [x] Build `ScreenShell`, `TopBar` (main + secondary back button), and `BottomNav`
+- [x] Wire `TopTabs` swipeable 5-tab layout and thin route stubs in `src/app/`
+- [x] Configure themed splash screen and Light/Dark/System theme provider
 
 ## Acceptance Checks
-- [ ] `npm run check` passes
+- [x] `npm run check` passes
 - [ ] **Manual (test phone):** Swipe smoothly across all 5 tabs in both directions; verify no wrap-around, no blank flash on first visit, Android edge-back gesture works, and Light/Dark themes match `docs/reference/`
 
 ## Out of Scope
