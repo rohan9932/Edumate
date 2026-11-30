@@ -169,13 +169,31 @@ export function usePomodoro() {
     await schedulePhaseEndAlert(next.phase, phaseEndAt);
   }, [snapshot]);
 
+  const selectPhase = React.useCallback(
+    async (phase: PomodoroPhase) => {
+      if (snapshot.status === 'running') return;
+      savePomodoroState({
+        phase,
+        status: 'idle',
+        phaseEndAt: null,
+        remainingMs: null,
+      });
+      setNowMs(Date.now());
+      void triggerLightHaptic();
+      await cancelActivePomodoroAlert();
+    },
+    [snapshot.status]
+  );
+
   const setDurations = React.useCallback(
     (patch: Partial<PomodoroDurations>) => {
       if (snapshot.status === 'running') return;
       updatePomodoroDurations(patch);
-      if (snapshot.status === 'paused') {
-        savePomodoroState({ status: 'idle', remainingMs: null });
+      if (snapshot.status === 'paused' || snapshot.status === 'waiting_next') {
+        savePomodoroState({ status: 'idle', phaseEndAt: null, remainingMs: null });
       }
+      setNowMs(Date.now());
+      void triggerLightHaptic();
     },
     [snapshot.status]
   );
@@ -197,6 +215,7 @@ export function usePomodoro() {
     pause,
     reset,
     startNextPhase,
+    selectPhase,
     setDurations,
   };
 }

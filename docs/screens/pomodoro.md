@@ -11,6 +11,7 @@
 | Edumate               [Bell] [Gear]   |  <- Fixed TopBar
 +---------------------------------------+
 |                                       |
+|        [ Focus ] [ Short ] [ Long ]     |  <- Phase selector (updates timer)
 |          Focus • Round 2 / 4          |
 |                                       |
 |              . - - - .                |
@@ -21,8 +22,8 @@
 |        [ Start / Pause ]  [ Reset ]   |
 |        (or "Start Break" when waiting)|
 |                                       |
-|  Durations (min)                      |  <- Editable on screen (PD-10)
-|  Focus: [25]  Short: [5]  Long: [15]  |
+|  Durations (min)            [Update]  |  <- Editable on screen (PD-10)
+|  Focus: [25]  Short: [5]  Long: [15]  |     with small Update button on card
 |  Long break after: [4] rounds         |
 +---------------------------------------+
 | Home | Tasks | Pomodoro | Habits | Crs|
@@ -42,4 +43,5 @@
 - **Start / Resume:** Sets `phase_end_at = Date.now() + remaining_ms`, schedules local notification.
 - **Pause:** Saves `remaining_ms`, cancels scheduled notification.
 - **Reset:** Resets current phase to `idle`, cancels scheduled notification.
-- **Edit durations:** Updates `pomodoro_state` defaults (`focus_min`, `short_break_min`, `long_break_min`, `rounds_before_long`).
+- **Select phase (`Focus` / `Short` / `Long`):** Switches phase when not running and updates the countdown immediately.
+- **Update durations:** Small `Update` button on the Durations card commits `focus_min`, `short_break_min`, `long_break_min`, and `rounds_before_long` to `pomodoro_state`.
