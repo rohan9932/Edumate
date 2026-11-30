@@ -19,8 +19,8 @@ This creates the "app shell" — like Django's `base.html` plus your Tailwind `t
 ## Specification
 1. **Tokens & Font:** Copy CSS variables from `docs/DESIGN_SYSTEM.md` verbatim into `src/global.css` and mirror in `src/lib/theme.ts`. Bundle Geist `400`, `500`, `600`, `700` only.
 2. **Library UI:** Add core React Native Reusables components via `npx @react-native-reusables/cli@latest add ...` at phone sizes.
-3. **TopBar & Back Button:** Main variant (fixed above `TopTabs`, updating title synchronously without sliding; bold Geist `700` title + Bell + Gear icons) and Secondary variant (top-left `lucide-react-native` `ChevronLeft` inside a `h-10 w-10` ghost icon button, plain foreground colour, no label/border/fill + bold Geist `700` title). Handle Android system back consistently (fallback to Home if no history).
-4. **Swipeable Main Screens:** Configure Expo Router `TopTabs` (`tabBarPosition="bottom"`) with custom `BottomNav` (Home, Tasks, Pomodoro, Habits, Courses), no wrap-around, native pager gesture, real-time `position`-driven highlight (bold Geist `700` active label, zero settle delay), preserving scroll/state, and disabling swipe when a modal/sheet is open.
+3. **TopBar & Back Button:** Main variant (fixed above `TopTabs`, showing bold Geist `700` `"Edumate"` app title + Bell + Gear icons) and Secondary variant (top-left `lucide-react-native` `ChevronLeft` inside a `h-10 w-10` ghost icon button, plain foreground colour, no label/border/fill + bold Geist `700` screen title). Handle Android system back consistently (fallback to Home if no history).
+4. **Swipeable Main Screens:** Configure Expo Router `TopTabs` (`tabBarPosition="bottom"`) with custom `BottomNav` (Home, Tasks, Pomodoro, Habits, Courses), no wrap-around, native pager gesture, optimistic `position`-driven highlight before page load/settle (bold Geist `700` active label), preserving scroll/state, and disabling swipe when a modal/sheet is open.
 5. **Splash:** Keep themed splash screen visible until fonts and theme are ready (no blank flash).
 
 ## Tasks

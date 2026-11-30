@@ -8,7 +8,7 @@
 
 ```text
 +---------------------------------------+
-| Pomodoro              [Bell] [Gear]   |  <- TopBar
+| Edumate               [Bell] [Gear]   |  <- Fixed TopBar
 +---------------------------------------+
 |                                       |
 |          Focus • Round 2 / 4          |

@@ -8,7 +8,7 @@
 
 ```text
 +---------------------------------------+
-| Home                  [Bell] [Gear]   |  <- TopBar (no back button)
+| Edumate               [Bell] [Gear]   |  <- Fixed TopBar (no back button)
 +---------------------------------------+
 |  [ StatRing: Tasks ]  [ StatRing:     |
 |        7 / 10           Habits 2/3 ]  |  <- 1. Stat rings

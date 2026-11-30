@@ -8,7 +8,7 @@
 
 ```text
 +---------------------------------------+
-| Habits      [+ New]   [Bell] [Gear]   |  <- TopBar + Add Habit button
+| Edumate               [Bell] [Gear]   |  <- Fixed TopBar (Add Habit in body)
 +---------------------------------------+
 |  +---------------------------------+  |
 |  | Read 20 pages        Streak: 5  |  |
