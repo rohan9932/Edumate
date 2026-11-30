@@ -1,12 +1,5 @@
-import { StubScreen } from '@/components/common/StubScreen';
+import { NotificationsScreen } from '@/components/notifications/NotificationsScreen';
 
 export default function NotificationsRoute() {
-  return (
-    <StubScreen
-      variant="secondary"
-      title="Notifications"
-      chunk="NTF-02"
-      description="In-app notification history ordered newest first."
-    />
-  );
+  return <NotificationsScreen />;
 }

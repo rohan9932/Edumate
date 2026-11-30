@@ -27,13 +27,13 @@ Instead of scattering "schedule notification" and "cancel notification" calls ac
 3. **History screen:** Reads `notifications` where `fire_at <= Date.now()` and `is_cancelled = 0`, newest first. Shows permission banner if denied.
 
 ## Tasks
-- [ ] Implement `src/lib/notifications.ts` (14-day planner + 60-cap + exclusions) + unit tests
-- [ ] Implement `src/db/repositories/notifications.ts` and `reconcile.ts`
-- [ ] Wire `reconcile()` on app start / foreground (`AppState`)
-- [ ] Build `NotificationsScreen` and wire `src/app/notifications.tsx`
+- [x] Implement `src/lib/notifications.ts` (14-day planner + 60-cap + exclusions) + unit tests
+- [x] Implement `src/db/repositories/notifications.ts` and `reconcile.ts`
+- [x] Wire `reconcile()` on app start / foreground (`AppState`)
+- [x] Build `NotificationsScreen` and wire `src/app/notifications.tsx`
 
 ## Acceptance Checks
-- [ ] `npm run check` passes (including `notifications.test.ts`)
+- [x] `npm run check` passes (including `notifications.test.ts`)
 - [ ] **Manual (test phone):** Verify alerts schedule for tasks/habits/exams/assignments/classes, cancel when completed/finished/archived, and appear in History after fire time
 
 ## Out of Scope

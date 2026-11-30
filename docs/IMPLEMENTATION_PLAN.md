@@ -47,7 +47,7 @@
 | Status | ID | Title | Wave | Depends | Chunk file | Owner | Started | Finished |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | [x] | `NTF-01` | Notification base: permissions, channels, scheduling wrapper | 4 | `FND-03`, `FND-04` | [NTF-01-notifications-base.md](file:///home/rohan/Documents/Edumate/docs/plan/notifications/NTF-01-notifications-base.md) | Rohan / Antigravity | 2026-11-30 | 2026-11-30 |
-| [~] | `NTF-02` | All reminders, reconcile engine, history screen | 6 | `NTF-01`, `TSK-01`, `HAB-01`, `CRS-02`, `RTN-01` | [NTF-02-notifications-reconcile-and-history.md](file:///home/rohan/Documents/Edumate/docs/plan/notifications/NTF-02-notifications-reconcile-and-history.md) | Rohan / Antigravity | 2026-11-30 | |
+| [x] | `NTF-02` | All reminders, reconcile engine, history screen | 6 | `NTF-01`, `TSK-01`, `HAB-01`, `CRS-02`, `RTN-01` | [NTF-02-notifications-reconcile-and-history.md](file:///home/rohan/Documents/Edumate/docs/plan/notifications/NTF-02-notifications-reconcile-and-history.md) | Rohan / Antigravity | 2026-11-30 | 2026-11-30 |
 
 ### Routine (`routine`)
 | Status | ID | Title | Wave | Depends | Chunk file | Owner | Started | Finished |
@@ -103,6 +103,7 @@
 | 2026-11-30 | `CRS-03` | Rohan | Antigravity | Implemented `useArchivedSemesters` + `useArchivedSemesterDetail` hooks, read-only `ArchivedSemestersScreen` and `ArchivedSemesterDetailScreen` (expandable Theory/Lab courses + `RoutineGrid readOnly`), and `archived-semesters` routes. | `npm run check` passed 0 errors; physical phone check pending manual test. | `feat/CRS-03-archived-semesters` |
 | 2026-11-30 | `HAB-01` | Rohan | Antigravity | Implemented pure habit schedule/heatmap/streak logic (`src/lib/habits.ts`) + unit tests, `src/db/repositories/habits.ts`, `useHabits` hook, swipe-safe `CalendarHeatmap`, `HabitCard`, `HabitFormModal`, `HabitsScreen`, and `(tabs)/habits.tsx`. | `npm run check` passed 0 errors; physical phone check pending manual test. | `feat/HAB-01-habits` |
 | 2026-11-30 | `NTF-01` | Rohan | Antigravity | Replaced `notifications.ts` stub with `src/services/notifications/` (`channels.ts` for 5 Android 8+ channels, `permissions.ts` for in-context & Android 14+ exact-alarm checks, `scheduler.ts` wrapper, and `index.ts`). | `npm run check` passed 0 errors; physical phone check pending manual test. | `feat/NTF-01-notifications-base` |
+| 2026-11-30 | `NTF-02` | Rohan | Antigravity | Implemented pure 14-day/60-cap notification planner (`src/lib/notifications.ts`) + unit tests, `src/db/repositories/notifications.ts`, `reconcile.ts` wired into `_layout.tsx`, `useNotifications`, `NotificationsScreen`, and `src/app/notifications.tsx`. | `npm run check` passed 0 errors; physical phone check pending manual test. | `feat/NTF-02-notifications-reconcile-and-history` |
 
 ---
 
