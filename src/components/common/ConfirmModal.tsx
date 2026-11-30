@@ -10,9 +10,9 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
-import { Text } from '@/components/ui/text';
 import { useSwipeLock } from '@/hooks/useSwipeLock';
 import { cn } from '@/lib/utils';
+import { Text as RNText } from 'react-native';
 
 interface ConfirmModalProps {
   open: boolean;
@@ -58,7 +58,7 @@ export function ConfirmModal({
           <AlertDialogCancel
             onPress={onCancel}
             className="h-9 items-center justify-center border-0 bg-transparent px-3 shadow-none active:bg-accent">
-            <Text className="flex-1 text-center text-sm">{cancelLabel}</Text>
+            <RNText style={{ fontSize: 14, textAlign: 'center' }}>{cancelLabel}</RNText>
           </AlertDialogCancel>
           <AlertDialogAction
             onPress={onConfirm}
@@ -66,9 +66,9 @@ export function ConfirmModal({
               'h-9 items-center justify-center px-3',
               destructive && 'bg-destructive active:bg-destructive/90'
             )}>
-            <Text className={cn('flex-1 text-center text-sm', destructive && 'text-white')}>
+            <RNText style={{ fontSize: 14, textAlign: 'center', color: destructive ? '#ffffff' : undefined }}>
               {confirmLabel}
-            </Text>
+            </RNText>
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
