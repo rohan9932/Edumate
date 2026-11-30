@@ -99,13 +99,14 @@ Displays five sections in this exact order:
   2. Today
   3. Future
   4. Undated
-  - Inside each group, sort by priority (`P1` first, `P4` last).
+  5. Completed tasks (when any exist)
+  - Inside pending groups, sort by priority (`P1` first, `P4` last).
 - **Detail view:** Tapping a task opens Task detail showing name, priority (with label + colour), date, and description, with edit/delete actions.
 - **Completion & cleanup:**
-  - Completing a task shows a strikethrough line.
-  - Completed tasks are removed automatically **24 hours** after completion.
-  - A **"Clear completed"** button removes completed tasks from the list immediately at any moment.
-  - **Ring preservation:** Clearing sets `hiddenAt` so the row disappears from the UI without lowering today's Tasks ring count. Rows are permanently purged from SQLite once `completedAt` is older than 24 hours.
+  - Completing a task moves it into the **Completed tasks** section with a strikethrough line.
+  - A compact **Delete all** button on the right side of the **Completed tasks** section header opens a confirmation dialog (`ConfirmModal`) to permanently delete all completed tasks at once.
+  - Completed tasks are also removed automatically **24 hours** after completion.
+  - **Ring preservation:** Completed tasks completed today continue counting toward today's Tasks ring count until deleted or permanently purged from SQLite once `completedAt` is older than 24 hours.
 - **Out of scope:** Due time, per-task reminder, course link, recurrence, subtasks.
 
 ### 2.4 Pomodoro

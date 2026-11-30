@@ -18,7 +18,7 @@ Quick Add lets the user capture a Task, Topic, or Exam from anywhere in 2 taps. 
 ## Specification
 1. **Menu:** `FloatingAddButton` on Tasks and Courses (`PD-11`) opens menu with **Task**, **Topic**, **Exam**.
 2. **Forms:** Full-screen forms with `TopBar` secondary back button. Topic and Exam require picking a current-semester course (if none exist, offer to create a course first).
-3. **Save:** Writes to SQLite via repositories, triggers haptic, calls `requestReconcile()`, shows `Toast`, and navigates back.
+3. **Save:** Writes to SQLite via repositories, triggers haptic, calls `requestReconcile()`, and navigates back.
 
 ## Tasks
 - [ ] Implement `useQuickAdd` hook

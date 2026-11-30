@@ -10,20 +10,20 @@
 +---------------------------------------+
 | Edumate               [Bell] [Gear]   |  <- Fixed TopBar
 +---------------------------------------+
-| [Clear completed] (when any completed)|
-|                                       |
 | OVERDUE                               |
 | [ ] Submit assignment   [P1] 2026-11-28|
 |                                       |
 | TODAY                                 |
 | [ ] Review notes        [P2]          |
-| [x] ~~Buy notebook~~    [P4]          |  <- Strikethrough; auto-purged 24h
 |                                       |
 | FUTURE                                |
 | [ ] Prepare slides      [P3] 2026-12-03|
 |                                       |
 | UNDATED                               |
 | [ ] Organize desk       [P4]          |
+|                                       |
+| COMPLETED TASKS          [Delete all] |
+| [x] ~~Buy notebook~~    [P4]          |  <- Strikethrough; auto-purged 24h
 +---------------------------------------+
 |                              ( + )    |  <- FloatingAddButton
 | Home | Tasks | Pomodoro | Habits | Crs|
@@ -31,14 +31,14 @@
 ```
 
 ## Components Used
-- `TopBar`, `ScreenShell`, `FlashList`, `Checkbox`, `Badge` (priority `P1`–`P4` with label + `PD-15` colour), `Button` (`Clear completed`), `FloatingAddButton`, `EmptyState`.
+- `TopBar`, `ScreenShell`, `FlashList`, `FormDialog` (`TaskFormModal`), `ConfirmModal` (delete all completed), `Checkbox`, `Badge` (priority `P1`–`P4` with label + `PD-15` colour), `Button`, `FloatingAddButton`, `EmptyState`.
 
 ## States
 - **Empty:** `EmptyState` (`"No tasks yet"`, CTA `"Add a task"`).
-- **Completed:** Row shows strikethrough text; remains visible for 24h unless user taps **Clear completed** (which sets `hidden_at` so today's Home ring count is preserved).
+- **Completed:** Completed tasks move into **COMPLETED TASKS** with strikethrough text and remain visible for 24h unless deleted.
 
 ## Actions
 - Tap checkbox → toggles `completed_at`, triggers light haptic, calls `requestReconcile()`.
 - Tap task row → `/tasks/[id]` (Task Detail).
-- Tap **Clear completed** → sets `hidden_at = Date.now()` on all visible completed tasks.
-- Tap FAB (`+`) → Quick-Add menu (or Task form).
+- Tap **Delete all** (right side of **COMPLETED TASKS** header) → opens `ConfirmModal`, deletes all completed tasks on confirm, calls `requestReconcile()`.
+- Tap FAB (`+`) → opens `TaskFormModal` (`FormDialog` overlayed dialog) or Quick-Add menu (`QAD-01`).

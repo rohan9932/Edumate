@@ -15,7 +15,6 @@ import { View } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
-import { ToastProvider } from '@/components/common/Toast';
 import { Text } from '@/components/ui/text';
 import { DbProvider, useDbStatus } from '@/db/DbProvider';
 import { SwipeLockProvider } from '@/hooks/useSwipeLock';
@@ -80,9 +79,7 @@ export default function RootLayout() {
         <DbProvider>
           <ThemePreferenceProvider>
             <SwipeLockProvider>
-              <ToastProvider>
-                <RootNavigator />
-              </ToastProvider>
+              <RootNavigator />
             </SwipeLockProvider>
           </ThemePreferenceProvider>
         </DbProvider>

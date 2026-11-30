@@ -32,7 +32,7 @@ Import Loading Overlay (blocks input):
 ```
 
 ## Components Used
-- `TopBar` (secondary back button), `ScreenShell`, `Card`, `Button`, `ConfirmModal` (warning before replace), `Progress` / animated loading overlay, `Toast`.
+- `TopBar` (secondary back button), `ScreenShell`, `Card`, `Button`, `ConfirmModal` (warning before replace), `Progress` / animated loading overlay.
 
 ## States
 - **Never exported:** `"Last manual export: Never"`.

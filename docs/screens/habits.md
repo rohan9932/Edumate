@@ -23,7 +23,7 @@
 ```
 
 ## Components Used
-- `TopBar`, `ScreenShell`, `FlashList`, `Card`, `Checkbox`, `Button`, `CalendarHeatmap` (horizontal scroll inside card; captures horizontal swipe), `BottomSheet` / form for create/edit, `ConfirmModal`, `EmptyState`.
+- `TopBar`, `ScreenShell`, `FlashList`, `Card`, `Checkbox`, `Button`, `CalendarHeatmap` (horizontal scroll inside card; captures horizontal swipe), `FormDialog` for create/edit, `ConfirmModal`, `EmptyState`.
 
 ## States
 - **Empty:** `EmptyState` (`"No habits yet"`, CTA `"Create habit"`).

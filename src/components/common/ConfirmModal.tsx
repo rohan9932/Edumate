@@ -12,6 +12,7 @@ import {
 } from '@/components/ui/alert-dialog';
 import { Text } from '@/components/ui/text';
 import { useSwipeLock } from '@/hooks/useSwipeLock';
+import { cn } from '@/lib/utils';
 
 interface ConfirmModalProps {
   open: boolean;
@@ -24,7 +25,7 @@ interface ConfirmModalProps {
   onCancel: () => void;
 }
 
-/** Destructive or warning confirmation modal built on AlertDialog. */
+/** Compact destructive or warning confirmation dialog built on AlertDialog. */
 export function ConfirmModal({
   open,
   title,
@@ -44,19 +45,28 @@ export function ConfirmModal({
 
   return (
     <AlertDialog open={open} onOpenChange={(next) => (!next ? onCancel() : undefined)}>
-      <AlertDialogContent>
-        <AlertDialogHeader>
-          <AlertDialogTitle>{title}</AlertDialogTitle>
-          <AlertDialogDescription>{description}</AlertDialogDescription>
+      <AlertDialogContent className="w-[82%] max-w-xs gap-4 rounded-2xl bg-card p-5">
+        <AlertDialogHeader className="items-start gap-1.5">
+          <AlertDialogTitle className="font-geist-semibold text-left text-base">
+            {title}
+          </AlertDialogTitle>
+          <AlertDialogDescription className="text-left text-sm">
+            {description}
+          </AlertDialogDescription>
         </AlertDialogHeader>
-        <AlertDialogFooter>
-          <AlertDialogCancel onPress={onCancel}>
-            <Text>{cancelLabel}</Text>
+        <AlertDialogFooter className="flex-row justify-end gap-2">
+          <AlertDialogCancel
+            onPress={onCancel}
+            className="h-9 border-0 bg-transparent px-3 shadow-none active:bg-accent">
+            <Text className="text-sm">{cancelLabel}</Text>
           </AlertDialogCancel>
           <AlertDialogAction
             onPress={onConfirm}
-            className={destructive ? 'bg-destructive active:bg-destructive/90' : undefined}>
-            <Text className={destructive ? 'text-white' : undefined}>{confirmLabel}</Text>
+            className={cn(
+              'h-9 px-3',
+              destructive && 'bg-destructive active:bg-destructive/90'
+            )}>
+            <Text className={cn('text-sm', destructive && 'text-white')}>{confirmLabel}</Text>
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

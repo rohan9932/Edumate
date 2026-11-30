@@ -36,7 +36,7 @@
 ### Tasks (`tasks`)
 | Status | ID | Title | Wave | Depends | Chunk file | Owner | Started | Finished |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| [~] | `TSK-01` | Tasks CRUD, grouping, 24h cleanup, detail screen | 4 | `FND-03`, `FND-04` | [TSK-01-tasks.md](file:///home/rohan/Documents/Edumate/docs/plan/tasks/TSK-01-tasks.md) | Rohan / Antigravity | 2026-11-30 | |
+| [x] | `TSK-01` | Tasks CRUD, grouping, 24h cleanup, detail screen | 4 | `FND-03`, `FND-04` | [TSK-01-tasks.md](file:///home/rohan/Documents/Edumate/docs/plan/tasks/TSK-01-tasks.md) | Rohan / Antigravity | 2026-11-30 | 2026-11-30 |
 
 ### Habits (`habits`)
 | Status | ID | Title | Wave | Depends | Chunk file | Owner | Started | Finished |
@@ -96,6 +96,7 @@
 | 2026-11-30 | `FND-02` | Rohan | Antigravity | Configured Light/Dark/System tokens (`PD-09`, `PD-15`), Geist 400/500/600 fonts, 16 React Native Reusables UI primitives, `ScreenShell`/`TopBar`/`BottomNav`, `TopTabs` 5-tab swipe layout, themed splash screen, thin route stubs, and updated `PD-11` docs (Tasks & Courses only). | `npm run check` (typecheck, lint, 3 unit tests, check:docs) passed 0 errors; `npx expo-doctor` 20/20 passed; physical phone gesture/theme check pending manual test. | `feat/FND-02-theme-and-navigation` |
 | 2026-11-30 | `FND-03` | Rohan | Antigravity | Defined all 14 Drizzle tables (`PD-03`, simplified `exams` per `PD-05`, `PD-07`, `PD-08`), generated initial SQLite migration (`0000_chemical_firelord.sql` with SQLite 3.18 `0/1` defaults), created `client.ts`/`DbProvider.tsx`/`repositories/base.ts`, pure `dates.ts` + tests, and `notifications`/`haptics` stubs; released Schema Lock. | `npm run check` (typecheck, lint, 8 unit tests, check:docs) passed 0 errors; generated SQL verified 1:1 against `DB_SCHEMA.md`. | `feat/FND-03-schema-and-services` |
 | 2026-11-30 | `FND-04` | Rohan | Antigravity | Built shared components (`StatRing`, `BottomSheet`, `DateTimePicker`, `FloatingAddButton`, `EmptyState`, `ConfirmModal`, `Toast`), pure `ringMath.ts` + unit tests, and wired `DbProvider` + `ToastProvider` into `src/app/_layout.tsx` behind the splash gate. | `npm run check` (typecheck, lint, 11 unit tests, check:docs) passed 0 errors; physical phone check pending manual test. | `feat/FND-04-shared-components` |
+| 2026-11-30 | `TSK-01` | Rohan | Antigravity | Implemented pure task grouping/priority/24h cleanup helpers (`src/lib/tasks.ts`) + unit tests, Drizzle SQLite repository & live hooks (`useTasks`, `useTaskDetail`), `TaskRow`, `TaskFormModal`, `TasksScreen`, `TaskDetailScreen`, and thin routes (`(tabs)/tasks.tsx`, `tasks/[id].tsx`). | `npm run check` passed 0 errors; physical phone check pending manual test. | `feat/TSK-01-tasks` |
 
 ---
 
