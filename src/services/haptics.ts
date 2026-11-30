@@ -1,6 +1,6 @@
 import { eq } from 'drizzle-orm';
 import * as Haptics from 'expo-haptics';
-import { Platform } from 'react-native';
+import { Platform, Vibration } from 'react-native';
 
 import { db } from '@/db/client';
 import { settings } from '@/db/schema';
@@ -30,5 +30,17 @@ export async function triggerLightHaptic(): Promise<void> {
     await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
   } catch {
     // Ignore on devices/simulators without a haptic motor.
+  }
+}
+
+/** Vibrates the device when a Pomodoro phase ends. */
+export function triggerTimerEndVibration(): void {
+  if (!isHapticsEnabled()) return;
+  try {
+    if (Platform.OS === 'android' || Platform.OS === 'ios') {
+      Vibration.vibrate([0, 400, 200, 400]);
+    }
+  } catch {
+    // Ignore on unsupported environments.
   }
 }

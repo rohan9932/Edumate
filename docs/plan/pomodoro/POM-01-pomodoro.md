@@ -18,17 +18,17 @@ Never trust `setInterval` in JavaScript for a 25-minute timer—Android will pau
 - `src/app/(tabs)/pomodoro.tsx`
 
 ## Specification
-1. **Defaults:** 25 min focus, 5 min short break, 15 min long break, long break after 4 rounds. All editable on-screen (`PD-10`).
+1. **Defaults & UI:** 25 min focus, 5 min short break, 15 min long break, long break after 4 rounds. All editable on-screen (`PD-10`). Circular SVG progress ring shrinks with remaining time around the centered `MM:SS` countdown, with `Focus` / `Short` / `Long` phase selector buttons.
 2. **State machine (`src/lib/pomodoro.ts`):** `idle`, `running`, `paused`, `waiting_next`. When `phase_end_at <= Date.now()`, transition to `waiting_next` so the user taps to start the next phase (`PD-10`). After `rounds_before_long` focus rounds and 1 long break, reset `round` to `1` automatically.
-3. **Notifications:** On Start/Resume, schedule local notification for `phase_end_at` via `NTF-01` scheduler. On Pause/Reset, cancel it immediately.
+3. **Notifications & Timer-End Alert:** On Start/Resume, schedule local notification for `phase_end_at` via `NTF-01` scheduler. On Pause/Reset, cancel it immediately. When a phase ends, vibrate the phone and ring its default alert/notification sound.
 
 ## Tasks
-- [ ] Implement `src/lib/pomodoro.ts` (phase transitions, restore math) + unit tests
-- [ ] Implement `src/db/repositories/pomodoro.ts` and `usePomodoro` hook (AppState listener + display tick)
-- [ ] Build `PomodoroScreen` and wire `src/app/(tabs)/pomodoro.tsx`
+- [x] Implement `src/lib/pomodoro.ts` (phase transitions, restore math) + unit tests
+- [x] Implement `src/db/repositories/pomodoro.ts` and `usePomodoro` hook (AppState listener + display tick)
+- [x] Build `PomodoroScreen` and wire `src/app/(tabs)/pomodoro.tsx`
 
 ## Acceptance Checks
-- [ ] `npm run check` passes (including `pomodoro.test.ts`)
+- [x] `npm run check` passes (including `pomodoro.test.ts`)
 - [ ] **Manual (test phone):** Start timer, kill app completely, wait 30s, reopen and verify remaining time is exact; verify notification fires on phase end and cancels on pause/reset
 
 ## Out of Scope
