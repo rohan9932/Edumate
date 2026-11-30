@@ -52,7 +52,7 @@
 ### Routine (`routine`)
 | Status | ID | Title | Wave | Depends | Chunk file | Owner | Started | Finished |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| [ ] | `RTN-01` | Routine setup and grid (editable + read-only mode) | 5 | `CRS-01` | [RTN-01-routine-grid.md](file:///home/rohan/Documents/Edumate/docs/plan/routine/RTN-01-routine-grid.md) | | | |
+| [~] | `RTN-01` | Routine setup and grid (editable + read-only mode) | 5 | `CRS-01` | [RTN-01-routine-grid.md](file:///home/rohan/Documents/Edumate/docs/plan/routine/RTN-01-routine-grid.md) | Rohan / Antigravity | 2026-11-30 | |
 
 ### Pomodoro (`pomodoro`)
 | Status | ID | Title | Wave | Depends | Chunk file | Owner | Started | Finished |

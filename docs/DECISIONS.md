@@ -26,9 +26,9 @@ This file tracks all settled architectural/product decisions, Proposed Defaults 
 
 | ID | Proposal | Status | Needed By |
 | --- | --- | --- | --- |
-| `PD-02` | Routine setup also asks first slot start time and active days (preselect Sunday to Thursday). Slots are back to back. | `Proposed` | `RTN-01` |
+| `PD-02` | Routine setup also asks first slot start time and active days (preselect Sunday to Thursday). Slots are back to back. | `Accepted` | `RTN-01` |
 | `PD-03` | Courses get an optional short `code` (e.g., `CSE 2207`) for compact routine cells. | `Accepted` | `FND-03`, `CRS-01`, `RTN-01` |
-| `PD-04` | Changing slot settings shows a warning; entries that no longer fit are removed after confirmation. Overlapping placement asks before stacking. | `Proposed` | `RTN-01` |
+| `PD-04` | Changing slot settings shows a warning; entries that no longer fit are removed after confirmation. Overlapping placement asks before stacking. | `Accepted` | `RTN-01` |
 | `PD-05` | Assignment fields also include optional description and optional due date (no date means no reminder). Exams have only `title`, `course` (auto-selected when created inside a course), and exam `date` (no optional start time, notes, or per-exam alert lead override). | `Accepted` | `FND-03`, `CRS-02`, `NTF-02` |
 | `PD-06` | "Topics this week" on Home includes open overdue topics. Undated topics are excluded. | `Proposed` | `DSH-01` |
 | `PD-07` | Reminder defaults: daily task summary, exam, and assignment alerts at `08:00`; assignment 1 day before; class 10 minutes before. All editable. A habit reminder is an optional time of day. | `Accepted` | `FND-03`, `NTF-02`, `SET-01` |
