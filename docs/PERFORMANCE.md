@@ -24,7 +24,7 @@
 - Build per ABI (`arm64-v8a`, `armeabi-v7a`) instead of universal fat APKs.
 - Enable **R8 minification** and **resource shrinking** in Android release builds.
 - Remove unused template packages and assets.
-- Bundle only Geist font weights `400`, `500`, `600`.
+- Bundle only Geist font weights `400`, `500`, `600`, `700`.
 - Keep themed splash screen visible until fonts, theme, and Drizzle migrations are ready (prevents blank flash).
 
 ---

@@ -24,8 +24,8 @@ export function StubScreen({ variant, title, chunk, description }: StubScreenPro
   const { preference, resolvedTheme, setPreference } = useThemePreference();
 
   return (
-    <ScreenShell edges={variant === 'main' ? ['top'] : ['top', 'bottom']}>
-      <TopBar variant={variant} title={title} />
+    <ScreenShell edges={variant === 'main' ? [] : ['top', 'bottom']}>
+      {variant === 'secondary' ? <TopBar variant="secondary" title={title} /> : null}
       <ScrollView className="flex-1" contentContainerClassName="py-4 gap-4">
         <Card>
           <CardHeader>

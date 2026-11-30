@@ -6,10 +6,12 @@ import { BackHandler, View } from 'react-native';
 import { Button } from '@/components/ui/button';
 import { Icon } from '@/components/ui/icon';
 import { Text } from '@/components/ui/text';
+import { cn } from '@/lib/utils';
 
 interface TopBarMainProps {
   variant: 'main';
   title: string;
+  className?: string;
 }
 
 interface TopBarSecondaryProps {
@@ -17,6 +19,7 @@ interface TopBarSecondaryProps {
   title: string;
   onBack?: () => void;
   rightSlot?: React.ReactNode;
+  className?: string;
 }
 
 export type TopBarProps = TopBarMainProps | TopBarSecondaryProps;
@@ -33,7 +36,7 @@ function handleSecondaryBack(onBack?: () => void) {
   router.replace('/');
 }
 
-/** Shared top header bar for main tabs and secondary screens. */
+/** Shared top header bar: fixed above main tabs or rendered with back button on secondary screens. */
 export function TopBar(props: TopBarProps) {
   const isSecondary = props.variant === 'secondary';
   const onBack = isSecondary ? props.onBack : undefined;
@@ -52,8 +55,12 @@ export function TopBar(props: TopBarProps) {
 
   if (props.variant === 'main') {
     return (
-      <View className="h-14 flex-row items-center justify-between border-b border-border bg-background">
-        <Text className="font-semibold text-lg text-foreground" numberOfLines={1}>
+      <View
+        className={cn(
+          'h-14 flex-row items-center justify-between border-b border-border bg-background',
+          props.className
+        )}>
+        <Text className="font-geist-bold text-lg text-foreground" numberOfLines={1}>
           {props.title}
         </Text>
         <View className="flex-row items-center gap-1">
@@ -79,7 +86,11 @@ export function TopBar(props: TopBarProps) {
   }
 
   return (
-    <View className="h-14 flex-row items-center justify-between border-b border-border bg-background">
+    <View
+      className={cn(
+        'h-14 flex-row items-center justify-between border-b border-border bg-background',
+        props.className
+      )}>
       <View className="flex-1 flex-row items-center gap-1">
         <Button
           variant="ghost"
@@ -89,7 +100,7 @@ export function TopBar(props: TopBarProps) {
           onPress={() => handleSecondaryBack(props.onBack)}>
           <Icon as={ChevronLeft} size={22} strokeWidth={1.75} className="text-foreground" />
         </Button>
-        <Text className="flex-1 font-semibold text-lg text-foreground" numberOfLines={1}>
+        <Text className="flex-1 font-geist-bold text-lg text-foreground" numberOfLines={1}>
           {props.title}
         </Text>
       </View>

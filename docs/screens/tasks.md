@@ -8,7 +8,7 @@
 
 ```text
 +---------------------------------------+
-| Tasks                 [Bell] [Gear]   |  <- TopBar
+| Edumate               [Bell] [Gear]   |  <- Fixed TopBar
 +---------------------------------------+
 | [Clear completed] (when any completed)|
 |                                       |

@@ -51,7 +51,7 @@ Only the packages in Section 1 are pre-approved. **Every other package requires 
 | `@shopify/flash-list` | 60 fps virtualized lists | Rohan | `FND-01` |
 | `@react-native-community/datetimepicker` | Native date & time pickers | Rohan | `FND-01` |
 | `react-native-pager-view`, `react-native-tab-view` | Native swipeable 5-tab pager (`TopTabs`) | Rohan | `FND-01` |
-| `@expo-google-fonts/geist` | Geist font family (bundle weights `400`, `500`, `600` only) | Rohan | `FND-01` |
+| `@expo-google-fonts/geist` | Geist font family (bundle weights `400`, `500`, `600`, `700` only) | Rohan | `FND-01` |
 | `jest`, `jest-expo`, `@types/jest`, `eslint`, `eslint-config-expo` | Unit tests, ESLint, and architectural guard checks | Rohan | `FND-01` |
 | `expo-sharing`, `expo-document-picker` | Manual backup export/import | Master Prompt | `BKP-01` |
 

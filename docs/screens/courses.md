@@ -8,7 +8,7 @@
 
 ```text
 +---------------------------------------+
-| Courses               [Bell] [Gear]   |  <- TopBar
+| Edumate               [Bell] [Gear]   |  <- Fixed TopBar
 +---------------------------------------+
 | Fall 2026          [+ Add Course]     |  <- Active semester header
 |                                       |
