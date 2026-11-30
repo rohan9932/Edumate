@@ -62,7 +62,7 @@
 ### Quick Add (`quick-add`)
 | Status | ID | Title | Wave | Depends | Chunk file | Owner | Started | Finished |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| [ ] | `QAD-01` | Quick-add floating menu and Task/Topic/Exam forms | 6 | `TSK-01`, `CRS-02` | [QAD-01-quick-add.md](file:///home/rohan/Documents/Edumate/docs/plan/quick-add/QAD-01-quick-add.md) | | | |
+| [~] | `QAD-01` | Quick-add floating menu and Task/Topic/Exam forms | 6 | `TSK-01`, `CRS-02` | [QAD-01-quick-add.md](file:///home/rohan/Documents/Edumate/docs/plan/quick-add/QAD-01-quick-add.md) | Rohan / Antigravity | 2026-12-01 | |
 
 ### Dashboard (`dashboard`)
 | Status | ID | Title | Wave | Depends | Chunk file | Owner | Started | Finished |
