@@ -29,7 +29,7 @@ export async function scheduleLocalNotification(
       title: input.title,
       body: input.body,
       data: input.data,
-      sound: true,
+      sound: 'default',
     },
     trigger: {
       type: Notifications.SchedulableTriggerInputTypes.DATE,
@@ -39,6 +39,25 @@ export async function scheduleLocalNotification(
   });
 
   return osId;
+}
+
+/** Fires an immediate local notification (plays default alert tone in foreground). */
+export async function triggerImmediateNotification(
+  input: Omit<ScheduleNotificationInput, 'fireAtMs'>
+): Promise<void> {
+  configureForegroundNotificationHandler();
+  await Notifications.scheduleNotificationAsync({
+    content: {
+      title: input.title,
+      body: input.body,
+      data: input.data,
+      sound: 'default',
+    },
+    trigger:
+      Platform.OS === 'android'
+        ? { type: Notifications.SchedulableTriggerInputTypes.TIME_INTERVAL, seconds: 1, channelId: input.channelId }
+        : null,
+  });
 }
 
 /** Cancels a pending OS notification safely (ignores already-fired/missing IDs). */

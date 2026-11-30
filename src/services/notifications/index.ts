@@ -21,5 +21,6 @@ export {
   cancelLocalNotification,
   getAllScheduledNotifications,
   scheduleLocalNotification,
+  triggerImmediateNotification,
   type ScheduleNotificationInput,
 } from '@/services/notifications/scheduler';

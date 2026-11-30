@@ -22,12 +22,13 @@ import {
   type PomodoroPhase,
   type PomodoroSnapshot,
 } from '@/lib/pomodoro';
-import { triggerLightHaptic } from '@/services/haptics';
+import { triggerLightHaptic, triggerTimerEndVibration } from '@/services/haptics';
 import {
   cancelLocalNotification,
   ensureNotificationPermission,
   registerNotificationChannels,
   scheduleLocalNotification,
+  triggerImmediateNotification,
 } from '@/services/notifications';
 
 const DEFAULT_SNAPSHOT: PomodoroSnapshot = {
@@ -94,15 +95,25 @@ export function usePomodoro() {
 
   React.useEffect(() => {
     if (snapshot.status === 'running' && snapshot.phaseEndAt !== null && nowMs >= snapshot.phaseEndAt) {
+      const expiredRecently = nowMs - snapshot.phaseEndAt < 3_000;
+      const endedPhase = snapshot.phase;
       savePomodoroState({
         status: 'waiting_next',
         phaseEndAt: null,
         remainingMs: 0,
       });
       void cancelActivePomodoroAlert();
-      void triggerLightHaptic();
+      if (expiredRecently) {
+        triggerTimerEndVibration();
+        void triggerImmediateNotification({
+          title: endedPhase === 'focus' ? 'Focus Complete' : 'Break Complete',
+          body: 'Tap to start next phase.',
+          channelId: 'pomodoro',
+          data: { type: 'pomodoro' },
+        });
+      }
     }
-  }, [snapshot.status, snapshot.phaseEndAt, nowMs]);
+  }, [snapshot.status, snapshot.phaseEndAt, snapshot.phase, nowMs]);
 
   const startOrResume = React.useCallback(async () => {
     const currentNow = Date.now();
