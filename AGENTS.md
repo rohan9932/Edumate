@@ -72,3 +72,13 @@ Edumate is a minimal, offline-first study and productivity app (React Native / E
 - Agents may commit and push claims (`main`) and feature work (`feat/<ID>-<slug>`).
 - **Humans merge** feature branches into `main`.
 - Never force push, rewrite history, or commit secrets, API keys, or Android keystores.
+
+---
+
+## 7. Expo & Continuous Native Generation (CNG) Rules
+
+- **Verify SDK 58 APIs:** Read the `expo` version in `package.json` (`~58.1.0`) and consult `https://docs.expo.dev/versions/v58.0.0/` or `https://docs.expo.dev/llms.txt` before using Expo/React Native APIs; never rely on stale training memory.
+- **Expo CLI:** Always install approved Expo packages with `npx expo install <pkg>` (not bare `npm install`), and diagnose issues with `npx expo-doctor` / `npx expo install --fix`.
+- **CNG (`android/` & `ios/`):** Generated native directories are gitignored—never edit them by hand. Configure native behavior in `app.json` / `app.config.ts` and config plugins.
+- **Dev builds:** Libraries with custom native code (`expo-notifications`, etc.) require a development/release build (`npx expo run:android`), not Expo Go.
+- **Expo Router:** Import `Link`, `router`, and `useLocalSearchParams` from `expo-router`. Keep all non-route logic outside `src/app/`.

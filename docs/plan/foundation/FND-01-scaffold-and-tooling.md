@@ -29,15 +29,15 @@ Think of this like `django-admin startproject` plus configuring your linter, tes
    - `check:docs` (tracker/chunk sync, `[x]` chunks have ticked boxes + learning note + activity row, schema/docs sync, dependency table sync)
 
 ## Tasks
-- [ ] Run `create-expo-app` in a temp directory, move into repo, and merge template `AGENTS.md`
-- [ ] Request and record human approval for the batch dependency list in `docs/ARCHITECTURE.md`
-- [ ] Configure NativeWind 4.2 + Tailwind 3.4, Babel, Metro, Drizzle config, and TypeScript strict mode
-- [ ] Implement `npm run check` (`typecheck`, `lint`, `test`, `check:docs`) and pre-push/CI config
-- [ ] Configure Android per-ABI + R8 release build and measure baseline on the test phone
+- [x] Run `create-expo-app` in a temp directory, move into repo, and merge template `AGENTS.md`
+- [x] Request and record human approval for the batch dependency list in `docs/ARCHITECTURE.md`
+- [x] Configure NativeWind 4.2 + Tailwind 3.4, Babel, Metro, Drizzle config, and TypeScript strict mode
+- [x] Implement `npm run check` (`typecheck`, `lint`, `test`, `check:docs`) and pre-push/CI config
+- [x] Configure Android per-ABI + R8 release build and measure baseline on the test phone
 
 ## Acceptance Checks
-- [ ] `npm run check` passes with 0 errors
-- [ ] `npx expo-doctor` reports no blocking issues
+- [x] `npm run check` passes with 0 errors
+- [x] `npx expo-doctor` reports no blocking issues
 - [ ] **Manual (test phone — 4 GB RAM, Android 8.0+):** Build release APK, install fresh, measure and log installed size (target ~50 MB, limit 70 MB) and cold start (`<= 2.5s`) in `docs/PERFORMANCE.md`
 
 ## Out of Scope
