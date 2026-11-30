@@ -57,7 +57,7 @@
 ### Pomodoro (`pomodoro`)
 | Status | ID | Title | Wave | Depends | Chunk file | Owner | Started | Finished |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| [ ] | `POM-01` | Standalone Pomodoro timer with timestamp persistence | 5 | `NTF-01` | [POM-01-pomodoro.md](file:///home/rohan/Documents/Edumate/docs/plan/pomodoro/POM-01-pomodoro.md) | | | |
+| [~] | `POM-01` | Standalone Pomodoro timer with timestamp persistence | 5 | `NTF-01` | [POM-01-pomodoro.md](file:///home/rohan/Documents/Edumate/docs/plan/pomodoro/POM-01-pomodoro.md) | Rohan / Antigravity | 2026-11-30 | |
 
 ### Quick Add (`quick-add`)
 | Status | ID | Title | Wave | Depends | Chunk file | Owner | Started | Finished |
