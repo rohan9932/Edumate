@@ -41,7 +41,7 @@
 ### Habits (`habits`)
 | Status | ID | Title | Wave | Depends | Chunk file | Owner | Started | Finished |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| [ ] | `HAB-01` | Habits, versioned schedules, heatmap, streaks | 4 | `FND-03`, `FND-04` | [HAB-01-habits.md](file:///home/rohan/Documents/Edumate/docs/plan/habits/HAB-01-habits.md) | | | |
+| [~] | `HAB-01` | Habits, versioned schedules, heatmap, streaks | 4 | `FND-03`, `FND-04` | [HAB-01-habits.md](file:///home/rohan/Documents/Edumate/docs/plan/habits/HAB-01-habits.md) | Rohan / Antigravity | 2026-11-30 | |
 
 ### Notifications (`notifications`)
 | Status | ID | Title | Wave | Depends | Chunk file | Owner | Started | Finished |
