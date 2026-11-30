@@ -24,13 +24,13 @@ Notice how we separate **pure sorting/cleanup logic** (`src/lib/tasks.ts`) from 
 4. **Task Detail:** Displays name, priority, date, description, toggle, edit, and delete (`ConfirmModal`).
 
 ## Tasks
-- [ ] Implement `src/lib/tasks.ts` (grouping, priority sort, ring math, 24h purge predicate) + unit tests
-- [ ] Implement `src/db/repositories/tasks.ts` and `useTasks` hook
-- [ ] Build `TasksScreen` (with `FlashList` & Clear completed) and `TaskFormModal`
-- [ ] Build `TaskDetailScreen` and wire `src/app/(tabs)/tasks.tsx` and `src/app/tasks/[id].tsx`
+- [x] Implement `src/lib/tasks.ts` (grouping, priority sort, ring math, 24h purge predicate) + unit tests
+- [x] Implement `src/db/repositories/tasks.ts` and `useTasks` hook
+- [x] Build `TasksScreen` (with `FlashList` & Clear completed) and `TaskFormModal`
+- [x] Build `TaskDetailScreen` and wire `src/app/(tabs)/tasks.tsx` and `src/app/tasks/[id].tsx`
 
 ## Acceptance Checks
-- [ ] `npm run check` passes (including `tasks.test.ts`)
+- [x] `npm run check` passes (including `tasks.test.ts`)
 - [ ] **Manual (test phone):** Create tasks across all 4 groups, check/uncheck, tap Clear completed, open Task Detail, edit and delete
 
 ## Out of Scope
