@@ -32,7 +32,7 @@
 ```
 
 ## Components Used
-- `TopBar`, `ScreenShell`, `Card`, `Badge` (non-colour Theory vs Lab distinction), `Button`, `ConfirmModal`, `EmptyState`, `FloatingAddButton`.
+- `TopBar`, `ScreenShell`, `Card`, `Badge` (non-colour Theory vs Lab distinction), `Button`, `FormDialog` (course/semester forms), `ConfirmModal`, `EmptyState`, `FloatingAddButton`.
 
 ## States
 - **No active semester / no courses:** `EmptyState` with **Add course** CTA (asks for semester name first if no active semester exists, per `PD-12`).

@@ -4,7 +4,7 @@
 **Date:** 2026-11-30
 
 ## 1. What Was Built
-We implemented the full Tasks feature end to end: pure grouping/priority-sorting/cleanup rules in `src/lib/tasks.ts` with unit tests, Drizzle SQLite CRUD queries in `src/db/repositories/tasks.ts`, the reactive `useTasks` and `useTaskDetail` hooks in `src/hooks/tasks/useTasks.ts`, the main `TasksScreen` (`FlashList` + Clear completed + `FloatingAddButton`), `TaskFormModal` (Add/Edit bottom sheet), `TaskRow`, secondary `TaskDetailScreen`, and thin routes (`src/app/(tabs)/tasks.tsx`, `src/app/tasks/[id].tsx`).
+We implemented the full Tasks feature end to end: pure grouping/priority-sorting/cleanup rules in `src/lib/tasks.ts` with unit tests, Drizzle SQLite CRUD queries in `src/db/repositories/tasks.ts`, the reactive `useTasks` and `useTaskDetail` hooks in `src/hooks/tasks/useTasks.ts`, the main `TasksScreen` (`FlashList` + Clear completed + `FloatingAddButton`), `TaskFormModal` (centered overlayed `FormDialog`), `TaskRow`, secondary `TaskDetailScreen`, and thin routes (`src/app/(tabs)/tasks.tsx`, `src/app/tasks/[id].tsx`).
 
 ## 2. Key Concepts (Plain Words)
 - **Soft-Hide vs. 24-Hour Auto-Purge (`hiddenAt`):** Tapping **Clear completed** sets `hiddenAt` on visible completed tasks instead of deleting them immediately. That hides them from the Tasks list while keeping their `completedAt` intact for Today's Tasks summary ring math. Any completed task older than 24 hours is permanently deleted on screen mount and when the app returns to foreground (`AppState` `'active'`).
@@ -19,7 +19,7 @@ We implemented the full Tasks feature end to end: pure grouping/priority-sorting
 - `src/db/repositories/tasks.ts` — Live Drizzle queries (`allTasksQuery`, `taskByIdQuery`) and mutations (`createTask`, `updateTask`, `toggleTaskCompletion`, `clearCompletedTasks`, `deleteTask`, `purgeExpiredCompletedTasks`).
 - `src/hooks/tasks/useTasks.ts` — Live `useTasks()` and `useTaskDetail()` hooks with mount/foreground 24h cleanup, haptics, and notification reconcile trigger.
 - `src/components/tasks/TaskRow.tsx` — Memoized task row with `Checkbox`, strikethrough title, Overdue/Future due date display, and `PD-15` priority `Badge`.
-- `src/components/tasks/TaskFormModal.tsx` — Bottom-sheet Add/Edit form with name validation, `P1..P4` priority selector, `DateTimePicker` due date, and notes.
+- `src/components/tasks/TaskFormModal.tsx` — Overlayed `FormDialog` Add/Edit form with name validation, `P1..P4` priority selector, `DateTimePicker` due date, and notes.
 - `src/components/tasks/TasksScreen.tsx` — Main Tasks screen with `FlashList` section headers, conditional **Clear completed** action, empty state, and Quick-Add FAB.
 - `src/components/tasks/TaskDetailScreen.tsx` — Secondary detail screen with completion toggle + timestamp, metadata card, Edit modal, Delete confirmation modal, and missing-task fallback.
 - `src/app/(tabs)/tasks.tsx` & `src/app/tasks/[id].tsx` — Thin Expo Router entry points.

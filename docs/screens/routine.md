@@ -23,7 +23,7 @@
 ```
 
 ## Components Used
-- `TopBar` (secondary back button), `ScreenShell`, `RoutineGrid` (from `src/components/common/`, editable mode), `BottomSheet` (add/edit entry), `ConfirmModal` (slot settings shrink / overlap stack prompt), `Button`.
+- `TopBar` (secondary back button), `ScreenShell`, `RoutineGrid` (from `src/components/common/`, editable mode), `FormDialog` (add/edit entry), `ConfirmModal` (slot settings shrink / overlap stack prompt), `Button`.
 
 ## States
 - **First visit (no `routine_settings`):** Setup form asking: semester name (if none yet, `PD-12`), number of slots, minutes per slot, first slot start time (`PD-02`), and active days (`PD-02`, Sun–Thu preselected).
@@ -32,6 +32,6 @@
 - **Settings change:** Reducing slot count or active days warns and removes out-of-bounds entries on confirmation (`PD-04`).
 
 ## Actions
-- Tap empty cell or **+ Add Class** → opens Entry sheet (`course`, `day`, `startSlot`, `spanSlots`, `room`).
-- Tap existing entry (or stacked cell → sheet listing both entries) → edit/delete entry, calls `requestReconcile()`.
+- Tap empty cell or **+ Add Class** → opens Entry dialog (`FormDialog`: `course`, `day`, `startSlot`, `spanSlots`, `room`).
+- Tap existing entry (or stacked cell → `FormDialog` listing both entries) → edit/delete entry, calls `requestReconcile()`.
 - Tap **Slot Settings** → edit grid configuration.

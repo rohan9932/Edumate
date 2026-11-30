@@ -28,7 +28,7 @@ Full-Screen Form (e.g., /quick-add/exam):
 ```
 
 ## Components Used
-- `TopBar` (secondary back button on full-screen forms), `ScreenShell`, `BottomSheet` or overlay menu, `Input`, `Textarea`, `Select`, `DateTimePicker`, `Button`, `Toast`.
+- `TopBar` (secondary back button on full-screen forms), `ScreenShell`, `FormDialog` / overlay menu, `Input`, `Textarea`, `Select`, `DateTimePicker`, `Button`, `Toast`.
 
 ## States
 - **No current-semester courses:** When choosing **Topic** or **Exam**, show prompt offering to create a course first.

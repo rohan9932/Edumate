@@ -22,7 +22,7 @@ The routine grid is placed in `src/components/common/RoutineGrid.tsx` so both th
 1. **First visit setup:** Ask semester name (if none yet, `PD-12`), slot count, slot duration (min), first slot start time (`PD-02`), and active days (`PD-02`, Sun–Thu preselected).
 2. **Grid (`RoutineGrid.tsx`):** Days as rows (fixed left column), time slots as columns (fixed top header), horizontal scroll for slot columns. Supports `readOnly` prop for `CRS-03`.
 3. **Entries:** Pick from current-semester courses (offer to add a course if none). Choose consecutive `spanSlots` and `room` (no section label needed).
-4. **Stacking & Settings change (`PD-04`):** Max 2 stacked entries per slot; overlapping placement asks before stacking, and tapping a stacked cell opens a sheet listing both entries for edit/delete. Reducing slot count or active days warns and removes out-of-bounds entries on confirmation.
+4. **Stacking & Settings change (`PD-04`):** Max 2 stacked entries per slot; overlapping placement asks before stacking, and tapping a stacked cell opens an overlayed dialog (`FormDialog`) listing both entries for edit/delete. Reducing slot count or active days warns and removes out-of-bounds entries on confirmation.
 
 ## Tasks
 - [ ] Implement `src/lib/routine.ts` (slot time labels, span collision, max-2 stack validation, out-of-bounds pruning) + unit tests

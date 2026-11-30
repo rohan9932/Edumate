@@ -26,7 +26,7 @@
 ```
 
 ## Components Used
-- `TopBar` (secondary back button), `ScreenShell`, `Card`, `Badge`, `Checkbox`, `Select` (assignment status: `Not started`, `Working`, `Finished`), `Button`, `BottomSheet` / forms, `ConfirmModal`, `EmptyState`.
+- `TopBar` (secondary back button), `ScreenShell`, `Card`, `Badge`, `Checkbox`, `Select` (assignment status: `Not started`, `Working`, `Finished`), `Button`, `FormDialog` for create/edit forms, `ConfirmModal`, `EmptyState`.
 
 ## States
 - **Empty (per section):** Compact inline empty message (e.g., `"No topics yet"`).

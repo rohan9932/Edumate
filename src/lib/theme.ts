@@ -123,6 +123,12 @@ export function getThemeTokens(theme: ResolvedTheme): ThemeTokens {
   return THEME_TOKENS[theme];
 }
 
+/** High-contrast input placeholder colors so hints remain legible in dark mode. */
+export const INPUT_PLACEHOLDER_COLORS: Record<ResolvedTheme, string> = {
+  light: THEME_TOKENS.light.mutedForeground,
+  dark: 'hsl(0, 0%, 82%)',
+};
+
 const GEIST_NAV_FONTS = {
   regular: { fontFamily: 'Geist_400Regular', fontWeight: '400' as const },
   medium: { fontFamily: 'Geist_500Medium', fontWeight: '500' as const },

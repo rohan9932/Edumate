@@ -1,26 +1,50 @@
-import { cn } from '@/lib/utils';
+import { useColorScheme } from 'nativewind';
+import * as React from 'react';
 import { Platform, TextInput } from 'react-native';
 
-function Input({ className, ...props }: React.ComponentProps<typeof TextInput> & React.RefAttributes<TextInput>) {
+import { INPUT_PLACEHOLDER_COLORS } from '@/lib/theme';
+import { cn } from '@/lib/utils';
+
+function Input({
+  className,
+  placeholderTextColor,
+  onFocus,
+  onBlur,
+  ...props
+}: React.ComponentProps<typeof TextInput> & React.RefAttributes<TextInput>) {
+  const { colorScheme } = useColorScheme();
+  const [isFocused, setIsFocused] = React.useState(false);
+  const resolvedTheme = colorScheme === 'dark' ? 'dark' : 'light';
+
   return (
     <TextInput
       className={cn(
-        'dark:bg-input/30 border-input bg-background text-foreground flex h-10 w-full min-w-0 flex-row items-center rounded-md border px-3 py-1 text-base leading-5 shadow-sm shadow-black/5 sm:h-9',
+        'border-input bg-background text-foreground dark:border-foreground/30 dark:bg-secondary/50 flex h-10 w-full min-w-0 flex-row items-center rounded-md border px-3 py-1 text-base leading-5 shadow-sm shadow-black/5 sm:h-9',
+        isFocused && 'border-primary dark:border-foreground',
         props.editable === false &&
-        cn(
-          'opacity-50',
-          Platform.select({ web: 'disabled:pointer-events-none disabled:cursor-not-allowed' })
-        ),
+          cn(
+            'opacity-50',
+            Platform.select({ web: 'disabled:pointer-events-none disabled:cursor-not-allowed' })
+          ),
         Platform.select({
           web: cn(
             'placeholder:text-muted-foreground selection:bg-primary selection:text-primary-foreground outline-none transition-[color,box-shadow] md:text-sm',
             'focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px]',
             'aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive'
           ),
-          native: 'placeholder:text-muted-foreground/50',
+          native: 'placeholder:text-muted-foreground',
         }),
         className
       )}
+      placeholderTextColor={placeholderTextColor ?? INPUT_PLACEHOLDER_COLORS[resolvedTheme]}
+      onFocus={(event) => {
+        setIsFocused(true);
+        onFocus?.(event);
+      }}
+      onBlur={(event) => {
+        setIsFocused(false);
+        onBlur?.(event);
+      }}
       {...props}
     />
   );

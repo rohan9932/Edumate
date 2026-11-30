@@ -31,7 +31,7 @@
 ```
 
 ## Components Used
-- `TopBar`, `ScreenShell`, `FlashList`, `Checkbox`, `Badge` (priority `P1`–`P4` with label + `PD-15` colour), `Button` (`Clear completed`), `FloatingAddButton`, `EmptyState`.
+- `TopBar`, `ScreenShell`, `FlashList`, `FormDialog` (`TaskFormModal`), `Checkbox`, `Badge` (priority `P1`–`P4` with label + `PD-15` colour), `Button` (`Clear completed`), `FloatingAddButton`, `EmptyState`.
 
 ## States
 - **Empty:** `EmptyState` (`"No tasks yet"`, CTA `"Add a task"`).
@@ -41,4 +41,4 @@
 - Tap checkbox → toggles `completed_at`, triggers light haptic, calls `requestReconcile()`.
 - Tap task row → `/tasks/[id]` (Task Detail).
 - Tap **Clear completed** → sets `hidden_at = Date.now()` on all visible completed tasks.
-- Tap FAB (`+`) → Quick-Add menu (or Task form).
+- Tap FAB (`+`) → opens `TaskFormModal` (`FormDialog` overlayed dialog) or Quick-Add menu (`QAD-01`).

@@ -1,7 +1,7 @@
 import * as React from 'react';
 import { Pressable, View } from 'react-native';
 
-import { BottomSheet } from '@/components/common/BottomSheet';
+import { FormDialog } from '@/components/common/FormDialog';
 import { DateTimePicker } from '@/components/common/DateTimePicker';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -131,14 +131,13 @@ function TaskFormBody({
   );
 }
 
-/** Bottom-sheet modal form for creating or editing a task. */
+/** Overlayed dialog modal form for creating or editing a task. */
 export function TaskFormModal({ open, initialTask, onClose, onSubmit }: TaskFormModalProps) {
   return (
-    <BottomSheet
+    <FormDialog
       open={open}
       onClose={onClose}
-      title={initialTask ? 'Edit Task' : 'New Task'}
-      scrollable>
+      title={initialTask ? 'Edit Task' : 'New Task'}>
       {open ? (
         <TaskFormBody
           key={initialTask ? `edit-${initialTask.id}` : 'create'}
@@ -147,6 +146,6 @@ export function TaskFormModal({ open, initialTask, onClose, onSubmit }: TaskForm
           onSubmit={onSubmit}
         />
       ) : null}
-    </BottomSheet>
+    </FormDialog>
   );
 }
