@@ -33,13 +33,13 @@ This file tracks all settled architectural/product decisions, Proposed Defaults 
 | `PD-06` | "Topics this week" on Home includes open overdue topics. Undated topics are excluded. | `Proposed` | `DSH-01` |
 | `PD-07` | Reminder defaults: daily task summary, exam, and assignment alerts at `08:00`; assignment 1 day before; class 10 minutes before. All editable. A habit reminder is an optional time of day. | `Proposed` | `FND-03`, `NTF-02`, `SET-01` |
 | `PD-08` | Habit schedule counts from its creation date. | `Proposed` | `FND-03`, `HAB-01` |
-| `PD-09` | Theme options are Light, Dark, System (default `System`). | `Proposed` | `FND-02`, `SET-01` |
+| `PD-09` | Theme options are Light, Dark, System (default `System`). | `Accepted` | `FND-02`, `SET-01` |
 | `PD-10` | Pomodoro durations are edited on the Pomodoro screen; the next phase waits for a tap. No session history. | `Proposed` | `POM-01` |
-| `PD-11` | Quick-add floating button appears on Home, Tasks, and Courses. | `Proposed` | `FND-02`, `QAD-01` |
+| `PD-11` | Quick-add floating button appears on Tasks and Courses (omitted from Home). | `Accepted` | `FND-02`, `QAD-01` |
 | `PD-12` | The "Archive semester" button and the entry to the Archived semesters screen both live on the Courses screen. On first course creation or routine setup, whichever comes first, ask for the semester name. | `Proposed` | `CRS-01`, `RTN-01`, `CRS-03` |
 | `PD-13` | Manual export is one versioned JSON file (not a raw `.db` copy). Import replaces all local data (no merge) after a warning modal, and first saves a safety copy on the device. | `Proposed` | `BKP-01` |
 | `PD-14` | Cold start target: 2.5 seconds or less on the test phone (4 GB RAM, Android 8.0+), release build. | `Accepted` | `FND-01`, `REL-01` |
-| `PD-15` | Priority colours: P1 red, P2 amber, P3 blue, P4 muted grey. | `Proposed` | `FND-02`, `TSK-01` |
+| `PD-15` | Priority colours: P1 red, P2 amber, P3 blue, P4 muted grey. | `Accepted` | `FND-02`, `TSK-01` |
 
 *(Note: `PD-01` is intentionally absent; numbering begins at `PD-02`.)*
 

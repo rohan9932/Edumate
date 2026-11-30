@@ -6,7 +6,7 @@
 ## Layout Sketch
 
 ```text
-Quick-Add Menu (from FAB on Home, Tasks, Courses):
+Quick-Add Menu (from FAB on Tasks, Courses):
 +---------------------------------------+
 |                                       |
 |                    [ + New Task   ]   |
