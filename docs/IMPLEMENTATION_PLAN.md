@@ -1,0 +1,102 @@
+# Implementation Plan & Live Tracker — Edumate
+
+**Status legend:** `[ ]` not started · `[~]` claimed / in progress · `[x]` done and ready to merge · `[!]` blocked  
+**Owner format:** `builder / agent` (Lane 1 = `Rohan`, Lane 2 = `Shakib`; humans may swap)
+
+---
+
+## Schema Lock
+
+> Only the lock holder may edit `src/db/schema/` or generate migrations in `src/db/migrations/`.
+
+| Held by | Chunk | Since |
+| --- | --- | --- |
+| *(none)* | *(none)* | *(none)* |
+
+---
+
+## Chunk Tables
+
+### Foundation (`foundation`)
+| Status | ID | Title | Wave | Depends | Chunk file | Owner | Started | Finished |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [x] | `DOC-00` | Documentation and agent rules | 0 | none | [DOC-00-documentation.md](file:///home/rohan/Documents/Edumate/docs/plan/foundation/DOC-00-documentation.md) | Rohan / Antigravity | 2026-11-30 | 2026-11-30 |
+| [ ] | `FND-01` | Scaffold, tooling, guard scripts, dependency approval, release-build baseline | 1 | `DOC-00` | [FND-01-scaffold-and-tooling.md](file:///home/rohan/Documents/Edumate/docs/plan/foundation/FND-01-scaffold-and-tooling.md) | | | |
+| [ ] | `FND-02` | Theme, library components, top bar with back button, bottom nav, swipeable main screens, route stubs, splash | 2 | `FND-01` | [FND-02-theme-and-navigation.md](file:///home/rohan/Documents/Edumate/docs/plan/foundation/FND-02-theme-and-navigation.md) | | | |
+| [ ] | `FND-03` | Full schema, first migration, repositories base, date helpers, service stubs | 2 | `FND-01` | [FND-03-schema-and-services.md](file:///home/rohan/Documents/Edumate/docs/plan/foundation/FND-03-schema-and-services.md) | | | |
+| [ ] | `FND-04` | Custom shared components: ring, sheet, pickers, floating button, empty states, confirm modal, toast | 3 | `FND-02` | [FND-04-shared-components.md](file:///home/rohan/Documents/Edumate/docs/plan/foundation/FND-04-shared-components.md) | | | |
+
+### Courses (`courses`)
+| Status | ID | Title | Wave | Depends | Chunk file | Owner | Started | Finished |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [ ] | `CRS-01` | Semesters, course list and form, archive flow | 4 | `FND-03`, `FND-04` | [CRS-01-semesters-and-courses.md](file:///home/rohan/Documents/Edumate/docs/plan/courses/CRS-01-semesters-and-courses.md) | | | |
+| [ ] | `CRS-02` | Course detail: topics, assignments, exams | 5 | `CRS-01` | [CRS-02-course-detail.md](file:///home/rohan/Documents/Edumate/docs/plan/courses/CRS-02-course-detail.md) | | | |
+| [ ] | `CRS-03` | Archived semesters screen (read-only) | 6 | `CRS-02`, `RTN-01` | [CRS-03-archived-semesters.md](file:///home/rohan/Documents/Edumate/docs/plan/courses/CRS-03-archived-semesters.md) | | | |
+
+### Tasks (`tasks`)
+| Status | ID | Title | Wave | Depends | Chunk file | Owner | Started | Finished |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [ ] | `TSK-01` | Tasks CRUD, grouping, 24h cleanup, detail screen | 4 | `FND-03`, `FND-04` | [TSK-01-tasks.md](file:///home/rohan/Documents/Edumate/docs/plan/tasks/TSK-01-tasks.md) | | | |
+
+### Habits (`habits`)
+| Status | ID | Title | Wave | Depends | Chunk file | Owner | Started | Finished |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [ ] | `HAB-01` | Habits, versioned schedules, heatmap, streaks | 4 | `FND-03`, `FND-04` | [HAB-01-habits.md](file:///home/rohan/Documents/Edumate/docs/plan/habits/HAB-01-habits.md) | | | |
+
+### Notifications (`notifications`)
+| Status | ID | Title | Wave | Depends | Chunk file | Owner | Started | Finished |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [ ] | `NTF-01` | Notification base: permissions, channels, scheduling wrapper | 4 | `FND-03`, `FND-04` | [NTF-01-notifications-base.md](file:///home/rohan/Documents/Edumate/docs/plan/notifications/NTF-01-notifications-base.md) | | | |
+| [ ] | `NTF-02` | All reminders, reconcile engine, history screen | 6 | `NTF-01`, `TSK-01`, `HAB-01`, `CRS-02`, `RTN-01` | [NTF-02-notifications-reconcile-and-history.md](file:///home/rohan/Documents/Edumate/docs/plan/notifications/NTF-02-notifications-reconcile-and-history.md) | | | |
+
+### Routine (`routine`)
+| Status | ID | Title | Wave | Depends | Chunk file | Owner | Started | Finished |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [ ] | `RTN-01` | Routine setup and grid (editable + read-only mode) | 5 | `CRS-01` | [RTN-01-routine-grid.md](file:///home/rohan/Documents/Edumate/docs/plan/routine/RTN-01-routine-grid.md) | | | |
+
+### Pomodoro (`pomodoro`)
+| Status | ID | Title | Wave | Depends | Chunk file | Owner | Started | Finished |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [ ] | `POM-01` | Standalone Pomodoro timer with timestamp persistence | 5 | `NTF-01` | [POM-01-pomodoro.md](file:///home/rohan/Documents/Edumate/docs/plan/pomodoro/POM-01-pomodoro.md) | | | |
+
+### Quick Add (`quick-add`)
+| Status | ID | Title | Wave | Depends | Chunk file | Owner | Started | Finished |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [ ] | `QAD-01` | Quick-add floating menu and Task/Topic/Exam forms | 6 | `TSK-01`, `CRS-02` | [QAD-01-quick-add.md](file:///home/rohan/Documents/Edumate/docs/plan/quick-add/QAD-01-quick-add.md) | | | |
+
+### Dashboard (`dashboard`)
+| Status | ID | Title | Wave | Depends | Chunk file | Owner | Started | Finished |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [ ] | `DSH-01` | Home dashboard: rings, tasks, exams, classes, topics | 6 | `TSK-01`, `HAB-01`, `CRS-02`, `RTN-01` | [DSH-01-home-dashboard.md](file:///home/rohan/Documents/Edumate/docs/plan/dashboard/DSH-01-home-dashboard.md) | | | |
+
+### Settings (`settings`)
+| Status | ID | Title | Wave | Depends | Chunk file | Owner | Started | Finished |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [ ] | `SET-01` | Settings: theme, vibration, notification preferences | 7 | `NTF-02` | [SET-01-settings.md](file:///home/rohan/Documents/Edumate/docs/plan/settings/SET-01-settings.md) | | | |
+
+### Release (`release`)
+| Status | ID | Title | Wave | Depends | Chunk file | Owner | Started | Finished |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [ ] | `REL-01` | Polish, performance and size pass, release APK | 8 | All above (`DOC-00`..`SET-01`) | [REL-01-polish-and-release.md](file:///home/rohan/Documents/Edumate/docs/plan/release/REL-01-polish-and-release.md) | | | |
+
+### Backup (`backup`)
+| Status | ID | Title | Wave | Depends | Chunk file | Owner | Started | Finished |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [ ] | `BKP-01` | Manual export and import: versioned JSON, atomic restore, Backup screen | 9 | `REL-01` | [BKP-01-manual-backup.md](file:///home/rohan/Documents/Edumate/docs/plan/backup/BKP-01-manual-backup.md) | | | |
+| [ ] | `BKP-02` | Android Auto Backup setup, `bmgr` restore tests, final release build | 10 | `BKP-01` | [BKP-02-auto-backup-and-final-release.md](file:///home/rohan/Documents/Edumate/docs/plan/backup/BKP-02-auto-backup-and-final-release.md) | | | |
+
+---
+
+## Activity Log (Append-Only)
+
+| Date | ID | Builder | Agent | What was done | Verified how | Branch or PR |
+| --- | --- | --- | --- | --- | --- | --- |
+| 2026-11-30 | `DOC-00` | Rohan | Antigravity | Created `AGENTS.md` and full `docs/` tree (specs, schema, architecture, screens, chunk plans, tracker). | Verified all files exist, links resolve, `AGENTS.md` < 12,000 chars, no dependency cycles. | `main` |
+
+---
+
+## Deviation Log (Append-Only)
+
+| Date | ID | What | Why | Impact | Approved by |
+| --- | --- | --- | --- | --- | --- |
+| *(none)* | | | | | |

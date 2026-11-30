@@ -1,0 +1,124 @@
+# Design System — Edumate
+
+Source of truth: **React Native Reusables** (`https://reactnativereusables.com`), **NativeWind** variant.
+Use its components, spacing, border radius, typography, and variants unmodified. Visual reference screenshots live in `docs/reference/`.
+
+---
+
+## 1. Core Rules
+
+1. **CLI-managed UI primitives:** Add library components with `npx @react-native-reusables/cli@latest add <name>`. Never hand-rewrite a component the library provides.
+2. **Phone sizes:** Keep default phone sizes (`Button` default `h-10`, small `h-9`, icon `h-10 w-10`; body text `text-sm`). No oversized controls.
+3. **Typography:** Font family **Geist**, bundling **only** weights `400`, `500`, and `600`.
+4. **Icons:** `lucide-react-native` only.
+5. **Monochrome discipline:** Monochrome everywhere. Colour is allowed **only** in:
+   - Destructive / error states (`destructive`)
+   - Task priority `P1`–`P4` (always paired with its text label, never colour alone; `PD-15`: P1 red, P2 amber, P3 blue, P4 muted grey)
+   - Habit calendar heatmap (uses `chart-*` tokens)
+   - Dashboard stat rings (uses `chart-*` tokens)
+6. **Theory vs Lab:** Distinguished **without colour** (text badge `"Theory"` / `"Lab"` and distinct bar/border style).
+7. **No hard-coded colours:** Never use hex/rgb literals in components. Every screen must be verified in both **Light** and **Dark** themes.
+8. **Motion & scrolling:** Native momentum scrolling (Lenis-like feel without installing Lenis). Keep JS thread free; run animations with Reanimated on the UI thread; never drive scroll position from JS. Haptics are light, routed through `src/services/haptics.ts`, and respect the Settings toggle.
+
+---
+
+## 2. Design Tokens (`src/global.css` & `src/lib/theme.ts`)
+
+Copy these tokens **verbatim** into `src/global.css` and mirror them in `src/lib/theme.ts`:
+
+```css
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 3.9%;
+    --primary: 0 0% 9%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 0 0% 96.1%;
+    --secondary-foreground: 0 0% 9%;
+    --muted: 0 0% 96.1%;
+    --muted-foreground: 0 0% 45.1%;
+    --accent: 0 0% 96.1%;
+    --accent-foreground: 0 0% 9%;
+    --destructive: 0 84.2% 60.2%;
+    --border: 0 0% 89.8%;
+    --input: 0 0% 89.8%;
+    --ring: 0 0% 63%;
+    --radius: 0.625rem;
+    --chart-1: 12 76% 61%;
+    --chart-2: 173 58% 39%;
+    --chart-3: 197 37% 24%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+  }
+
+  .dark:root {
+    --background: 0 0% 3.9%;
+    --foreground: 0 0% 98%;
+    --card: 0 0% 3.9%;
+    --card-foreground: 0 0% 98%;
+    --popover: 0 0% 3.9%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 0 0% 98%;
+    --primary-foreground: 0 0% 9%;
+    --secondary: 0 0% 14.9%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 0 0% 14.9%;
+    --muted-foreground: 0 0% 63.9%;
+    --accent: 0 0% 14.9%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 70.9% 59.4%;
+    --border: 0 0% 14.9%;
+    --input: 0 0% 14.9%;
+    --ring: 300 0% 45%;
+    --chart-1: 220 70% 50%;
+    --chart-2: 160 60% 45%;
+    --chart-3: 30 80% 55%;
+    --chart-4: 280 65% 60%;
+    --chart-5: 340 75% 55%;
+  }
+}
+```
+
+---
+
+## 3. Component Inventory
+
+### 3.1 Library Components (`src/components/ui/`)
+Installed via `@react-native-reusables/cli`:
+- `button` (including `variant="ghost"` `size="icon"` `h-10 w-10` for back button)
+- `text`
+- `card`
+- `input`
+- `textarea`
+- `checkbox`
+- `switch`
+- `badge`
+- `dialog` / `alert-dialog`
+- `select` / `dropdown-menu`
+- `separator`
+- `progress`
+
+### 3.2 Layout Components (`src/components/layout/`, Chunk `FND-02`)
+- `ScreenShell`: Safe-area wrapper with consistent horizontal padding and background token.
+- `TopBar`: Main screen variant (title + Notifications icon + Settings icon) and Secondary screen variant (left `ChevronLeft` ghost icon button + title).
+- `BottomNav`: Custom 5-item bottom bar synced with `TopTabs` swipe pager.
+
+### 3.3 Custom Shared Components (`src/components/common/`, Chunk `FND-04` & `RTN-01`)
+Built strictly from the CSS/theme tokens above:
+- `StatRing`: Circular progress ring using `react-native-svg` and `chart-*` tokens.
+- `BottomSheet`: Accessible modal/sheet that closes on Android system back first.
+- `DateTimePicker`: Date (`YYYY-MM-DD`) and time (`HH:MM`) picker wrapper.
+- `FloatingAddButton`: Quick-add FAB (`h-12 w-12` / `rounded-full`) using primary tokens.
+- `EmptyState`: Centered monochrome icon, title, subtitle, and optional CTA button.
+- `ConfirmModal`: Destructive/warning confirmation dialog built on `AlertDialog`.
+- `Toast`: Non-blocking feedback banner.
+- `CalendarHeatmap`: Habit completion grid using `chart-*` and `muted` tokens (in `src/components/habits/` or `common/`).
+- `RoutineGrid`: Horizontal-scrolling timetable with fixed day column & time header, supporting edit and read-only modes (`RTN-01`, placed in `src/components/common/` so Archived Semesters can reuse it).
