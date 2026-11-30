@@ -25,13 +25,13 @@ The routine grid is placed in `src/components/common/RoutineGrid.tsx` so both th
 4. **Stacking & Settings change (`PD-04`):** Max 2 stacked entries per slot; overlapping placement asks before stacking, and tapping a stacked cell opens an overlayed dialog (`FormDialog`) listing both entries for edit/delete. Reducing slot count or active days warns and removes out-of-bounds entries on confirmation.
 
 ## Tasks
-- [ ] Implement `src/lib/routine.ts` (slot time labels, span collision, max-2 stack validation, out-of-bounds pruning) + unit tests
-- [ ] Implement `src/db/repositories/routine.ts` and `useRoutine` hook
-- [ ] Build `src/components/common/RoutineGrid.tsx` (fixed day/time headers, horizontal scroll, `readOnly` mode)
-- [ ] Build `RoutineSetupForm`, `RoutineEntryModal`, and `RoutineScreen`; wire `src/app/routine.tsx`
+- [x] Implement `src/lib/routine.ts` (slot time labels, span collision, max-2 stack validation, out-of-bounds pruning) + unit tests
+- [x] Implement `src/db/repositories/routine.ts` and `useRoutine` hook
+- [x] Build `src/components/common/RoutineGrid.tsx` (fixed day/time headers, horizontal scroll, `readOnly` mode)
+- [x] Build `RoutineSetupForm`, `RoutineEntryModal`, and `RoutineScreen`; wire `src/app/routine.tsx`
 
 ## Acceptance Checks
-- [ ] `npm run check` passes (including `routine.test.ts`)
+- [x] `npm run check` passes (including `routine.test.ts`)
 - [ ] **Manual (test phone):** Set up 12×50m grid, add a 3-slot lab, stack 2 labs in the same time, scroll horizontally, shrink slots with warning
 
 ## Out of Scope
