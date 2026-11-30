@@ -19,6 +19,7 @@ import { Text } from '@/components/ui/text';
 import { DbProvider, useDbStatus } from '@/db/DbProvider';
 import { SwipeLockProvider } from '@/hooks/useSwipeLock';
 import { ThemePreferenceProvider, useThemePreference } from '@/hooks/useThemePreference';
+import { startNotificationReconciler } from '@/services/notifications';
 
 SplashScreen.preventAutoHideAsync();
 
@@ -44,6 +45,11 @@ function RootNavigator() {
       SplashScreen.hideAsync();
     }
   }, [bootReady]);
+
+  React.useEffect(() => {
+    if (!dbReady || dbError) return;
+    return startNotificationReconciler();
+  }, [dbReady, dbError]);
 
   if (!bootReady) {
     return null;
