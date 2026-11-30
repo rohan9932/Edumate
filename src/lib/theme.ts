@@ -126,8 +126,8 @@ export function getThemeTokens(theme: ResolvedTheme): ThemeTokens {
 const GEIST_NAV_FONTS = {
   regular: { fontFamily: 'Geist_400Regular', fontWeight: '400' as const },
   medium: { fontFamily: 'Geist_500Medium', fontWeight: '500' as const },
-  bold: { fontFamily: 'Geist_600SemiBold', fontWeight: '600' as const },
-  heavy: { fontFamily: 'Geist_600SemiBold', fontWeight: '600' as const },
+  bold: { fontFamily: 'Geist_700Bold', fontWeight: '700' as const },
+  heavy: { fontFamily: 'Geist_700Bold', fontWeight: '700' as const },
 };
 
 /** React Navigation theme objects backed by Edumate monochrome tokens. */

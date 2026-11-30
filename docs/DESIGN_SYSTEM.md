@@ -9,7 +9,7 @@ Use its components, spacing, border radius, typography, and variants unmodified.
 
 1. **CLI-managed UI primitives:** Add library components with `npx @react-native-reusables/cli@latest add <name>`. Never hand-rewrite a component the library provides.
 2. **Phone sizes:** Keep default phone sizes (`Button` default `h-10`, small `h-9`, icon `h-10 w-10`; body text `text-sm`). No oversized controls.
-3. **Typography:** Font family **Geist**, bundling **only** weights `400`, `500`, and `600`.
+3. **Typography:** Font family **Geist**, bundling **only** weights `400`, `500`, `600`, and `700` (with `700` bold used for `TopBar` titles and highlighted `BottomNav` labels).
 4. **Icons:** `lucide-react-native` only.
 5. **Monochrome discipline:** Monochrome everywhere. Colour is allowed **only** in:
    - Destructive / error states (`destructive`)
@@ -108,8 +108,8 @@ Installed via `@react-native-reusables/cli`:
 
 ### 3.2 Layout Components (`src/components/layout/`, Chunk `FND-02`)
 - `ScreenShell`: Safe-area wrapper with consistent horizontal padding and background token.
-- `TopBar`: Main screen variant (title + Notifications icon + Settings icon) and Secondary screen variant (left `ChevronLeft` ghost icon button + title).
-- `BottomNav`: Custom 5-item bottom bar synced with `TopTabs` swipe pager.
+- `TopBar`: Main screen variant (fixed above `TopTabs` pager; bold Geist `700` title + Notifications icon + Settings icon) and Secondary screen variant (left `ChevronLeft` ghost icon button + bold Geist `700` title).
+- `BottomNav`: Custom 5-item bottom bar synced in real time with `TopTabs` swipe `position`, using bold Geist `700` on the highlighted tab.
 
 ### 3.3 Custom Shared Components (`src/components/common/`, Chunk `FND-04` & `RTN-01`)
 Built strictly from the CSS/theme tokens above:

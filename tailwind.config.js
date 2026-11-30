@@ -54,8 +54,10 @@ module.exports = {
       },
       fontFamily: {
         sans: ['Geist_400Regular'],
-        medium: ['Geist_500Medium'],
-        semibold: ['Geist_600SemiBold'],
+        'geist-regular': ['Geist_400Regular'],
+        'geist-medium': ['Geist_500Medium'],
+        'geist-semibold': ['Geist_600SemiBold'],
+        'geist-bold': ['Geist_700Bold'],
       },
     },
   },

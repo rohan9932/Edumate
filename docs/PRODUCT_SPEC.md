@@ -17,14 +17,14 @@ The bottom navigation bar has exactly five items in this order:
 4. **Habits**
 5. **Courses**
 
-**Top bar on main screens:** Screen title on the left, Notifications icon and Settings icon on the right. No back button on main screens.
+**Top bar on main screens:** Fixed above the swipeable pages (does not slide horizontally during tab swipes). Shows the active screen title in bold on the left, and Notifications icon and Settings icon on the right. Title updates immediately as the user switches tabs. No back button on main screens.
 
 **Swipe behaviour:**
 - Users can swipe horizontally between the five main screens in bottom-nav order.
 - Swiping right-to-left (`←`) opens the screen to the right (e.g., Home → Tasks); swiping left-to-right (`→`) opens the screen to the left (e.g., Tasks → Home).
 - No wrap-around at either end (Home does not wrap to Courses; Courses does not wrap to Home).
 - The page follows the finger smoothly (native pager; no JS-driven page position).
-- Active bottom-nav item updates with the swipe; tapping a nav item also switches directly.
+- Active bottom-nav item highlight (icon + bold label) tracks the swipe position in real time with zero settle delay; tapping a nav item also switches immediately.
 - Each main screen preserves its scroll position and local state across swipes.
 - Swiping is disabled when a modal or bottom sheet is open, and on any screen opened on top of a main screen.
 - Horizontally scrolling content inside a screen (e.g., a wide habit heatmap) captures horizontal gestures inside its own area; slightly diagonal vertical scrolling must not trigger a page swipe.
