@@ -6,42 +6,27 @@ import { BottomNav } from '@/components/layout/BottomNav';
 import { TopBar } from '@/components/layout/TopBar';
 import { useSwipeLock } from '@/hooks/useSwipeLock';
 
-/** Swipeable 5-tab main layout with fixed Edumate TopBar and optimistic/direct BottomNav. */
+/** Swipeable 5-tab main layout with fixed Edumate TopBar and flicker-free BottomNav. */
 export default function TabsLayout() {
   const { isSwipeLocked } = useSwipeLock();
-  const [tapTarget, setTapTarget] = React.useState<number | null>(null);
-  const tapTimerRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
+  const swipeStartListenersRef = React.useRef(new Set<() => void>());
 
-  const clearTapTarget = React.useCallback(() => {
-    if (tapTimerRef.current) {
-      clearTimeout(tapTimerRef.current);
-      tapTimerRef.current = null;
-    }
-    setTapTarget(null);
-  }, []);
-
-  const handleTabTapStart = React.useCallback((index: number) => {
-    if (tapTimerRef.current) {
-      clearTimeout(tapTimerRef.current);
-    }
-    setTapTarget(index);
-    tapTimerRef.current = setTimeout(() => {
-      tapTimerRef.current = null;
-      setTapTarget(null);
-    }, 400);
-  }, []);
-
-  React.useEffect(() => {
+  const subscribeSwipeStart = React.useCallback((listener: () => void) => {
+    swipeStartListenersRef.current.add(listener);
     return () => {
-      if (tapTimerRef.current) clearTimeout(tapTimerRef.current);
+      swipeStartListenersRef.current.delete(listener);
     };
+  }, []);
+
+  const handleSwipeStart = React.useCallback(() => {
+    swipeStartListenersRef.current.forEach((listener) => listener());
   }, []);
 
   const renderTabBar = React.useCallback(
     (props: MaterialTopTabBarProps) => (
-      <BottomNav {...props} tapTarget={tapTarget} onTabTapStart={handleTabTapStart} />
+      <BottomNav {...props} subscribeSwipeStart={subscribeSwipeStart} />
     ),
-    [tapTarget, handleTabTapStart]
+    [subscribeSwipeStart]
   );
 
   return (
@@ -50,10 +35,7 @@ export default function TabsLayout() {
       <TopTabs
         tabBarPosition="bottom"
         tabBar={renderTabBar}
-        screenListeners={{
-          swipeStart: clearTapTarget,
-          swipeEnd: clearTapTarget,
-        }}
+        screenListeners={{ swipeStart: handleSwipeStart }}
         screenOptions={{
           swipeEnabled: !isSwipeLocked,
           lazyPreloadDistance: 1,
