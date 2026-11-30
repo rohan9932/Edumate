@@ -21,12 +21,12 @@ Quick Add lets the user capture a Task, Topic, or Exam from anywhere in 2 taps. 
 3. **Save:** Writes to SQLite via repositories, triggers haptic, calls `requestReconcile()`, and navigates back.
 
 ## Tasks
-- [ ] Implement `useQuickAdd` hook
-- [ ] Build `QuickAddMenu` and full-screen forms (`QuickTaskForm`, `QuickTopicForm`, `QuickExamForm`)
-- [ ] Wire routes in `src/app/quick-add/` and connect `FloatingAddButton` on Tasks and Courses
+- [x] Implement `useQuickAdd` hook
+- [x] Build `QuickAddMenu` and full-screen forms (`QuickTaskForm`, `QuickTopicForm`, `QuickExamForm`)
+- [x] Wire routes in `src/app/quick-add/` and connect `FloatingAddButton` on Tasks and Courses
 
 ## Acceptance Checks
-- [ ] `npm run check` passes
+- [x] `npm run check` passes
 - [ ] **Manual (test phone):** Open Quick-Add from Tasks and Courses; create a Task, Topic, and Exam; verify no-course prompt when semester has no courses
 
 ## Out of Scope

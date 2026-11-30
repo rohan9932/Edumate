@@ -6,7 +6,7 @@ import { View } from 'react-native';
 
 import { ConfirmModal } from '@/components/common/ConfirmModal';
 import { EmptyState } from '@/components/common/EmptyState';
-import { FloatingAddButton } from '@/components/common/FloatingAddButton';
+import { QuickAddMenu } from '@/components/common/QuickAddMenu';
 import { ScreenShell } from '@/components/layout/ScreenShell';
 import { TaskFormModal, type TaskFormValues } from '@/components/tasks/TaskFormModal';
 import { TaskRow } from '@/components/tasks/TaskRow';
@@ -96,7 +96,7 @@ export function TasksScreen() {
         />
       )}
 
-      <FloatingAddButton onPress={() => setFormOpen(true)} accessibilityLabel="Add task" />
+      <QuickAddMenu />
 
       <TaskFormModal
         open={formOpen}

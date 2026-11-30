@@ -1,12 +1,5 @@
-import { StubScreen } from '@/components/common/StubScreen';
+import { QuickExamForm } from '@/components/quick-add/QuickExamForm';
 
 export default function QuickAddExamRoute() {
-  return (
-    <StubScreen
-      variant="secondary"
-      title="New Exam"
-      chunk="QAD-01"
-      description="Quick-add course exam creation form."
-    />
-  );
+  return <QuickExamForm />;
 }
