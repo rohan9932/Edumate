@@ -23,13 +23,13 @@ If a user changes a habit from "every 2 days" to "every 3 days", overwriting the
 3. **Streak & Heatmap:** Pure functions in `src/lib/habits.ts` compute due dates from creation date (`PD-08`) + schedule versions, day states (`done`, `missed`, `not_scheduled`), and streak (unmarked today does not break streak). `CalendarHeatmap` defaults to the **current month**, uses `chart-*` tokens, and captures horizontal scroll without triggering tab swipes.
 
 ## Tasks
-- [ ] Implement `src/lib/habits.ts` (due-date evaluation, heatmap cells, streak math) + unit tests
-- [ ] Implement `src/db/repositories/habits.ts` and `useHabits` hook
-- [ ] Build `CalendarHeatmap` (horizontal scroll-safe) and `HabitCard`
-- [ ] Build `HabitsScreen` and `HabitFormModal`; wire `src/app/(tabs)/habits.tsx`
+- [x] Implement `src/lib/habits.ts` (due-date evaluation, heatmap cells, streak math) + unit tests
+- [x] Implement `src/db/repositories/habits.ts` and `useHabits` hook
+- [x] Build `CalendarHeatmap` (horizontal scroll-safe) and `HabitCard`
+- [x] Build `HabitsScreen` and `HabitFormModal`; wire `src/app/(tabs)/habits.tsx`
 
 ## Acceptance Checks
-- [ ] `npm run check` passes (including `habits.test.ts`)
+- [x] `npm run check` passes (including `habits.test.ts`)
 - [ ] **Manual (test phone):** Create daily and every-3-days habits, mark today, verify heatmap horizontal scroll does not swipe tabs, change `N` and verify past history is unchanged
 
 ## Out of Scope
