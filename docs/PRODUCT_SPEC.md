@@ -51,7 +51,7 @@ Screens opened on top of a main screen:
 - Modals and bottom sheets close on system back first before navigating back.
 
 ### 1.3 Quick-Add Floating Action Button
-- Floating quick-add button (`PD-11`: on Home, Tasks, and Courses) opens a menu with three creation actions:
+- Floating quick-add button (`PD-11`: on Tasks and Courses; omitted from Home) opens a menu with three creation actions:
   - **Task** → opens Task creation form
   - **Topic** → opens Topic creation form (requires picking a current-semester course)
   - **Exam** → opens Exam creation form (requires picking a current-semester course)

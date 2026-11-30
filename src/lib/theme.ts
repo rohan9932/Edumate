@@ -1,0 +1,159 @@
+export type ThemePreference = 'light' | 'dark' | 'system';
+export type ResolvedTheme = 'light' | 'dark';
+export type TaskPriority = 'P1' | 'P2' | 'P3' | 'P4';
+
+export interface ThemeTokens {
+  background: string;
+  foreground: string;
+  card: string;
+  cardForeground: string;
+  popover: string;
+  popoverForeground: string;
+  primary: string;
+  primaryForeground: string;
+  secondary: string;
+  secondaryForeground: string;
+  muted: string;
+  mutedForeground: string;
+  accent: string;
+  accentForeground: string;
+  destructive: string;
+  border: string;
+  input: string;
+  ring: string;
+  chart1: string;
+  chart2: string;
+  chart3: string;
+  chart4: string;
+  chart5: string;
+}
+
+/** Mirrored from docs/DESIGN_SYSTEM.md CSS tokens for non-NativeWind consumers (SVG, Navigation). */
+export const THEME_TOKENS: Record<ResolvedTheme, ThemeTokens> = {
+  light: {
+    background: 'hsl(0, 0%, 100%)',
+    foreground: 'hsl(0, 0%, 3.9%)',
+    card: 'hsl(0, 0%, 100%)',
+    cardForeground: 'hsl(0, 0%, 3.9%)',
+    popover: 'hsl(0, 0%, 100%)',
+    popoverForeground: 'hsl(0, 0%, 3.9%)',
+    primary: 'hsl(0, 0%, 9%)',
+    primaryForeground: 'hsl(0, 0%, 98%)',
+    secondary: 'hsl(0, 0%, 96.1%)',
+    secondaryForeground: 'hsl(0, 0%, 9%)',
+    muted: 'hsl(0, 0%, 96.1%)',
+    mutedForeground: 'hsl(0, 0%, 45.1%)',
+    accent: 'hsl(0, 0%, 96.1%)',
+    accentForeground: 'hsl(0, 0%, 9%)',
+    destructive: 'hsl(0, 84.2%, 60.2%)',
+    border: 'hsl(0, 0%, 89.8%)',
+    input: 'hsl(0, 0%, 89.8%)',
+    ring: 'hsl(0, 0%, 63%)',
+    chart1: 'hsl(12, 76%, 61%)',
+    chart2: 'hsl(173, 58%, 39%)',
+    chart3: 'hsl(197, 37%, 24%)',
+    chart4: 'hsl(43, 74%, 66%)',
+    chart5: 'hsl(27, 87%, 67%)',
+  },
+  dark: {
+    background: 'hsl(0, 0%, 3.9%)',
+    foreground: 'hsl(0, 0%, 98%)',
+    card: 'hsl(0, 0%, 3.9%)',
+    cardForeground: 'hsl(0, 0%, 98%)',
+    popover: 'hsl(0, 0%, 3.9%)',
+    popoverForeground: 'hsl(0, 0%, 98%)',
+    primary: 'hsl(0, 0%, 98%)',
+    primaryForeground: 'hsl(0, 0%, 9%)',
+    secondary: 'hsl(0, 0%, 14.9%)',
+    secondaryForeground: 'hsl(0, 0%, 98%)',
+    muted: 'hsl(0, 0%, 14.9%)',
+    mutedForeground: 'hsl(0, 0%, 63.9%)',
+    accent: 'hsl(0, 0%, 14.9%)',
+    accentForeground: 'hsl(0, 0%, 98%)',
+    destructive: 'hsl(0, 70.9%, 59.4%)',
+    border: 'hsl(0, 0%, 14.9%)',
+    input: 'hsl(0, 0%, 14.9%)',
+    ring: 'hsl(300, 0%, 45%)',
+    chart1: 'hsl(220, 70%, 50%)',
+    chart2: 'hsl(160, 60%, 45%)',
+    chart3: 'hsl(30, 80%, 55%)',
+    chart4: 'hsl(280, 65%, 60%)',
+    chart5: 'hsl(340, 75%, 55%)',
+  },
+};
+
+/** PD-15 priority visual tokens (always paired with text label P1..P4). */
+export const PRIORITY_COLORS: Record<
+  TaskPriority,
+  { textClass: string; badgeClass: string; dotColor: Record<ResolvedTheme, string> }
+> = {
+  P1: {
+    textClass: 'text-red-600 dark:text-red-400',
+    badgeClass: 'border-red-500/40 bg-red-500/10',
+    dotColor: { light: 'hsl(0, 72%, 51%)', dark: 'hsl(0, 84%, 67%)' },
+  },
+  P2: {
+    textClass: 'text-amber-600 dark:text-amber-400',
+    badgeClass: 'border-amber-500/40 bg-amber-500/10',
+    dotColor: { light: 'hsl(38, 92%, 44%)', dark: 'hsl(43, 96%, 60%)' },
+  },
+  P3: {
+    textClass: 'text-blue-600 dark:text-blue-400',
+    badgeClass: 'border-blue-500/40 bg-blue-500/10',
+    dotColor: { light: 'hsl(217, 91%, 53%)', dark: 'hsl(213, 94%, 68%)' },
+  },
+  P4: {
+    textClass: 'text-muted-foreground',
+    badgeClass: 'border-border bg-muted',
+    dotColor: { light: 'hsl(0, 0%, 45.1%)', dark: 'hsl(0, 0%, 63.9%)' },
+  },
+};
+
+export function resolveThemeMode(
+  preference: ThemePreference,
+  systemScheme: 'light' | 'dark' | null | undefined
+): ResolvedTheme {
+  if (preference === 'light' || preference === 'dark') {
+    return preference;
+  }
+  return systemScheme === 'dark' ? 'dark' : 'light';
+}
+
+export function getThemeTokens(theme: ResolvedTheme): ThemeTokens {
+  return THEME_TOKENS[theme];
+}
+
+const GEIST_NAV_FONTS = {
+  regular: { fontFamily: 'Geist_400Regular', fontWeight: '400' as const },
+  medium: { fontFamily: 'Geist_500Medium', fontWeight: '500' as const },
+  bold: { fontFamily: 'Geist_600SemiBold', fontWeight: '600' as const },
+  heavy: { fontFamily: 'Geist_600SemiBold', fontWeight: '600' as const },
+};
+
+/** React Navigation theme objects backed by Edumate monochrome tokens. */
+export const NAV_THEME = {
+  light: {
+    dark: false,
+    colors: {
+      background: THEME_TOKENS.light.background,
+      border: THEME_TOKENS.light.border,
+      card: THEME_TOKENS.light.card,
+      notification: THEME_TOKENS.light.destructive,
+      primary: THEME_TOKENS.light.primary,
+      text: THEME_TOKENS.light.foreground,
+    },
+    fonts: GEIST_NAV_FONTS,
+  },
+  dark: {
+    dark: true,
+    colors: {
+      background: THEME_TOKENS.dark.background,
+      border: THEME_TOKENS.dark.border,
+      card: THEME_TOKENS.dark.card,
+      notification: THEME_TOKENS.dark.destructive,
+      primary: THEME_TOKENS.dark.primary,
+      text: THEME_TOKENS.dark.foreground,
+    },
+    fonts: GEIST_NAV_FONTS,
+  },
+};

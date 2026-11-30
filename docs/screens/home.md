@@ -27,13 +27,12 @@
 |  Topics to Finish This Week           |  <- 5. Open due this week (+ overdue)
 |  [ ] AVL Trees (CSE 2207)             |
 +---------------------------------------+
-|                              ( + )    |  <- FloatingAddButton (PD-11)
 | Home | Tasks | Pomodoro | Habits | Crs|  <- BottomNav
 +---------------------------------------+
 ```
 
 ## Components Used
-- `TopBar` (main variant), `ScreenShell`, `StatRing` (`chart-1`, `chart-2`), `Checkbox`, `Badge`, `Button`, `FloatingAddButton`, `EmptyState`.
+- `TopBar` (main variant), `ScreenShell`, `StatRing` (`chart-1`, `chart-2`), `Checkbox`, `Badge`, `Button`, `EmptyState`.
 
 ## States
 - **Loading:** Splash handles initial boot; live queries update reactively.
@@ -50,4 +49,3 @@
 - Tap a daily task → `/tasks/[id]`.
 - Tap **Add your routine** or **Open routine** → `/routine`.
 - Check/uncheck a topic → updates `topics.is_done`.
-- Tap FAB (`+`) → opens Quick-Add menu (Task, Topic, Exam).
