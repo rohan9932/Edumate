@@ -41,7 +41,7 @@
 ### Habits (`habits`)
 | Status | ID | Title | Wave | Depends | Chunk file | Owner | Started | Finished |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| [~] | `HAB-01` | Habits, versioned schedules, heatmap, streaks | 4 | `FND-03`, `FND-04` | [HAB-01-habits.md](file:///home/rohan/Documents/Edumate/docs/plan/habits/HAB-01-habits.md) | Rohan / Antigravity | 2026-11-30 | |
+| [x] | `HAB-01` | Habits, versioned schedules, heatmap, streaks | 4 | `FND-03`, `FND-04` | [HAB-01-habits.md](file:///home/rohan/Documents/Edumate/docs/plan/habits/HAB-01-habits.md) | Rohan / Antigravity | 2026-11-30 | 2026-11-30 |
 
 ### Notifications (`notifications`)
 | Status | ID | Title | Wave | Depends | Chunk file | Owner | Started | Finished |
@@ -101,6 +101,7 @@
 | 2026-11-30 | `CRS-02` | Rohan | Antigravity | Implemented `src/db/repositories/courseItems.ts`, `useCourseDetail` hook, `TopicFormModal`, `AssignmentFormModal`, `ExamFormModal`, `CourseDetailSections`, `CourseDetailScreen`, and thin `courses/[id].tsx` route. | `npm run check` passed 0 errors; physical phone check pending manual test. | `feat/CRS-02-course-detail` |
 | 2026-11-30 | `RTN-01` | Rohan | Antigravity | Implemented pure routine helpers (`src/lib/routine.ts`) + unit tests, `src/db/repositories/routine.ts`, `useRoutine` hook, shared `RoutineGrid` (`editable` + `readOnly`), `RoutineSetupForm`, `RoutineEntryModal`, `RoutineScreen`, and `src/app/routine.tsx`. | `npm run check` passed 0 errors; physical phone check pending manual test. | `feat/RTN-01-routine-grid` |
 | 2026-11-30 | `CRS-03` | Rohan | Antigravity | Implemented `useArchivedSemesters` + `useArchivedSemesterDetail` hooks, read-only `ArchivedSemestersScreen` and `ArchivedSemesterDetailScreen` (expandable Theory/Lab courses + `RoutineGrid readOnly`), and `archived-semesters` routes. | `npm run check` passed 0 errors; physical phone check pending manual test. | `feat/CRS-03-archived-semesters` |
+| 2026-11-30 | `HAB-01` | Rohan | Antigravity | Implemented pure habit schedule/heatmap/streak logic (`src/lib/habits.ts`) + unit tests, `src/db/repositories/habits.ts`, `useHabits` hook, swipe-safe `CalendarHeatmap`, `HabitCard`, `HabitFormModal`, `HabitsScreen`, and `(tabs)/habits.tsx`. | `npm run check` passed 0 errors; physical phone check pending manual test. | `feat/HAB-01-habits` |
 
 ---
 
