@@ -10,6 +10,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
+import { Text } from '@/components/ui/text';
 import { useSwipeLock } from '@/hooks/useSwipeLock';
 import { cn } from '@/lib/utils';
 
@@ -57,7 +58,7 @@ export function ConfirmModal({
           <AlertDialogCancel
             onPress={onCancel}
             className="h-9 items-center justify-center border-0 bg-transparent px-3 shadow-none active:bg-accent">
-            {cancelLabel}
+            <Text className="flex-1 text-center text-sm">{cancelLabel}</Text>
           </AlertDialogCancel>
           <AlertDialogAction
             onPress={onConfirm}
@@ -65,7 +66,9 @@ export function ConfirmModal({
               'h-9 items-center justify-center px-3',
               destructive && 'bg-destructive active:bg-destructive/90'
             )}>
-            {confirmLabel}
+            <Text className={cn('flex-1 text-center text-sm', destructive && 'text-white')}>
+              {confirmLabel}
+            </Text>
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
