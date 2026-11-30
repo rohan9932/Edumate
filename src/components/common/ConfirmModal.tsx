@@ -1,4 +1,4 @@
-import * as React from 'react';
+import * as React from "react";
 
 import {
   AlertDialog,
@@ -9,10 +9,10 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
-} from '@/components/ui/alert-dialog';
-import { useSwipeLock } from '@/hooks/useSwipeLock';
-import { cn } from '@/lib/utils';
-import { Text as RNText } from 'react-native';
+} from "@/components/ui/alert-dialog";
+import { useSwipeLock } from "@/hooks/useSwipeLock";
+import { cn } from "@/lib/utils";
+import { Text as RNText } from "react-native";
 
 interface ConfirmModalProps {
   open: boolean;
@@ -30,8 +30,8 @@ export function ConfirmModal({
   open,
   title,
   description,
-  confirmLabel = 'Confirm',
-  cancelLabel = 'Cancel',
+  confirmLabel = "Confirm",
+  cancelLabel = "Cancel",
   destructive = false,
   onConfirm,
   onCancel,
@@ -44,7 +44,10 @@ export function ConfirmModal({
   }, [open, lockSwipe]);
 
   return (
-    <AlertDialog open={open} onOpenChange={(next) => (!next ? onCancel() : undefined)}>
+    <AlertDialog
+      open={open}
+      onOpenChange={(next) => (!next ? onCancel() : undefined)}
+    >
       <AlertDialogContent className="w-[82%] max-w-xs gap-4 rounded-2xl bg-card p-5">
         <AlertDialogHeader className="items-start gap-1.5">
           <AlertDialogTitle className="font-geist-semibold text-left text-base">
@@ -57,16 +60,28 @@ export function ConfirmModal({
         <AlertDialogFooter className="flex-row justify-end gap-2">
           <AlertDialogCancel
             onPress={onCancel}
-            className="h-9 items-center justify-center border-0 px-3 active:bg-accent">
-            <RNText style={{ fontSize: 14, textAlign: 'center', color: 'white' }}>{cancelLabel}</RNText>
+            className="h-9 items-center justify-center border-0 px-3 active:bg-accent"
+          >
+            <RNText
+              style={{ fontSize: 14, textAlign: "center", color: "#000000" }}
+            >
+              {cancelLabel}
+            </RNText>
           </AlertDialogCancel>
           <AlertDialogAction
             onPress={onConfirm}
             className={cn(
-              'h-9 items-center justify-center px-3',
-              destructive && 'bg-destructive active:bg-destructive/90'
-            )}>
-            <RNText style={{ fontSize: 14, textAlign: 'center', color: destructive ? '#ffffff' : undefined }}>
+              "h-9 items-center justify-center px-3",
+              destructive && "bg-destructive active:bg-destructive/90",
+            )}
+          >
+            <RNText
+              style={{
+                fontSize: 14,
+                textAlign: "center",
+                color: destructive ? "#ffffff" : undefined,
+              }}
+            >
               {confirmLabel}
             </RNText>
           </AlertDialogAction>
