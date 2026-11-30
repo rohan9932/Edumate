@@ -1,0 +1,236 @@
+import * as React from 'react';
+import { Pressable, View } from 'react-native';
+
+import { ConfirmModal } from '@/components/common/ConfirmModal';
+import { DateTimePicker } from '@/components/common/DateTimePicker';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Text } from '@/components/ui/text';
+import type { RoutineEntryWithCourse, RoutineSettingsRecord } from '@/db/repositories/routine';
+import {
+  DAY_NAMES_SHORT,
+  DEFAULT_ACTIVE_DAYS,
+  findOutOfBoundsEntryIds,
+  parseActiveDays,
+} from '@/lib/routine';
+import { cn } from '@/lib/utils';
+
+interface RoutineSetupFormProps {
+  hasSemester: boolean;
+  initialSettings?: RoutineSettingsRecord | null;
+  existingEntries?: RoutineEntryWithCourse[];
+  submitLabel?: string;
+  onCancel?: () => void;
+  onSave: (payload: {
+    semesterName?: string;
+    slotCount: number;
+    slotDurationMin: number;
+    startTime: string;
+    activeDays: number[];
+    pruneEntryIds?: number[];
+  }) => void;
+}
+
+/** Form for initial routine setup (with semester name if missing) or editing slot settings. */
+export function RoutineSetupForm({
+  hasSemester,
+  initialSettings,
+  existingEntries = [],
+  submitLabel = 'Save routine',
+  onCancel,
+  onSave,
+}: RoutineSetupFormProps) {
+  const [semesterName, setSemesterName] = React.useState('');
+  const [slotCountText, setSlotCountText] = React.useState(
+    String(initialSettings?.slotCount ?? 8)
+  );
+  const [durationText, setDurationText] = React.useState(
+    String(initialSettings?.slotDurationMin ?? 50)
+  );
+  const [startTime, setStartTime] = React.useState<string | null>(
+    initialSettings?.startTime ?? '08:00'
+  );
+  const [activeDays, setActiveDays] = React.useState<number[]>(() =>
+    initialSettings ? parseActiveDays(initialSettings.activeDays) : [...DEFAULT_ACTIVE_DAYS]
+  );
+  const [error, setError] = React.useState<string | null>(null);
+  const [pendingPrune, setPendingPrune] = React.useState<{
+    slotCount: number;
+    slotDurationMin: number;
+    startTime: string;
+    activeDays: number[];
+    pruneEntryIds: number[];
+  } | null>(null);
+
+  const toggleDay = (day: number) => {
+    setActiveDays((prev) =>
+      prev.includes(day) ? prev.filter((d) => d !== day) : [...prev, day].sort((a, b) => a - b)
+    );
+    if (error) setError(null);
+  };
+
+  const handleSubmit = () => {
+    const cleanSem = semesterName.trim();
+    if (!hasSemester && !cleanSem) {
+      setError('Semester name is required.');
+      return;
+    }
+    const slotCount = Number.parseInt(slotCountText.trim(), 10);
+    if (!Number.isInteger(slotCount) || slotCount < 1 || slotCount > 20) {
+      setError('Slots must be a whole number between 1 and 20.');
+      return;
+    }
+    const slotDurationMin = Number.parseInt(durationText.trim(), 10);
+    if (!Number.isInteger(slotDurationMin) || slotDurationMin < 10 || slotDurationMin > 240) {
+      setError('Slot duration must be between 10 and 240 minutes.');
+      return;
+    }
+    if (!startTime) {
+      setError('First slot start time is required.');
+      return;
+    }
+    if (activeDays.length === 0) {
+      setError('Select at least one active day.');
+      return;
+    }
+
+    const pruneEntryIds = initialSettings
+      ? findOutOfBoundsEntryIds(existingEntries, slotCount, activeDays)
+      : [];
+
+    if (pruneEntryIds.length > 0) {
+      setPendingPrune({
+        slotCount,
+        slotDurationMin,
+        startTime,
+        activeDays,
+        pruneEntryIds,
+      });
+      return;
+    }
+
+    onSave({
+      semesterName: hasSemester ? undefined : cleanSem,
+      slotCount,
+      slotDurationMin,
+      startTime,
+      activeDays,
+    });
+  };
+
+  return (
+    <View className="gap-4">
+      {!hasSemester ? (
+        <View className="gap-1.5">
+          <Text variant="small">Semester name *</Text>
+          <Input
+            value={semesterName}
+            onChangeText={(text) => {
+              setSemesterName(text);
+              if (error) setError(null);
+            }}
+            placeholder="e.g., Fall 2026"
+          />
+        </View>
+      ) : null}
+
+      <View className="flex-row gap-2.5">
+        <View className="flex-1 gap-1.5">
+          <Text variant="small">Number of slots *</Text>
+          <Input
+            value={slotCountText}
+            onChangeText={(text) => {
+              setSlotCountText(text);
+              if (error) setError(null);
+            }}
+            keyboardType="number-pad"
+            placeholder="8"
+          />
+        </View>
+        <View className="flex-1 gap-1.5">
+          <Text variant="small">Minutes per slot *</Text>
+          <Input
+            value={durationText}
+            onChangeText={(text) => {
+              setDurationText(text);
+              if (error) setError(null);
+            }}
+            keyboardType="number-pad"
+            placeholder="50"
+          />
+        </View>
+      </View>
+
+      <DateTimePicker
+        mode="time"
+        label="First slot start time *"
+        placeholder="08:00"
+        value={startTime}
+        onChange={(next) => {
+          setStartTime(next);
+          if (error) setError(null);
+        }}
+      />
+
+      <View className="gap-1.5">
+        <Text variant="small">Active days</Text>
+        <View className="flex-row flex-wrap gap-1.5">
+          {DAY_NAMES_SHORT.map((label, dayIndex) => {
+            const selected = activeDays.includes(dayIndex);
+            return (
+              <Pressable
+                key={label}
+                onPress={() => toggleDay(dayIndex)}
+                accessibilityRole="button"
+                accessibilityState={{ selected }}
+                className={cn(
+                  'h-9 min-w-[44px] items-center justify-center rounded-md border px-2',
+                  selected ? 'border-foreground bg-primary' : 'border-border bg-background'
+                )}>
+                <Text
+                  className={cn(
+                    'font-geist-medium text-xs',
+                    selected ? 'text-primary-foreground' : 'text-muted-foreground'
+                  )}>
+                  {label}
+                </Text>
+              </Pressable>
+            );
+          })}
+        </View>
+      </View>
+
+      {error ? <Text className="text-xs text-destructive">{error}</Text> : null}
+
+      <View className="flex-row justify-end gap-2 pt-1">
+        {onCancel ? (
+          <Button variant="ghost" onPress={onCancel}>
+            <Text>Cancel</Text>
+          </Button>
+        ) : null}
+        <Button onPress={handleSubmit}>
+          <Text>{submitLabel}</Text>
+        </Button>
+      </View>
+
+      <ConfirmModal
+        open={pendingPrune !== null}
+        title="Remove out-of-bounds classes?"
+        description={
+          pendingPrune
+            ? `${pendingPrune.pruneEntryIds.length} scheduled ${pendingPrune.pruneEntryIds.length === 1 ? 'class falls' : 'classes fall'} outside the new slots or active days and will be removed.`
+            : ''
+        }
+        confirmLabel="Update"
+        destructive
+        onConfirm={() => {
+          if (!pendingPrune) return;
+          const payload = pendingPrune;
+          setPendingPrune(null);
+          onSave(payload);
+        }}
+        onCancel={() => setPendingPrune(null)}
+      />
+    </View>
+  );
+}

@@ -52,7 +52,7 @@
 ### Routine (`routine`)
 | Status | ID | Title | Wave | Depends | Chunk file | Owner | Started | Finished |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| [~] | `RTN-01` | Routine setup and grid (editable + read-only mode) | 5 | `CRS-01` | [RTN-01-routine-grid.md](file:///home/rohan/Documents/Edumate/docs/plan/routine/RTN-01-routine-grid.md) | Rohan / Antigravity | 2026-11-30 | |
+| [x] | `RTN-01` | Routine setup and grid (editable + read-only mode) | 5 | `CRS-01` | [RTN-01-routine-grid.md](file:///home/rohan/Documents/Edumate/docs/plan/routine/RTN-01-routine-grid.md) | Rohan / Antigravity | 2026-11-30 | 2026-11-30 |
 
 ### Pomodoro (`pomodoro`)
 | Status | ID | Title | Wave | Depends | Chunk file | Owner | Started | Finished |
@@ -99,6 +99,7 @@
 | 2026-11-30 | `TSK-01` | Rohan | Antigravity | Implemented pure task grouping/priority/24h cleanup helpers (`src/lib/tasks.ts`) + unit tests, Drizzle SQLite repository & live hooks (`useTasks`, `useTaskDetail`), `TaskRow`, `TaskFormModal`, `TasksScreen`, `TaskDetailScreen`, and thin routes (`(tabs)/tasks.tsx`, `tasks/[id].tsx`). | `npm run check` passed 0 errors; physical phone check pending manual test. | `feat/TSK-01-tasks` |
 | 2026-11-30 | `CRS-01` | Rohan | Antigravity | Implemented semester & course repository (`src/db/repositories/courses.ts`), live `useCourses` hook, non-colour Theory/Lab `CourseCard`, `CourseFormModal` + `SemesterPromptModal` (`PD-12`), `CoursesScreen` with compact archive footer below course lists, and thin `(tabs)/courses.tsx` route. | `npm run check` passed 0 errors; physical phone check pending manual test. | `feat/CRS-01-semesters-and-courses` |
 | 2026-11-30 | `CRS-02` | Rohan | Antigravity | Implemented `src/db/repositories/courseItems.ts`, `useCourseDetail` hook, `TopicFormModal`, `AssignmentFormModal`, `ExamFormModal`, `CourseDetailSections`, `CourseDetailScreen`, and thin `courses/[id].tsx` route. | `npm run check` passed 0 errors; physical phone check pending manual test. | `feat/CRS-02-course-detail` |
+| 2026-11-30 | `RTN-01` | Rohan | Antigravity | Implemented pure routine helpers (`src/lib/routine.ts`) + unit tests, `src/db/repositories/routine.ts`, `useRoutine` hook, shared `RoutineGrid` (`editable` + `readOnly`), `RoutineSetupForm`, `RoutineEntryModal`, `RoutineScreen`, and `src/app/routine.tsx`. | `npm run check` passed 0 errors; physical phone check pending manual test. | `feat/RTN-01-routine-grid` |
 
 ---
 
