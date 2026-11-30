@@ -57,7 +57,7 @@
 ### Pomodoro (`pomodoro`)
 | Status | ID | Title | Wave | Depends | Chunk file | Owner | Started | Finished |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| [~] | `POM-01` | Standalone Pomodoro timer with timestamp persistence | 5 | `NTF-01` | [POM-01-pomodoro.md](file:///home/rohan/Documents/Edumate/docs/plan/pomodoro/POM-01-pomodoro.md) | Rohan / Antigravity | 2026-11-30 | |
+| [x] | `POM-01` | Standalone Pomodoro timer with timestamp persistence | 5 | `NTF-01` | [POM-01-pomodoro.md](file:///home/rohan/Documents/Edumate/docs/plan/pomodoro/POM-01-pomodoro.md) | Rohan / Antigravity | 2026-11-30 | 2026-11-30 |
 
 ### Quick Add (`quick-add`)
 | Status | ID | Title | Wave | Depends | Chunk file | Owner | Started | Finished |
@@ -104,6 +104,7 @@
 | 2026-11-30 | `HAB-01` | Rohan | Antigravity | Implemented pure habit schedule/heatmap/streak logic (`src/lib/habits.ts`) + unit tests, `src/db/repositories/habits.ts`, `useHabits` hook, swipe-safe `CalendarHeatmap`, `HabitCard`, `HabitFormModal`, `HabitsScreen`, and `(tabs)/habits.tsx`. | `npm run check` passed 0 errors; physical phone check pending manual test. | `feat/HAB-01-habits` |
 | 2026-11-30 | `NTF-01` | Rohan | Antigravity | Replaced `notifications.ts` stub with `src/services/notifications/` (`channels.ts` for 5 Android 8+ channels, `permissions.ts` for in-context & Android 14+ exact-alarm checks, `scheduler.ts` wrapper, and `index.ts`). | `npm run check` passed 0 errors; physical phone check pending manual test. | `feat/NTF-01-notifications-base` |
 | 2026-11-30 | `NTF-02` | Rohan | Antigravity | Implemented pure 14-day/60-cap notification planner (`src/lib/notifications.ts`) + unit tests, `src/db/repositories/notifications.ts`, `reconcile.ts` wired into `_layout.tsx`, `useNotifications`, `NotificationsScreen`, and `src/app/notifications.tsx`. | `npm run check` passed 0 errors; physical phone check pending manual test. | `feat/NTF-02-notifications-reconcile-and-history` |
+| 2026-11-30 | `POM-01` | Rohan | Antigravity | Implemented pure Pomodoro state/restore math (`src/lib/pomodoro.ts`) + unit tests, `src/db/repositories/pomodoro.ts`, `usePomodoro` hook with OS alert schedule/cancel, `PomodoroScreen` with shrinking SVG progress ring around centered countdown, and `(tabs)/pomodoro.tsx`. | `npm run check` passed 0 errors; physical phone check pending manual test. | `feat/POM-01-pomodoro` |
 
 ---
 

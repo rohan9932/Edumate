@@ -23,12 +23,12 @@ Never trust `setInterval` in JavaScript for a 25-minute timer—Android will pau
 3. **Notifications:** On Start/Resume, schedule local notification for `phase_end_at` via `NTF-01` scheduler. On Pause/Reset, cancel it immediately.
 
 ## Tasks
-- [ ] Implement `src/lib/pomodoro.ts` (phase transitions, restore math) + unit tests
-- [ ] Implement `src/db/repositories/pomodoro.ts` and `usePomodoro` hook (AppState listener + display tick)
-- [ ] Build `PomodoroScreen` and wire `src/app/(tabs)/pomodoro.tsx`
+- [x] Implement `src/lib/pomodoro.ts` (phase transitions, restore math) + unit tests
+- [x] Implement `src/db/repositories/pomodoro.ts` and `usePomodoro` hook (AppState listener + display tick)
+- [x] Build `PomodoroScreen` and wire `src/app/(tabs)/pomodoro.tsx`
 
 ## Acceptance Checks
-- [ ] `npm run check` passes (including `pomodoro.test.ts`)
+- [x] `npm run check` passes (including `pomodoro.test.ts`)
 - [ ] **Manual (test phone):** Start timer, kill app completely, wait 30s, reopen and verify remaining time is exact; verify notification fires on phase end and cancels on pause/reset
 
 ## Out of Scope

@@ -13,9 +13,10 @@
 |                                       |
 |          Focus • Round 2 / 4          |
 |                                       |
-|              +---------+              |
-|              |  24:58  |              |  <- Large monospace timer
-|              +---------+              |
+|              . - - - .                |
+|            /   24:58   \              |  <- Shrinking progress ring with
+|            \           /              |     centered monospace countdown
+|              ' - - - '                |
 |                                       |
 |        [ Start / Pause ]  [ Reset ]   |
 |        (or "Start Break" when waiting)|
@@ -29,7 +30,7 @@
 ```
 
 ## Components Used
-- `TopBar`, `ScreenShell`, `Card`, `Button`, `Input` (numeric duration fields).
+- `TopBar`, `ScreenShell`, `Card`, `Button`, `Input` (numeric duration fields), `Svg` / `Circle` shrinking progress ring (`computeRingMetrics`).
 
 ## States
 - **Idle:** Displays configured phase duration; editing durations updates timer immediately.
