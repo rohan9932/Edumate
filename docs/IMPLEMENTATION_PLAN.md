@@ -47,7 +47,7 @@
 | Status | ID | Title | Wave | Depends | Chunk file | Owner | Started | Finished |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | [x] | `NTF-01` | Notification base: permissions, channels, scheduling wrapper | 4 | `FND-03`, `FND-04` | [NTF-01-notifications-base.md](file:///home/rohan/Documents/Edumate/docs/plan/notifications/NTF-01-notifications-base.md) | Rohan / Antigravity | 2026-11-30 | 2026-11-30 |
-| [ ] | `NTF-02` | All reminders, reconcile engine, history screen | 6 | `NTF-01`, `TSK-01`, `HAB-01`, `CRS-02`, `RTN-01` | [NTF-02-notifications-reconcile-and-history.md](file:///home/rohan/Documents/Edumate/docs/plan/notifications/NTF-02-notifications-reconcile-and-history.md) | | | |
+| [~] | `NTF-02` | All reminders, reconcile engine, history screen | 6 | `NTF-01`, `TSK-01`, `HAB-01`, `CRS-02`, `RTN-01` | [NTF-02-notifications-reconcile-and-history.md](file:///home/rohan/Documents/Edumate/docs/plan/notifications/NTF-02-notifications-reconcile-and-history.md) | Rohan / Antigravity | 2026-11-30 | |
 
 ### Routine (`routine`)
 | Status | ID | Title | Wave | Depends | Chunk file | Owner | Started | Finished |
