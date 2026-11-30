@@ -29,7 +29,7 @@
 ### Courses (`courses`)
 | Status | ID | Title | Wave | Depends | Chunk file | Owner | Started | Finished |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| [ ] | `CRS-01` | Semesters, course list and form, archive flow | 4 | `FND-03`, `FND-04` | [CRS-01-semesters-and-courses.md](file:///home/rohan/Documents/Edumate/docs/plan/courses/CRS-01-semesters-and-courses.md) | | | |
+| [~] | `CRS-01` | Semesters, course list and form, archive flow | 4 | `FND-03`, `FND-04` | [CRS-01-semesters-and-courses.md](file:///home/rohan/Documents/Edumate/docs/plan/courses/CRS-01-semesters-and-courses.md) | Rohan / Antigravity | 2026-11-30 | |
 | [ ] | `CRS-02` | Course detail: topics, assignments, exams | 5 | `CRS-01` | [CRS-02-course-detail.md](file:///home/rohan/Documents/Edumate/docs/plan/courses/CRS-02-course-detail.md) | | | |
 | [ ] | `CRS-03` | Archived semesters screen (read-only) | 6 | `CRS-02`, `RTN-01` | [CRS-03-archived-semesters.md](file:///home/rohan/Documents/Edumate/docs/plan/courses/CRS-03-archived-semesters.md) | | | |
 
