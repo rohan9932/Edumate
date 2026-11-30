@@ -27,12 +27,12 @@ This file tracks all settled architectural/product decisions, Proposed Defaults 
 | ID | Proposal | Status | Needed By |
 | --- | --- | --- | --- |
 | `PD-02` | Routine setup also asks first slot start time and active days (preselect Sunday to Thursday). Slots are back to back. | `Proposed` | `RTN-01` |
-| `PD-03` | Courses get an optional short `code` (e.g., `CSE 2207`) for compact routine cells. | `Proposed` | `FND-03`, `CRS-01`, `RTN-01` |
+| `PD-03` | Courses get an optional short `code` (e.g., `CSE 2207`) for compact routine cells. | `Accepted` | `FND-03`, `CRS-01`, `RTN-01` |
 | `PD-04` | Changing slot settings shows a warning; entries that no longer fit are removed after confirmation. Overlapping placement asks before stacking. | `Proposed` | `RTN-01` |
-| `PD-05` | Assignment fields also include optional description and optional due date (no date means no reminder). Exams also take optional start time, notes, and a per-exam alert lead override. | `Proposed` | `FND-03`, `CRS-02`, `NTF-02` |
+| `PD-05` | Assignment fields also include optional description and optional due date (no date means no reminder). Exams have only `title`, `course` (auto-selected when created inside a course), and exam `date` (no optional start time, notes, or per-exam alert lead override). | `Accepted` | `FND-03`, `CRS-02`, `NTF-02` |
 | `PD-06` | "Topics this week" on Home includes open overdue topics. Undated topics are excluded. | `Proposed` | `DSH-01` |
-| `PD-07` | Reminder defaults: daily task summary, exam, and assignment alerts at `08:00`; assignment 1 day before; class 10 minutes before. All editable. A habit reminder is an optional time of day. | `Proposed` | `FND-03`, `NTF-02`, `SET-01` |
-| `PD-08` | Habit schedule counts from its creation date. | `Proposed` | `FND-03`, `HAB-01` |
+| `PD-07` | Reminder defaults: daily task summary, exam, and assignment alerts at `08:00`; assignment 1 day before; class 10 minutes before. All editable. A habit reminder is an optional time of day. | `Accepted` | `FND-03`, `NTF-02`, `SET-01` |
+| `PD-08` | Habit schedule counts from its creation date. | `Accepted` | `FND-03`, `HAB-01` |
 | `PD-09` | Theme options are Light, Dark, System (default `System`). | `Accepted` | `FND-02`, `SET-01` |
 | `PD-10` | Pomodoro durations are edited on the Pomodoro screen; the next phase waits for a tap. No session history. | `Proposed` | `POM-01` |
 | `PD-11` | Quick-add floating button appears on Tasks and Courses (omitted from Home). | `Accepted` | `FND-02`, `QAD-01` |

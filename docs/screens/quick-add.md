@@ -20,11 +20,8 @@ Full-Screen Form (e.g., /quick-add/exam):
 | [<] New Exam                          |  <- TopBar (secondary back button)
 +---------------------------------------+
 | Course *       [ Pick course v ]      |  <- Current semester courses only
-| Type *         [ Quiz | Mid | Final ] |
+| Title *        [ Midterm ]            |
 | Date *         [ 2026-12-10 ]         |
-| Start time     [ 10:00 (optional) ]   |
-| Alert lead     [ Default (2 days) ]   |
-| Notes          [ ... ]                |
 |                                       |
 | [ Save Exam ]                         |
 +---------------------------------------+
@@ -35,7 +32,7 @@ Full-Screen Form (e.g., /quick-add/exam):
 
 ## States
 - **No current-semester courses:** When choosing **Topic** or **Exam**, show prompt offering to create a course first.
-- **Validation error:** Required fields (`Task.name`, `Topic.course` + `title`, `Exam.course` + `type` + `date`) show inline error text.
+- **Validation error:** Required fields (`Task.name`, `Topic.course` + `title`, `Exam.course` + `title` + `date`) show inline error text.
 
 ## Actions
 - **Save:** Inserts into SQLite, triggers haptic, calls `requestReconcile()`, shows `Toast`, navigates back.

@@ -5,7 +5,7 @@
 - **Read first:** `docs/PRODUCT_SPEC.md` (Section 2.6), `docs/screens/course-detail.md`
 
 ## Goal
-Build the Course Detail screen with CRUD for Due Topics, Assignments (with 3-state status), and Exams (Quiz/Mid/Final + optional time/notes/alert lead override).
+Build the Course Detail screen with CRUD for Due Topics, Assignments (with 3-state status), and Exams (title + date, course auto-selected).
 
 ## Overview for Learners
 This chunk adds the three child tables belonging to each `Course` (similar to Django `ForeignKey` inline models). Toggling a topic or finishing an assignment updates SQLite and calls `requestReconcile()` so reminders stay accurate.
@@ -19,7 +19,7 @@ This chunk adds the three child tables belonging to each `Course` (similar to Dj
 ## Specification
 1. **Due Topics:** `title` (required), optional `dueDate`, `isDone` checkbox.
 2. **Assignments:** `title` (required), `status` (`Not started` default, `Working`, `Finished`), optional `description` & `dueDate` (`PD-05`). Changing status to `Finished` calls `requestReconcile()`.
-3. **Exams:** `type` (`Quiz` | `Mid` | `Final`), `date` (required), optional `startTime`, `notes`, `alertLeadDays` override (`PD-05`).
+3. **Exams:** `title` (required), `date` (required), course preselected from Course Detail (`PD-05`).
 4. **Course Actions:** Edit course and Delete course (cascades with `ConfirmModal`).
 
 ## Tasks

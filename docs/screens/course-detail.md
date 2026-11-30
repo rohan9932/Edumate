@@ -21,7 +21,7 @@
 |   Due 2026-12-04                      |
 |                                       |
 | EXAMS                         [+ Add] |
-| [Mid] 2026-12-10 • 10:00              |
+| Midterm • 2026-12-10                    |
 +---------------------------------------+
 ```
 
@@ -37,4 +37,4 @@
 - **Delete course:** `ConfirmModal` warning that topics, assignments, exams, and routine entries will be deleted → cascades and navigates back.
 - **Topics:** Add/edit/delete; toggle `is_done`.
 - **Assignments:** Add/edit/delete; change status (`Not started` → `Working` → `Finished`); `Finished` cancels reminders via `requestReconcile()`.
-- **Exams:** Add/edit/delete (`Quiz` | `Mid` | `Final`, `date`, optional `startTime`, `notes`, `alertLeadDays` override per `PD-05`); calls `requestReconcile()`.
+- **Exams:** Add/edit/delete (`title`, `date` only; course auto-selected per `PD-05`); calls `requestReconcile()`.
