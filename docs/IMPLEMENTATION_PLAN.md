@@ -29,7 +29,7 @@
 ### Courses (`courses`)
 | Status | ID | Title | Wave | Depends | Chunk file | Owner | Started | Finished |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| [~] | `CRS-01` | Semesters, course list and form, archive flow | 4 | `FND-03`, `FND-04` | [CRS-01-semesters-and-courses.md](file:///home/rohan/Documents/Edumate/docs/plan/courses/CRS-01-semesters-and-courses.md) | Rohan / Antigravity | 2026-11-30 | |
+| [x] | `CRS-01` | Semesters, course list and form, archive flow | 4 | `FND-03`, `FND-04` | [CRS-01-semesters-and-courses.md](file:///home/rohan/Documents/Edumate/docs/plan/courses/CRS-01-semesters-and-courses.md) | Rohan / Antigravity | 2026-11-30 | 2026-11-30 |
 | [ ] | `CRS-02` | Course detail: topics, assignments, exams | 5 | `CRS-01` | [CRS-02-course-detail.md](file:///home/rohan/Documents/Edumate/docs/plan/courses/CRS-02-course-detail.md) | | | |
 | [ ] | `CRS-03` | Archived semesters screen (read-only) | 6 | `CRS-02`, `RTN-01` | [CRS-03-archived-semesters.md](file:///home/rohan/Documents/Edumate/docs/plan/courses/CRS-03-archived-semesters.md) | | | |
 
@@ -97,6 +97,7 @@
 | 2026-11-30 | `FND-03` | Rohan | Antigravity | Defined all 14 Drizzle tables (`PD-03`, simplified `exams` per `PD-05`, `PD-07`, `PD-08`), generated initial SQLite migration (`0000_chemical_firelord.sql` with SQLite 3.18 `0/1` defaults), created `client.ts`/`DbProvider.tsx`/`repositories/base.ts`, pure `dates.ts` + tests, and `notifications`/`haptics` stubs; released Schema Lock. | `npm run check` (typecheck, lint, 8 unit tests, check:docs) passed 0 errors; generated SQL verified 1:1 against `DB_SCHEMA.md`. | `feat/FND-03-schema-and-services` |
 | 2026-11-30 | `FND-04` | Rohan | Antigravity | Built shared components (`StatRing`, `BottomSheet`, `DateTimePicker`, `FloatingAddButton`, `EmptyState`, `ConfirmModal`, `Toast`), pure `ringMath.ts` + unit tests, and wired `DbProvider` + `ToastProvider` into `src/app/_layout.tsx` behind the splash gate. | `npm run check` (typecheck, lint, 11 unit tests, check:docs) passed 0 errors; physical phone check pending manual test. | `feat/FND-04-shared-components` |
 | 2026-11-30 | `TSK-01` | Rohan | Antigravity | Implemented pure task grouping/priority/24h cleanup helpers (`src/lib/tasks.ts`) + unit tests, Drizzle SQLite repository & live hooks (`useTasks`, `useTaskDetail`), `TaskRow`, `TaskFormModal`, `TasksScreen`, `TaskDetailScreen`, and thin routes (`(tabs)/tasks.tsx`, `tasks/[id].tsx`). | `npm run check` passed 0 errors; physical phone check pending manual test. | `feat/TSK-01-tasks` |
+| 2026-11-30 | `CRS-01` | Rohan | Antigravity | Implemented semester & course repository (`src/db/repositories/courses.ts`), live `useCourses` hook, non-colour Theory/Lab `CourseCard`, `CourseFormModal` + `SemesterPromptModal` (`PD-12`), `CoursesScreen` with compact archive footer below course lists, and thin `(tabs)/courses.tsx` route. | `npm run check` passed 0 errors; physical phone check pending manual test. | `feat/CRS-01-semesters-and-courses` |
 
 ---
 
