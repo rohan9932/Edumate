@@ -36,7 +36,7 @@
 ### Tasks (`tasks`)
 | Status | ID | Title | Wave | Depends | Chunk file | Owner | Started | Finished |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| [ ] | `TSK-01` | Tasks CRUD, grouping, 24h cleanup, detail screen | 4 | `FND-03`, `FND-04` | [TSK-01-tasks.md](file:///home/rohan/Documents/Edumate/docs/plan/tasks/TSK-01-tasks.md) | | | |
+| [~] | `TSK-01` | Tasks CRUD, grouping, 24h cleanup, detail screen | 4 | `FND-03`, `FND-04` | [TSK-01-tasks.md](file:///home/rohan/Documents/Edumate/docs/plan/tasks/TSK-01-tasks.md) | Rohan / Antigravity | 2026-11-30 | |
 
 ### Habits (`habits`)
 | Status | ID | Title | Wave | Depends | Chunk file | Owner | Started | Finished |
