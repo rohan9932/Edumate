@@ -119,7 +119,7 @@ Built strictly from the CSS/theme tokens above:
 - `DateTimePicker`: Custom monochrome calendar (`YYYY-MM-DD`) and time (`HH:MM`) picker rendered inside `FormDialog` using design tokens (no system native picker dialogs).
 - `FloatingAddButton`: Quick-add FAB (`h-12 w-12` / `rounded-full`) using primary tokens.
 - `EmptyState`: Centered monochrome icon, title, subtitle, and optional CTA button.
-- `ConfirmModal`: Destructive/warning confirmation dialog built on `AlertDialog`.
+- `ConfirmModal`: Compact (`max-w-xs` / `82%` width) destructive/warning confirmation dialog built on `AlertDialog`, with left-aligned title/description and compact horizontal `flex-row` Cancel + Action buttons (`h-9 px-3`) aligned to the right.
 - `Toast`: Deprecated/unused (screens rely on immediate reactive UI updates and haptics instead of toast banners).
 - `CalendarHeatmap`: Habit completion grid using `chart-*` and `muted` tokens (in `src/components/habits/` or `common/`).
 - `RoutineGrid`: Horizontal-scrolling timetable with fixed day column & time header, supporting edit and read-only modes (`RTN-01`, placed in `src/components/common/` so Archived Semesters can reuse it).
