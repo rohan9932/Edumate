@@ -57,8 +57,8 @@ export function ConfirmModal({
         <AlertDialogFooter className="flex-row justify-end gap-2">
           <AlertDialogCancel
             onPress={onCancel}
-            className="h-9 items-center justify-center border-0 bg-transparent px-3 shadow-none active:bg-accent">
-            <RNText style={{ fontSize: 14, textAlign: 'center' }}>{cancelLabel}</RNText>
+            className="h-9 items-center justify-center border-0 px-3 active:bg-accent">
+            <RNText style={{ fontSize: 14, textAlign: 'center', color: 'white' }}>{cancelLabel}</RNText>
           </AlertDialogCancel>
           <AlertDialogAction
             onPress={onConfirm}
