@@ -57,16 +57,16 @@ export function ConfirmModal({
         <AlertDialogFooter className="flex-row justify-end gap-2">
           <AlertDialogCancel
             onPress={onCancel}
-            className="h-9 border-0 bg-transparent px-3 shadow-none active:bg-accent">
-            <Text className="text-sm">{cancelLabel}</Text>
+            className="h-9 items-center justify-center border-0 bg-transparent px-3 shadow-none active:bg-accent">
+            <Text className="text-center text-sm">{cancelLabel}</Text>
           </AlertDialogCancel>
           <AlertDialogAction
             onPress={onConfirm}
             className={cn(
-              'h-9 px-3',
+              'h-9 items-center justify-center px-3',
               destructive && 'bg-destructive active:bg-destructive/90'
             )}>
-            <Text className={cn('text-sm', destructive && 'text-white')}>{confirmLabel}</Text>
+            <Text className={cn('text-center text-sm', destructive && 'text-white')}>{confirmLabel}</Text>
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

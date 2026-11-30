@@ -42,3 +42,4 @@
 - Tap task row → `/tasks/[id]` (Task Detail).
 - Tap **Delete all** (right side of **COMPLETED TASKS** header) → opens `ConfirmModal`, deletes all completed tasks on confirm, calls `requestReconcile()`.
 - Tap FAB (`+`) → opens `TaskFormModal` (`FormDialog` overlayed dialog) or Quick-Add menu (`QAD-01`).
+- **Due date picker**: Only today and future dates are selectable (`minimumDate={new Date()}`). Past dates are disabled and cannot be tapped.

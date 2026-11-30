@@ -107,6 +107,7 @@ function TaskFormBody({
         value={dueDate}
         onChange={setDueDate}
         allowClear
+        minimumDate={new Date()}
       />
 
       <View className="gap-1.5">
