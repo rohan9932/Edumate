@@ -34,14 +34,24 @@ Only the packages in Section 1 are pre-approved. **Every other package requires 
 `FND-01` presents one batch approval request (expected: `expo-notifications`, `expo-haptics`, `expo-file-system`, `expo-build-properties`, `@shopify/flash-list`, `@react-native-community/datetimepicker`, `react-native-pager-view`, `react-native-tab-view`, `@expo-google-fonts/geist` or font package, and Jest/testing tools). Always install Expo packages via `npx expo install` and read the SDK 58 docs (`https://docs.expo.dev/versions/v58.0.0/`) before using any API.
 
 ### Approved Additional Dependencies Log
-*(Populated when `FND-01` batch request is approved; `check:docs` verifies `package.json` matches this table.)*
+*(Populated when `FND-01` batch request is approved; `check:docs` verifies `package.json` matches this table + core Expo SDK 58 template baseline.)*
 
 | Package | Purpose | Approved By | Chunk |
 | --- | --- | --- | --- |
 | `expo-sqlite` | Local SQLite database | Master Prompt | `FND-01` |
-| `drizzle-orm`, `drizzle-kit` | Type-safe SQLite ORM & migrations | Master Prompt | `FND-01` |
-| `nativewind`, `tailwindcss` | Utility-first styling | Master Prompt | `FND-01` |
+| `drizzle-orm`, `drizzle-kit`, `babel-plugin-inline-import` | Type-safe SQLite ORM, migrations, `.sql` inline imports | Master Prompt | `FND-01` |
+| `nativewind`, `tailwindcss` | Utility-first styling (`4.2.x` + Tailwind `3.4.x`) | Master Prompt | `FND-01` |
+| `class-variance-authority`, `clsx`, `tailwind-merge`, `tailwindcss-animate` | React Native Reusables styling utilities | Master Prompt | `FND-01` |
 | `lucide-react-native`, `react-native-svg` | Icons & stat rings | Master Prompt | `FND-01` |
+| `expo-notifications` | Local notifications & Android channels | Rohan | `FND-01` |
+| `expo-haptics` | Subtle haptic feedback | Rohan | `FND-01` |
+| `expo-file-system` | Local backup safety copy & JSON file I/O | Rohan | `FND-01` |
+| `expo-build-properties` | Android per-ABI, R8 minify, resource shrinking, API 26+ config | Rohan | `FND-01` |
+| `@shopify/flash-list` | 60 fps virtualized lists | Rohan | `FND-01` |
+| `@react-native-community/datetimepicker` | Native date & time pickers | Rohan | `FND-01` |
+| `react-native-pager-view`, `react-native-tab-view` | Native swipeable 5-tab pager (`TopTabs`) | Rohan | `FND-01` |
+| `@expo-google-fonts/geist` | Geist font family (bundle weights `400`, `500`, `600` only) | Rohan | `FND-01` |
+| `jest`, `jest-expo`, `@types/jest`, `eslint`, `eslint-config-expo` | Unit tests, ESLint, and architectural guard checks | Rohan | `FND-01` |
 | `expo-sharing`, `expo-document-picker` | Manual backup export/import | Master Prompt | `BKP-01` |
 
 ---

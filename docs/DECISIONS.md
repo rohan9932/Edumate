@@ -38,7 +38,7 @@ This file tracks all settled architectural/product decisions, Proposed Defaults 
 | `PD-11` | Quick-add floating button appears on Home, Tasks, and Courses. | `Proposed` | `FND-02`, `QAD-01` |
 | `PD-12` | The "Archive semester" button and the entry to the Archived semesters screen both live on the Courses screen. On first course creation or routine setup, whichever comes first, ask for the semester name. | `Proposed` | `CRS-01`, `RTN-01`, `CRS-03` |
 | `PD-13` | Manual export is one versioned JSON file (not a raw `.db` copy). Import replaces all local data (no merge) after a warning modal, and first saves a safety copy on the device. | `Proposed` | `BKP-01` |
-| `PD-14` | Cold start target: 2.5 seconds or less on the test phone (4 GB RAM, Android 8.0+), release build. | `Proposed` | `FND-01`, `REL-01` |
+| `PD-14` | Cold start target: 2.5 seconds or less on the test phone (4 GB RAM, Android 8.0+), release build. | `Accepted` | `FND-01`, `REL-01` |
 | `PD-15` | Priority colours: P1 red, P2 amber, P3 blue, P4 muted grey. | `Proposed` | `FND-02`, `TSK-01` |
 
 *(Note: `PD-01` is intentionally absent; numbering begins at `PD-02`.)*
