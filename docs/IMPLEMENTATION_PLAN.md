@@ -31,7 +31,7 @@
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | [x] | `CRS-01` | Semesters, course list and form, archive flow | 4 | `FND-03`, `FND-04` | [CRS-01-semesters-and-courses.md](file:///home/rohan/Documents/Edumate/docs/plan/courses/CRS-01-semesters-and-courses.md) | Rohan / Antigravity | 2026-11-30 | 2026-11-30 |
 | [x] | `CRS-02` | Course detail: topics, assignments, exams | 5 | `CRS-01` | [CRS-02-course-detail.md](file:///home/rohan/Documents/Edumate/docs/plan/courses/CRS-02-course-detail.md) | Rohan / Antigravity | 2026-11-30 | 2026-11-30 |
-| [~] | `CRS-03` | Archived semesters screen (read-only) | 6 | `CRS-02`, `RTN-01` | [CRS-03-archived-semesters.md](file:///home/rohan/Documents/Edumate/docs/plan/courses/CRS-03-archived-semesters.md) | Rohan / Antigravity | 2026-11-30 | |
+| [x] | `CRS-03` | Archived semesters screen (read-only) | 6 | `CRS-02`, `RTN-01` | [CRS-03-archived-semesters.md](file:///home/rohan/Documents/Edumate/docs/plan/courses/CRS-03-archived-semesters.md) | Rohan / Antigravity | 2026-11-30 | 2026-11-30 |
 
 ### Tasks (`tasks`)
 | Status | ID | Title | Wave | Depends | Chunk file | Owner | Started | Finished |
@@ -100,6 +100,7 @@
 | 2026-11-30 | `CRS-01` | Rohan | Antigravity | Implemented semester & course repository (`src/db/repositories/courses.ts`), live `useCourses` hook, non-colour Theory/Lab `CourseCard`, `CourseFormModal` + `SemesterPromptModal` (`PD-12`), `CoursesScreen` with compact archive footer below course lists, and thin `(tabs)/courses.tsx` route. | `npm run check` passed 0 errors; physical phone check pending manual test. | `feat/CRS-01-semesters-and-courses` |
 | 2026-11-30 | `CRS-02` | Rohan | Antigravity | Implemented `src/db/repositories/courseItems.ts`, `useCourseDetail` hook, `TopicFormModal`, `AssignmentFormModal`, `ExamFormModal`, `CourseDetailSections`, `CourseDetailScreen`, and thin `courses/[id].tsx` route. | `npm run check` passed 0 errors; physical phone check pending manual test. | `feat/CRS-02-course-detail` |
 | 2026-11-30 | `RTN-01` | Rohan | Antigravity | Implemented pure routine helpers (`src/lib/routine.ts`) + unit tests, `src/db/repositories/routine.ts`, `useRoutine` hook, shared `RoutineGrid` (`editable` + `readOnly`), `RoutineSetupForm`, `RoutineEntryModal`, `RoutineScreen`, and `src/app/routine.tsx`. | `npm run check` passed 0 errors; physical phone check pending manual test. | `feat/RTN-01-routine-grid` |
+| 2026-11-30 | `CRS-03` | Rohan | Antigravity | Implemented `useArchivedSemesters` + `useArchivedSemesterDetail` hooks, read-only `ArchivedSemestersScreen` and `ArchivedSemesterDetailScreen` (expandable Theory/Lab courses + `RoutineGrid readOnly`), and `archived-semesters` routes. | `npm run check` passed 0 errors; physical phone check pending manual test. | `feat/CRS-03-archived-semesters` |
 
 ---
 

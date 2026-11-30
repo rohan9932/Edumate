@@ -21,12 +21,12 @@ This chunk reuses `RoutineGrid` (`readOnly={true}`) from `src/components/common/
 3. **Strict read-only:** Zero edit, delete, add, or check controls.
 
 ## Tasks
-- [ ] Implement `useArchivedSemesters` hook
-- [ ] Build `ArchivedSemestersScreen` (with `EmptyState`) and `ArchivedSemesterDetailScreen`
-- [ ] Wire `src/app/archived-semesters/index.tsx` and `src/app/archived-semesters/[id].tsx`
+- [x] Implement `useArchivedSemesters` hook
+- [x] Build `ArchivedSemestersScreen` (with `EmptyState`) and `ArchivedSemesterDetailScreen`
+- [x] Wire `src/app/archived-semesters/index.tsx` and `src/app/archived-semesters/[id].tsx`
 
 ## Acceptance Checks
-- [ ] `npm run check` passes
+- [x] `npm run check` passes
 - [ ] **Manual (test phone):** Archive a semester with courses and a routine, open Archived Semesters, verify all data renders read-only in Light & Dark modes
 
 ## Out of Scope

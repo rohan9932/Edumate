@@ -1,12 +1,5 @@
-import { StubScreen } from '@/components/common/StubScreen';
+import { ArchivedSemestersScreen } from '@/components/courses/ArchivedSemestersScreen';
 
 export default function ArchivedSemestersRoute() {
-  return (
-    <StubScreen
-      variant="secondary"
-      title="Archived Semesters"
-      chunk="CRS-03"
-      description="Read-only archive of completed semesters."
-    />
-  );
+  return <ArchivedSemestersScreen />;
 }

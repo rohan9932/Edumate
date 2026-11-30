@@ -36,6 +36,22 @@ export function activeSemesterQuery() {
     .limit(1);
 }
 
+export function archivedSemestersQuery() {
+  return db
+    .select()
+    .from(semesters)
+    .where(eq(semesters.isArchived, true))
+    .orderBy(desc(semesters.archivedAt), desc(semesters.id));
+}
+
+export function semesterByIdQuery(semesterId: number) {
+  return db.select().from(semesters).where(eq(semesters.id, semesterId)).limit(1);
+}
+
+export function allCoursesQuery() {
+  return db.select().from(courses);
+}
+
 export function coursesBySemesterQuery(semesterId: number) {
   return db
     .select()
