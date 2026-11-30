@@ -54,6 +54,18 @@ export function examsByCourseQuery(courseId: number) {
     .orderBy(asc(exams.date), asc(exams.id));
 }
 
+export function allTopicsQuery() {
+  return db.select().from(topics).orderBy(asc(topics.isDone), asc(topics.dueDate), asc(topics.id));
+}
+
+export function allAssignmentsQuery() {
+  return db.select().from(assignments).orderBy(asc(assignments.dueDate), asc(assignments.id));
+}
+
+export function allExamsQuery() {
+  return db.select().from(exams).orderBy(asc(exams.date), asc(exams.id));
+}
+
 export function createTopic(courseId: number, input: TopicInput): TopicRecord {
   const rows = db
     .insert(topics)

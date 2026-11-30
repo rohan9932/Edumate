@@ -16,18 +16,18 @@ This chunk reuses `RoutineGrid` (`readOnly={true}`) from `src/components/common/
 - `src/app/archived-semesters/index.tsx`, `src/app/archived-semesters/[id].tsx`
 
 ## Specification
-1. **List screen:** Lists all archived semesters (`is_archived = 1`) ordered newest first, with `EmptyState` if none.
+1. **List screen:** Lists all archived semesters (`is_archived = 1`) ordered newest first, with `EmptyState` if none. Includes a **Revive** button per semester (with `ConfirmModal` warning when an active semester already exists, archiving the current one on confirm) and a **Delete all** button (`ConfirmModal`) to permanently delete all archived semesters.
 2. **Detail screen:** Shows Theory & Lab courses (tapping a course expands/views its topics, assignments, and exams) plus the semester's `RoutineGrid` with `readOnly={true}`.
-3. **Strict read-only:** Zero edit, delete, add, or check controls.
+3. **Read-only items:** Zero edit, delete, add, or check controls on course items or routine cells while archived.
 
 ## Tasks
-- [ ] Implement `useArchivedSemesters` hook
-- [ ] Build `ArchivedSemestersScreen` (with `EmptyState`) and `ArchivedSemesterDetailScreen`
-- [ ] Wire `src/app/archived-semesters/index.tsx` and `src/app/archived-semesters/[id].tsx`
+- [x] Implement `useArchivedSemesters` hook
+- [x] Build `ArchivedSemestersScreen` (with `EmptyState`) and `ArchivedSemesterDetailScreen`
+- [x] Wire `src/app/archived-semesters/index.tsx` and `src/app/archived-semesters/[id].tsx`
 
 ## Acceptance Checks
-- [ ] `npm run check` passes
+- [x] `npm run check` passes
 - [ ] **Manual (test phone):** Archive a semester with courses and a routine, open Archived Semesters, verify all data renders read-only in Light & Dark modes
 
 ## Out of Scope
-- Editing or unarchiving semesters.
+- Editing archived course items or routine in-place while archived.
