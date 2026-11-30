@@ -111,6 +111,7 @@ Displays five sections in this exact order:
 
 ### 2.4 Pomodoro
 - Standalone timer; not linked to tasks or courses.
+- **Display & Phase selection:** Shrinking circular SVG progress ring around the centered `MM:SS` countdown; compact `Focus` / `Short` / `Long` phase selector buttons switch phases immediately when not running.
 - **Defaults:** 25 min focus, 5 min short break, 15 min long break, long break after 4 rounds. All editable on the Pomodoro screen (`PD-10`).
 - **Background & kill resilience:** Persist `phaseEndTimestamp` (epoch ms) in SQLite. Never rely on a running JS `setInterval` to track elapsed time. Compute remaining time from `phaseEndTimestamp - Date.now()`.
 - **Notifications:** Schedule a local notification for `phaseEndTimestamp` when starting/resuming; cancel it on pause or reset.

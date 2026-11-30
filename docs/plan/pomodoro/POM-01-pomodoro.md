@@ -18,7 +18,7 @@ Never trust `setInterval` in JavaScript for a 25-minute timer—Android will pau
 - `src/app/(tabs)/pomodoro.tsx`
 
 ## Specification
-1. **Defaults:** 25 min focus, 5 min short break, 15 min long break, long break after 4 rounds. All editable on-screen (`PD-10`).
+1. **Defaults & UI:** 25 min focus, 5 min short break, 15 min long break, long break after 4 rounds. All editable on-screen (`PD-10`). Circular SVG progress ring shrinks with remaining time around the centered `MM:SS` countdown, with `Focus` / `Short` / `Long` phase selector buttons.
 2. **State machine (`src/lib/pomodoro.ts`):** `idle`, `running`, `paused`, `waiting_next`. When `phase_end_at <= Date.now()`, transition to `waiting_next` so the user taps to start the next phase (`PD-10`). After `rounds_before_long` focus rounds and 1 long break, reset `round` to `1` automatically.
 3. **Notifications:** On Start/Resume, schedule local notification for `phase_end_at` via `NTF-01` scheduler. On Pause/Reset, cancel it immediately.
 
