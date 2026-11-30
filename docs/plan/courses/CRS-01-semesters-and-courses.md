@@ -24,14 +24,14 @@ Here we connect our first real domain feature end-to-end: SQLite repository → 
 5. **Archive semester:** Button on Courses screen (`PD-12`) opens `ConfirmModal`; on confirm sets `is_archived = 1`, `archived_at = Date.now()`, and calls `requestReconcile()`.
 
 ## Tasks
-- [ ] Implement `src/db/repositories/courses.ts` for semesters and courses
-- [ ] Implement `useCourses` hook with Drizzle live queries
-- [ ] Build `CoursesScreen`, `CourseCard` (non-colour Theory/Lab distinction), and `CourseFormModal`
-- [ ] Implement semester creation prompt (`PD-12`) and Archive Semester `ConfirmModal` flow
-- [ ] Wire `src/app/(tabs)/courses.tsx`
+- [x] Implement `src/db/repositories/courses.ts` for semesters and courses
+- [x] Implement `useCourses` hook with Drizzle live queries
+- [x] Build `CoursesScreen`, `CourseCard` (non-colour Theory/Lab distinction), and `CourseFormModal`
+- [x] Implement semester creation prompt (`PD-12`) and Archive Semester `ConfirmModal` flow
+- [x] Wire `src/app/(tabs)/courses.tsx`
 
 ## Acceptance Checks
-- [ ] `npm run check` passes
+- [x] `npm run check` passes
 - [ ] **Manual (test phone):** Create semester + theory/lab courses (decimal credits), delete a course with warning, archive semester and verify list clears in Light & Dark modes
 
 ## Out of Scope
