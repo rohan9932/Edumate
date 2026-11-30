@@ -21,7 +21,7 @@
 | Status | ID | Title | Wave | Depends | Chunk file | Owner | Started | Finished |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | [x] | `DOC-00` | Documentation and agent rules | 0 | none | [DOC-00-documentation.md](file:///home/rohan/Documents/Edumate/docs/plan/foundation/DOC-00-documentation.md) | Rohan / Antigravity | 2026-11-30 | 2026-11-30 |
-| [ ] | `FND-01` | Scaffold, tooling, guard scripts, dependency approval, release-build baseline | 1 | `DOC-00` | [FND-01-scaffold-and-tooling.md](file:///home/rohan/Documents/Edumate/docs/plan/foundation/FND-01-scaffold-and-tooling.md) | | | |
+| [~] | `FND-01` | Scaffold, tooling, guard scripts, dependency approval, release-build baseline | 1 | `DOC-00` | [FND-01-scaffold-and-tooling.md](file:///home/rohan/Documents/Edumate/docs/plan/foundation/FND-01-scaffold-and-tooling.md) | Rohan / Antigravity | 2026-11-30 | |
 | [ ] | `FND-02` | Theme, library components, top bar with back button, bottom nav, swipeable main screens, route stubs, splash | 2 | `FND-01` | [FND-02-theme-and-navigation.md](file:///home/rohan/Documents/Edumate/docs/plan/foundation/FND-02-theme-and-navigation.md) | | | |
 | [ ] | `FND-03` | Full schema, first migration, repositories base, date helpers, service stubs | 2 | `FND-01` | [FND-03-schema-and-services.md](file:///home/rohan/Documents/Edumate/docs/plan/foundation/FND-03-schema-and-services.md) | | | |
 | [ ] | `FND-04` | Custom shared components: ring, sheet, pickers, floating button, empty states, confirm modal, toast | 3 | `FND-02` | [FND-04-shared-components.md](file:///home/rohan/Documents/Edumate/docs/plan/foundation/FND-04-shared-components.md) | | | |
