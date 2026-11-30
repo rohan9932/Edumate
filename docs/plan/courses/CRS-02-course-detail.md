@@ -23,13 +23,13 @@ This chunk adds the three child tables belonging to each `Course` (similar to Dj
 4. **Course Actions:** Edit course and Delete course (cascades with `ConfirmModal`).
 
 ## Tasks
-- [ ] Implement `src/db/repositories/courseItems.ts` and `useCourseDetail` hook
-- [ ] Build `CourseDetailScreen` with Topics, Assignments, and Exams sections
-- [ ] Build `TopicFormModal`, `AssignmentFormModal`, and `ExamFormModal`
-- [ ] Wire `src/app/courses/[id].tsx`
+- [x] Implement `src/db/repositories/courseItems.ts` and `useCourseDetail` hook
+- [x] Build `CourseDetailScreen` with Topics, Assignments, and Exams sections
+- [x] Build `TopicFormModal`, `AssignmentFormModal`, and `ExamFormModal`
+- [x] Wire `src/app/courses/[id].tsx`
 
 ## Acceptance Checks
-- [ ] `npm run check` passes
+- [x] `npm run check` passes
 - [ ] **Manual (test phone):** Add/edit/delete topics, assignments (cycle all 3 statuses), and exams; verify Light & Dark modes
 
 ## Out of Scope

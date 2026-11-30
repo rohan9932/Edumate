@@ -30,7 +30,7 @@
 | Status | ID | Title | Wave | Depends | Chunk file | Owner | Started | Finished |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | [x] | `CRS-01` | Semesters, course list and form, archive flow | 4 | `FND-03`, `FND-04` | [CRS-01-semesters-and-courses.md](file:///home/rohan/Documents/Edumate/docs/plan/courses/CRS-01-semesters-and-courses.md) | Rohan / Antigravity | 2026-11-30 | 2026-11-30 |
-| [~] | `CRS-02` | Course detail: topics, assignments, exams | 5 | `CRS-01` | [CRS-02-course-detail.md](file:///home/rohan/Documents/Edumate/docs/plan/courses/CRS-02-course-detail.md) | Rohan / Antigravity | 2026-11-30 | |
+| [x] | `CRS-02` | Course detail: topics, assignments, exams | 5 | `CRS-01` | [CRS-02-course-detail.md](file:///home/rohan/Documents/Edumate/docs/plan/courses/CRS-02-course-detail.md) | Rohan / Antigravity | 2026-11-30 | 2026-11-30 |
 | [ ] | `CRS-03` | Archived semesters screen (read-only) | 6 | `CRS-02`, `RTN-01` | [CRS-03-archived-semesters.md](file:///home/rohan/Documents/Edumate/docs/plan/courses/CRS-03-archived-semesters.md) | | | |
 
 ### Tasks (`tasks`)
@@ -98,6 +98,7 @@
 | 2026-11-30 | `FND-04` | Rohan | Antigravity | Built shared components (`StatRing`, `BottomSheet`, `DateTimePicker`, `FloatingAddButton`, `EmptyState`, `ConfirmModal`, `Toast`), pure `ringMath.ts` + unit tests, and wired `DbProvider` + `ToastProvider` into `src/app/_layout.tsx` behind the splash gate. | `npm run check` (typecheck, lint, 11 unit tests, check:docs) passed 0 errors; physical phone check pending manual test. | `feat/FND-04-shared-components` |
 | 2026-11-30 | `TSK-01` | Rohan | Antigravity | Implemented pure task grouping/priority/24h cleanup helpers (`src/lib/tasks.ts`) + unit tests, Drizzle SQLite repository & live hooks (`useTasks`, `useTaskDetail`), `TaskRow`, `TaskFormModal`, `TasksScreen`, `TaskDetailScreen`, and thin routes (`(tabs)/tasks.tsx`, `tasks/[id].tsx`). | `npm run check` passed 0 errors; physical phone check pending manual test. | `feat/TSK-01-tasks` |
 | 2026-11-30 | `CRS-01` | Rohan | Antigravity | Implemented semester & course repository (`src/db/repositories/courses.ts`), live `useCourses` hook, non-colour Theory/Lab `CourseCard`, `CourseFormModal` + `SemesterPromptModal` (`PD-12`), `CoursesScreen` with compact archive footer below course lists, and thin `(tabs)/courses.tsx` route. | `npm run check` passed 0 errors; physical phone check pending manual test. | `feat/CRS-01-semesters-and-courses` |
+| 2026-11-30 | `CRS-02` | Rohan | Antigravity | Implemented `src/db/repositories/courseItems.ts`, `useCourseDetail` hook, `TopicFormModal`, `AssignmentFormModal`, `ExamFormModal`, `CourseDetailSections`, `CourseDetailScreen`, and thin `courses/[id].tsx` route. | `npm run check` passed 0 errors; physical phone check pending manual test. | `feat/CRS-02-course-detail` |
 
 ---
 

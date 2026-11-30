@@ -1,12 +1,5 @@
-import { StubScreen } from '@/components/common/StubScreen';
+import { CourseDetailScreen } from '@/components/courses/CourseDetailScreen';
 
 export default function CourseDetailRoute() {
-  return (
-    <StubScreen
-      variant="secondary"
-      title="Course Detail"
-      chunk="CRS-02"
-      description="Course topics, assignments, and exams."
-    />
-  );
+  return <CourseDetailScreen />;
 }
