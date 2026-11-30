@@ -8,7 +8,7 @@ We implemented the full Tasks feature end to end: pure grouping/priority-sorting
 
 ## 2. Key Concepts (Plain Words)
 - **24-Hour Auto-Purge (`completedAt`):** Checking off a task sets `completedAt` and shows a strikethrough. Completed tasks completed today still count toward Today's Tasks summary ring math, and any completed task older than 24 hours is permanently deleted on screen mount and when the app returns to foreground (`AppState` `'active'`).
-- **Four Fixed Groups Sorted by Priority (`P1..P4`):** Visible tasks are classified relative to today's local `YYYY-MM-DD` date (`Overdue` -> `Today` -> `Future` -> `Undated`), with uncompleted tasks ordered before completed tasks, then `P1..P4` priority (`PRIORITY_COLORS` per `PD-15`), then due date/creation order.
+- **Five Fixed Groups (`Overdue` -> `Today` -> `Future` -> `Undated` -> `Completed Tasks`):** Visible open tasks are classified relative to today's local `YYYY-MM-DD` date and sorted `P1..P4` (`PRIORITY_COLORS` per `PD-15`), while completed tasks move into `COMPLETED TASKS` with a right-side **Delete all** button backed by `ConfirmModal`.
 - **Unidirectional Layering:** Route files only render top-level screen components; screens call `useTasks`/`useTaskDetail` hooks; hooks talk to `tasks.ts` repository functions and trigger `triggerLightHaptic()` + `requestReconcile()`.
 
 ## 3. Data Flow

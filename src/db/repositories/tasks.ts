@@ -87,6 +87,10 @@ export function clearCompletedTasks(): void {
     .run();
 }
 
+export function deleteCompletedTasks(): void {
+  db.delete(tasks).where(isNotNull(tasks.completedAt)).run();
+}
+
 export function deleteTask(id: number): void {
   db.delete(tasks).where(eq(tasks.id, id)).run();
 }

@@ -19,8 +19,8 @@ Notice how we separate **pure sorting/cleanup logic** (`src/lib/tasks.ts`) from 
 
 ## Specification
 1. **Fields:** `name` (required), `priority` (`P1`–`P4`, default `P4`), `description` (optional), `dueDate` (optional `YYYY-MM-DD`).
-2. **Grouping & sorting:** Overdue pending (show due date), Today, Future, Undated; inside each group sort `P1` → `P4`. Priority always displays text label + `PD-15` colour.
-3. **Completion & 24h cleanup:** Checking sets `completedAt = Date.now()` and shows strikethrough. Purge rows where `completedAt < Date.now() - 24h` on load/app active.
+2. **Grouping & sorting:** Overdue pending (show due date), Today, Future, Undated (sorted `P1` → `P4`), followed by Completed Tasks (`COMPLETED TASKS` section with a right-side `Delete all` button). Priority always displays text label + `PD-15` colour.
+3. **Completion & 24h cleanup:** Checking sets `completedAt = Date.now()`, moves the row to **Completed Tasks** with strikethrough. **Delete all** opens `ConfirmModal` and deletes all completed tasks on confirmation. Purge rows where `completedAt < Date.now() - 24h` on load/app active.
 4. **Task Detail:** Displays name, priority, date, description, toggle, edit, and delete (`ConfirmModal`).
 
 ## Tasks

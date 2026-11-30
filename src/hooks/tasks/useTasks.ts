@@ -6,6 +6,7 @@ import {
   allTasksQuery,
   clearCompletedTasks,
   createTask,
+  deleteCompletedTasks,
   deleteTask,
   purgeExpiredCompletedTasks,
   taskByIdQuery,
@@ -32,6 +33,7 @@ export interface UseTasksResult {
   editTask: (id: number, input: UpdateTaskInput) => void;
   toggleTask: (id: number) => void;
   clearCompleted: () => void;
+  deleteCompleted: () => void;
   removeTask: (id: number) => void;
 }
 
@@ -96,6 +98,12 @@ export function useTasks(): UseTasksResult {
     void triggerLightHaptic();
   }, []);
 
+  const deleteCompleted = React.useCallback(() => {
+    deleteCompletedTasks();
+    void triggerLightHaptic();
+    requestReconcile();
+  }, []);
+
   const removeTask = React.useCallback((id: number) => {
     deleteTask(id);
     void triggerLightHaptic();
@@ -110,6 +118,7 @@ export function useTasks(): UseTasksResult {
     editTask,
     toggleTask,
     clearCompleted,
+    deleteCompleted,
     removeTask,
   };
 }

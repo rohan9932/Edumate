@@ -24,11 +24,12 @@ describe('task grouping, sorting, cleanup, and ring preservation', () => {
   const today = '2026-11-30';
   const nowMs = new Date(2026, 10, 30, 14, 0, 0).getTime();
 
-  it('classifies tasks into overdue, today, future, and undated', () => {
+  it('classifies tasks into overdue, today, future, undated, and completed', () => {
     expect(classifyTaskGroup({ dueDate: '2026-11-29' }, today)).toBe('overdue');
     expect(classifyTaskGroup({ dueDate: '2026-11-30' }, today)).toBe('today');
     expect(classifyTaskGroup({ dueDate: '2026-12-01' }, today)).toBe('future');
     expect(classifyTaskGroup({ dueDate: null }, today)).toBe('undated');
+    expect(classifyTaskGroup({ dueDate: '2026-11-30', completedAt: nowMs }, today)).toBe('completed');
   });
 
   it('groups in exact order and sorts P1..P4 within each group', () => {
@@ -58,6 +59,7 @@ describe('task grouping, sorting, cleanup, and ring preservation', () => {
       '#UNDATED',
       'P4:Undated P4',
     ]);
+    expect(items.some((i) => i.kind === 'header' && i.group === 'completed')).toBe(false);
   });
 
   it('enforces 24-hour purge boundary and hides cleared tasks while preserving today ring count', () => {
@@ -91,7 +93,8 @@ describe('task grouping, sorting, cleanup, and ring preservation', () => {
     const items = buildTaskListItems(tasks, today, nowMs);
     const visibleNames = items.filter((i) => i.kind === 'task').map((i) => i.task.name);
 
-    expect(visibleNames).toEqual(['Open overdue', 'Open today', 'Done visible', 'Open future']);
+    expect(visibleNames).toEqual(['Open overdue', 'Open today', 'Open future', 'Done visible']);
+    expect(items.some((i) => i.kind === 'header' && i.label === 'COMPLETED TASKS')).toBe(true);
     expect(countVisibleCompletedTasks(tasks, nowMs)).toBe(1);
 
     // Done today = 2 (id 3 visible + id 4 cleared via hiddenAt)

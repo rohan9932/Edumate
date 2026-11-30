@@ -11,15 +11,22 @@ export const PRIORITY_RANK: Record<TaskPriority, number> = {
   P4: 4,
 };
 
-export type TaskGroupKey = 'overdue' | 'today' | 'future' | 'undated';
+export type TaskGroupKey = 'overdue' | 'today' | 'future' | 'undated' | 'completed';
 
-export const TASK_GROUP_ORDER: readonly TaskGroupKey[] = ['overdue', 'today', 'future', 'undated'];
+export const TASK_GROUP_ORDER: readonly TaskGroupKey[] = [
+  'overdue',
+  'today',
+  'future',
+  'undated',
+  'completed',
+];
 
 export const TASK_GROUP_LABELS: Record<TaskGroupKey, string> = {
   overdue: 'OVERDUE',
   today: 'TODAY',
   future: 'FUTURE',
   undated: 'UNDATED',
+  completed: 'COMPLETED TASKS',
 };
 
 export interface TaskRecord {
@@ -48,8 +55,12 @@ export type TaskListItem =
       task: TaskRecord;
     };
 
-/** Classifies a task into Overdue, Today, Future, or Undated based on local YYYY-MM-DD. */
-export function classifyTaskGroup(task: Pick<TaskRecord, 'dueDate'>, todayDateStr: string): TaskGroupKey {
+/** Classifies a task into Overdue, Today, Future, Undated, or Completed based on local YYYY-MM-DD. */
+export function classifyTaskGroup(
+  task: Pick<TaskRecord, 'dueDate'> & { completedAt?: number | null },
+  todayDateStr: string
+): TaskGroupKey {
+  if (task.completedAt !== undefined && task.completedAt !== null) return 'completed';
   if (!task.dueDate) return 'undated';
   if (task.dueDate < todayDateStr) return 'overdue';
   if (task.dueDate === todayDateStr) return 'today';
@@ -92,7 +103,7 @@ export function countVisibleCompletedTasks(
   return getVisibleTasks(allTasks, nowEpochMs).filter((t) => t.completedAt !== null).length;
 }
 
-/** Builds flat section-grouped items for FlashList in Overdue -> Today -> Future -> Undated order. */
+/** Builds flat section-grouped items for FlashList in Overdue -> Today -> Future -> Undated -> Completed order. */
 export function buildTaskListItems(
   allTasks: readonly TaskRecord[],
   todayDateStr: string,
@@ -104,6 +115,7 @@ export function buildTaskListItems(
     today: [],
     future: [],
     undated: [],
+    completed: [],
   };
 
   for (const task of visible) {
@@ -114,7 +126,13 @@ export function buildTaskListItems(
   for (const group of TASK_GROUP_ORDER) {
     const bucket = buckets[group];
     if (bucket.length === 0) continue;
-    bucket.sort(compareTasks);
+    if (group === 'completed') {
+      bucket.sort(
+        (a, b) => (b.completedAt ?? 0) - (a.completedAt ?? 0) || compareTasks(a, b)
+      );
+    } else {
+      bucket.sort(compareTasks);
+    }
     items.push({
       kind: 'header',
       key: `header-${group}`,
