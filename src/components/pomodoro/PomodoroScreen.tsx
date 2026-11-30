@@ -31,40 +31,68 @@ function DurationsCard({
 }: {
   durations: PomodoroDurations;
   disabled: boolean;
-  onSave: (next: PomodoroDurations) => void;
+  onSave: (patch: Partial<PomodoroDurations>) => void;
 }) {
   const [focusText, setFocusText] = React.useState(String(durations.focusMin));
   const [shortText, setShortText] = React.useState(String(durations.shortBreakMin));
   const [longText, setLongText] = React.useState(String(durations.longBreakMin));
   const [roundsText, setRoundsText] = React.useState(String(durations.roundsBeforeLong));
-  const [error, setError] = React.useState<string | null>(null);
 
-  const handleUpdate = () => {
-    const focusMin = Number.parseInt(focusText.trim(), 10);
-    const shortBreakMin = Number.parseInt(shortText.trim(), 10);
-    const longBreakMin = Number.parseInt(longText.trim(), 10);
-    const roundsBeforeLong = Number.parseInt(roundsText.trim(), 10);
+  const fields: {
+    key: keyof PomodoroDurations;
+    label: string;
+    value: string;
+    fallback: number;
+    max: number;
+    setValue: (v: string) => void;
+  }[] = [
+    {
+      key: 'focusMin',
+      label: 'Focus',
+      value: focusText,
+      fallback: durations.focusMin,
+      max: 180,
+      setValue: setFocusText,
+    },
+    {
+      key: 'shortBreakMin',
+      label: 'Short',
+      value: shortText,
+      fallback: durations.shortBreakMin,
+      max: 180,
+      setValue: setShortText,
+    },
+    {
+      key: 'longBreakMin',
+      label: 'Long',
+      value: longText,
+      fallback: durations.longBreakMin,
+      max: 180,
+      setValue: setLongText,
+    },
+    {
+      key: 'roundsBeforeLong',
+      label: 'Rounds',
+      value: roundsText,
+      fallback: durations.roundsBeforeLong,
+      max: 12,
+      setValue: setRoundsText,
+    },
+  ];
 
-    if (
-      !Number.isInteger(focusMin) ||
-      focusMin < 1 ||
-      focusMin > 180 ||
-      !Number.isInteger(shortBreakMin) ||
-      shortBreakMin < 1 ||
-      shortBreakMin > 180 ||
-      !Number.isInteger(longBreakMin) ||
-      longBreakMin < 1 ||
-      longBreakMin > 180 ||
-      !Number.isInteger(roundsBeforeLong) ||
-      roundsBeforeLong < 1 ||
-      roundsBeforeLong > 12
-    ) {
-      setError('Use 1–180 min and 1–12 rounds.');
-      return;
+  const commitField = (
+    key: keyof PomodoroDurations,
+    raw: string,
+    fallback: number,
+    max: number,
+    setValue: (v: string) => void
+  ) => {
+    const parsed = Number.parseInt(raw.trim(), 10);
+    if (Number.isInteger(parsed) && parsed >= 1 && parsed <= max) {
+      onSave({ [key]: parsed });
+    } else {
+      setValue(String(fallback));
     }
-
-    setError(null);
-    onSave({ focusMin, shortBreakMin, longBreakMin, roundsBeforeLong });
   };
 
   return (
@@ -74,24 +102,16 @@ function DurationsCard({
           <Text className="font-geist-semibold text-xs tracking-wider text-muted-foreground">
             DURATIONS (MIN)
           </Text>
-          <Button
-            variant="outline"
-            size="sm"
-            className="h-7 px-2.5"
-            disabled={disabled}
-            onPress={handleUpdate}>
-            <Text className="text-xs">Update</Text>
-          </Button>
+          {disabled ? (
+            <Text variant="muted" className="text-[11px]">
+              Pause to edit
+            </Text>
+          ) : null}
         </View>
 
         <View className="flex-row gap-2.5">
-          {[
-            { label: 'Focus', value: focusText, onChange: setFocusText },
-            { label: 'Short', value: shortText, onChange: setShortText },
-            { label: 'Long', value: longText, onChange: setLongText },
-            { label: 'Rounds', value: roundsText, onChange: setRoundsText },
-          ].map((field) => (
-            <View key={field.label} className="flex-1 gap-1">
+          {fields.map((field) => (
+            <View key={field.key} className="flex-1 gap-1">
               <Text variant="muted" className="text-[11px]">
                 {field.label}
               </Text>
@@ -99,17 +119,18 @@ function DurationsCard({
                 value={field.value}
                 editable={!disabled}
                 keyboardType="number-pad"
-                onChangeText={(t) => {
-                  field.onChange(t);
-                  if (error) setError(null);
-                }}
+                onChangeText={field.setValue}
+                onBlur={() =>
+                  commitField(field.key, field.value, field.fallback, field.max, field.setValue)
+                }
+                onSubmitEditing={() =>
+                  commitField(field.key, field.value, field.fallback, field.max, field.setValue)
+                }
                 className="h-9 text-center text-sm"
               />
             </View>
           ))}
         </View>
-
-        {error ? <Text className="text-xs text-destructive">{error}</Text> : null}
       </CardContent>
     </Card>
   );

@@ -22,8 +22,8 @@
 |        [ Start / Pause ]  [ Reset ]   |
 |        (or "Start Break" when waiting)|
 |                                       |
-|  Durations (min)            [Update]  |  <- Editable on screen (PD-10)
-|  Focus: [25]  Short: [5]  Long: [15]  |     with small Update button on card
+|  Durations (min)                      |  <- Editable on screen (PD-10)
+|  Focus: [25]  Short: [5]  Long: [15]  |
 |  Long break after: [4] rounds         |
 +---------------------------------------+
 | Home | Tasks | Pomodoro | Habits | Crs|
@@ -44,4 +44,4 @@
 - **Pause:** Saves `remaining_ms`, cancels scheduled notification.
 - **Reset:** Resets current phase to `idle`, cancels scheduled notification.
 - **Select phase (`Focus` / `Short` / `Long`):** Switches phase when not running and updates the countdown immediately.
-- **Update durations:** Small `Update` button on the Durations card commits `focus_min`, `short_break_min`, `long_break_min`, and `rounds_before_long` to `pomodoro_state`.
+- **Edit durations:** Updates `pomodoro_state` defaults (`focus_min`, `short_break_min`, `long_break_min`, `rounds_before_long`).
