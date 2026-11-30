@@ -11,7 +11,7 @@
 
 | Held by | Chunk | Since |
 | --- | --- | --- |
-| `Rohan / Antigravity` | `FND-03` | 2026-11-30 |
+| *(none)* | *(none)* | *(none)* |
 
 ---
 
@@ -23,7 +23,7 @@
 | [x] | `DOC-00` | Documentation and agent rules | 0 | none | [DOC-00-documentation.md](file:///home/rohan/Documents/Edumate/docs/plan/foundation/DOC-00-documentation.md) | Rohan / Antigravity | 2026-11-30 | 2026-11-30 |
 | [x] | `FND-01` | Scaffold, tooling, guard scripts, dependency approval, release-build baseline | 1 | `DOC-00` | [FND-01-scaffold-and-tooling.md](file:///home/rohan/Documents/Edumate/docs/plan/foundation/FND-01-scaffold-and-tooling.md) | Rohan / Antigravity | 2026-11-30 | 2026-11-30 |
 | [x] | `FND-02` | Theme, library components, top bar with back button, bottom nav, swipeable main screens, route stubs, splash | 2 | `FND-01` | [FND-02-theme-and-navigation.md](file:///home/rohan/Documents/Edumate/docs/plan/foundation/FND-02-theme-and-navigation.md) | Rohan / Antigravity | 2026-11-30 | 2026-11-30 |
-| [~] | `FND-03` | Full schema, first migration, repositories base, date helpers, service stubs | 2 | `FND-01` | [FND-03-schema-and-services.md](file:///home/rohan/Documents/Edumate/docs/plan/foundation/FND-03-schema-and-services.md) | Rohan / Antigravity | 2026-11-30 | |
+| [x] | `FND-03` | Full schema, first migration, repositories base, date helpers, service stubs | 2 | `FND-01` | [FND-03-schema-and-services.md](file:///home/rohan/Documents/Edumate/docs/plan/foundation/FND-03-schema-and-services.md) | Rohan / Antigravity | 2026-11-30 | 2026-11-30 |
 | [ ] | `FND-04` | Custom shared components: ring, sheet, pickers, floating button, empty states, confirm modal, toast | 3 | `FND-02` | [FND-04-shared-components.md](file:///home/rohan/Documents/Edumate/docs/plan/foundation/FND-04-shared-components.md) | | | |
 
 ### Courses (`courses`)
@@ -94,6 +94,7 @@
 | 2026-11-30 | `DOC-00` | Rohan | Antigravity | Created `AGENTS.md` and full `docs/` tree (specs, schema, architecture, screens, chunk plans, tracker). | Verified all files exist, links resolve, `AGENTS.md` < 12,000 chars, no dependency cycles. | `main` |
 | 2026-11-30 | `FND-01` | Rohan | Antigravity | Scaffolded Expo SDK 58 app, recorded approved dependencies & `PD-14`, configured NativeWind/Drizzle/TS strict/ESLint guards/`check:docs`/CI, and verified Android API 26+ per-ABI & R8 release config (`android/gradle.properties`, `android/app/build.gradle`). | `npm run check` (typecheck, lint, test, check:docs) passed 0 errors; `npx expo-doctor` 20/20 passed; physical phone APK install & cold start pending manual test. | `feat/FND-01-scaffold-and-tooling` |
 | 2026-11-30 | `FND-02` | Rohan | Antigravity | Configured Light/Dark/System tokens (`PD-09`, `PD-15`), Geist 400/500/600 fonts, 16 React Native Reusables UI primitives, `ScreenShell`/`TopBar`/`BottomNav`, `TopTabs` 5-tab swipe layout, themed splash screen, thin route stubs, and updated `PD-11` docs (Tasks & Courses only). | `npm run check` (typecheck, lint, 3 unit tests, check:docs) passed 0 errors; `npx expo-doctor` 20/20 passed; physical phone gesture/theme check pending manual test. | `feat/FND-02-theme-and-navigation` |
+| 2026-11-30 | `FND-03` | Rohan | Antigravity | Defined all 14 Drizzle tables (`PD-03`, simplified `exams` per `PD-05`, `PD-07`, `PD-08`), generated initial SQLite migration (`0000_chemical_firelord.sql` with SQLite 3.18 `0/1` defaults), created `client.ts`/`DbProvider.tsx`/`repositories/base.ts`, pure `dates.ts` + tests, and `notifications`/`haptics` stubs; released Schema Lock. | `npm run check` (typecheck, lint, 8 unit tests, check:docs) passed 0 errors; generated SQL verified 1:1 against `DB_SCHEMA.md`. | `feat/FND-03-schema-and-services` |
 
 ---
 

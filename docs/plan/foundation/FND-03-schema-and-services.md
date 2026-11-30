@@ -25,14 +25,14 @@ In Django, you define `models.py` and run `makemigrations`. Here, `src/db/schema
 4. **Service stubs:** `requestReconcile()` no-op stub (implemented in `NTF-02`) and `haptics.ts` light feedback wrapper checking `settings.haptics_enabled`.
 
 ## Tasks
-- [ ] Claim Schema Lock in `docs/IMPLEMENTATION_PLAN.md` and write all Drizzle schema files
-- [ ] Generate initial SQLite migration and verify `DbProvider` + singleton seeding
-- [ ] Implement `src/lib/dates.ts` and unit tests (`dates.test.ts`)
-- [ ] Implement `src/services/haptics.ts` and `requestReconcile()` stub; release Schema Lock
+- [x] Claim Schema Lock in `docs/IMPLEMENTATION_PLAN.md` and write all Drizzle schema files
+- [x] Generate initial SQLite migration and verify `DbProvider` + singleton seeding
+- [x] Implement `src/lib/dates.ts` and unit tests (`dates.test.ts`)
+- [x] Implement `src/services/haptics.ts` and `requestReconcile()` stub; release Schema Lock
 
 ## Acceptance Checks
-- [ ] `npm run check` passes (including `dates.test.ts`)
-- [ ] `DB_SCHEMA.md` matches generated schema 1:1
+- [x] `npm run check` passes (including `dates.test.ts`)
+- [x] `DB_SCHEMA.md` matches generated schema 1:1
 
 ## Out of Scope
 - UI components or editing `src/app/_layout.tsx` (`FND-02` owns `_layout.tsx`; `FND-04` wires `DbProvider` into `_layout.tsx` to avoid Wave 2 conflicts).
