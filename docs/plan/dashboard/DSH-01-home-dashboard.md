@@ -28,7 +28,7 @@ Exact section order:
 - [x] Implement `src/lib/dashboard.ts` (ring math, week exam filter, weekly topics filter) + unit tests
 - [x] Implement `useDashboard` hook combining live queries
 - [x] Build the 5 dashboard section components and `HomeScreen`
-- [ ] Wire `src/app/(tabs)/index.tsx`
+- [x] Wire `src/app/(tabs)/index.tsx`
 
 ## Acceptance Checks
 - [ ] `npm run check` passes (including `dashboard.test.ts`)
