@@ -1,6 +1,6 @@
 # REL-01: Polish, Performance and Size Pass, Release APK
 
-- **Depends:** All above (`DOC-00` through `SET-01`)
+- **Depends:** All above (`DOC-00` through `BKP-02`)
 - **PD items to settle:** `PD-14`
 - **Read first:** `docs/PERFORMANCE.md`, `docs/DESIGN_SYSTEM.md`
 
@@ -8,11 +8,11 @@
 Perform a full Light/Dark visual polish pass, verify list virtualization and query indexes, build the release APK (per ABI, R8 enabled), and verify all performance and size budgets on the test phone (4 GB RAM, Android 8.0+).
 
 ## Overview for Learners
-Before adding backup (`BKP-01`/`BKP-02`), we lock down app quality: checking that FlashList keys are stable, no unnecessary re-renders occur during tab swipes, and the release APK stays under 70 MB and boots in ≤ 2.5 seconds on the test phone.
+After both backup chunks, we check that FlashList keys are stable, no unnecessary re-renders occur during tab swipes, and the final release APK stays under 70 MB and boots in ≤ 2.5 seconds on the test phone.
 
 ## Files Owned
 - Performance/polish fixes across `src/components/**` and `src/db/**` (as needed and documented)
-- `docs/PERFORMANCE.md` (Wave 8 / `REL-01` measurement row)
+- `docs/PERFORMANCE.md` (Wave 10 / `REL-01` measurement row)
 
 ## Specification
 1. **Visual & UX pass:** Check every screen in Light and Dark themes against `docs/reference/`. Verify back button behaviour, Android system back, empty states, and monochrome discipline.
@@ -30,4 +30,4 @@ Before adding backup (`BKP-01`/`BKP-02`), we lock down app quality: checking tha
 - [ ] **Manual (test phone):** Installed size ≤ 70 MB, cold start ≤ 2.5 s, smooth 60fps swipe & scroll, Android 8 checks pass
 
 ## Out of Scope
-- Manual backup (`BKP-01`) and Android Auto Backup (`BKP-02`).
+- New backup features beyond the completed `BKP-01` and `BKP-02` scope.

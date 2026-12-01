@@ -33,7 +33,7 @@
 
 > **Rule:** Never report a number you did not measure on a release build on a real device. A budget breach blocks the chunk.
 
-Measure at **`FND-01`** (baseline), after each wave (or key feature waves), and at **`REL-01`** / **`BKP-02`**.
+Measure at **`FND-01`** (baseline), after each wave (or key feature waves), and at **`REL-01`** after both backup chunks.
 
 | Date | Chunk | Device (Model / RAM / Android) | Build Type | Installed Size (MB) | Cold Start (s) | Scroll & Swipe Check | Pass? |
 | --- | --- | --- | --- | --- | --- | --- | --- |

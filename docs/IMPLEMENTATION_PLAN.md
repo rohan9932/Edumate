@@ -74,16 +74,16 @@
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | [x] | `SET-01` | Settings: theme, vibration, notification preferences | 7 | `NTF-02` | [SET-01-settings.md](file:///home/rohan/Documents/Edumate/docs/plan/settings/SET-01-settings.md) | Rohan / Codex | 2026-12-01 | 2026-12-01 |
 
-### Release (`release`)
-| Status | ID | Title | Wave | Depends | Chunk file | Owner | Started | Finished |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| [ ] | `REL-01` | Polish, performance and size pass, release APK | 8 | All above (`DOC-00`..`SET-01`) | [REL-01-polish-and-release.md](file:///home/rohan/Documents/Edumate/docs/plan/release/REL-01-polish-and-release.md) | | | |
-
 ### Backup (`backup`)
 | Status | ID | Title | Wave | Depends | Chunk file | Owner | Started | Finished |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| [ ] | `BKP-01` | Manual export and import: versioned JSON, atomic restore, Backup screen | 9 | `REL-01` | [BKP-01-manual-backup.md](file:///home/rohan/Documents/Edumate/docs/plan/backup/BKP-01-manual-backup.md) | | | |
-| [ ] | `BKP-02` | Android Auto Backup setup, `bmgr` restore tests, final release build | 10 | `BKP-01` | [BKP-02-auto-backup-and-final-release.md](file:///home/rohan/Documents/Edumate/docs/plan/backup/BKP-02-auto-backup-and-final-release.md) | | | |
+| [ ] | `BKP-01` | Manual export and import: versioned JSON, atomic restore, Backup screen | 8 | `SET-01` | [BKP-01-manual-backup.md](file:///home/rohan/Documents/Edumate/docs/plan/backup/BKP-01-manual-backup.md) | | | |
+| [ ] | `BKP-02` | Android Auto Backup setup and `bmgr` restore tests | 9 | `BKP-01` | [BKP-02-auto-backup-and-final-release.md](file:///home/rohan/Documents/Edumate/docs/plan/backup/BKP-02-auto-backup-and-final-release.md) | | | |
+
+### Release (`release`)
+| Status | ID | Title | Wave | Depends | Chunk file | Owner | Started | Finished |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [ ] | `REL-01` | Polish, performance and size pass, final release APK | 10 | All above (`DOC-00`..`BKP-02`) | [REL-01-polish-and-release.md](file:///home/rohan/Documents/Edumate/docs/plan/release/REL-01-polish-and-release.md) | | | |
 
 ---
 
