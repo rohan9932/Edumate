@@ -8,11 +8,15 @@ import { pomodoroState, settings } from './schema';
 interface DbStatus {
   isReady: boolean;
   error: Error | null;
+  dbRevision: number;
+  refreshDb: () => void;
 }
 
 const DbStatusContext = React.createContext<DbStatus>({
   isReady: false,
   error: null,
+  dbRevision: 0,
+  refreshDb: () => undefined,
 });
 
 function seedSingletonRows(): void {
@@ -27,6 +31,11 @@ export function DbProvider({ children }: { children: React.ReactNode }) {
   const { success, error } = useMigrations(db, migrations);
   const [seeded, setSeeded] = React.useState(false);
   const [seedError, setSeedError] = React.useState<Error | null>(null);
+  const [dbRevision, setDbRevision] = React.useState(0);
+
+  const refreshDb = React.useCallback(() => {
+    setDbRevision((rev) => rev + 1);
+  }, []);
 
   React.useEffect(() => {
     if (!success || seeded) return;
@@ -48,8 +57,10 @@ export function DbProvider({ children }: { children: React.ReactNode }) {
     () => ({
       isReady: Boolean(success && seeded),
       error: error ?? seedError,
+      dbRevision,
+      refreshDb,
     }),
-    [success, seeded, error, seedError]
+    [success, seeded, error, seedError, dbRevision, refreshDb]
   );
 
   return <DbStatusContext.Provider value={status}>{children}</DbStatusContext.Provider>;

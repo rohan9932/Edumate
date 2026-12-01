@@ -1,6 +1,7 @@
 import { useLiveQuery } from 'drizzle-orm/expo-sqlite';
 import * as React from 'react';
 
+import { useDbStatus } from '@/db/DbProvider';
 import { settingsQuery } from '@/db/repositories/settings';
 import { useThemePreference } from '@/hooks/useThemePreference';
 import type { BackupFile } from '@/lib/backup';
@@ -14,6 +15,7 @@ function message(error: unknown): string {
 export function useBackup() {
   const { data } = useLiveQuery(settingsQuery());
   const { setPreference } = useThemePreference();
+  const { refreshDb } = useDbStatus();
   const [pending, setPending] = React.useState<BackupFile | null>(null);
   const [busy, setBusy] = React.useState(false);
   const [progress, setProgress] = React.useState({ step: '', percent: 0 });
@@ -42,10 +44,11 @@ export function useBackup() {
       const warning = await restoreBackup(backup, (step, percent) => setProgress({ step, percent }));
       const theme = backup.data.settings[0]?.theme;
       if (theme === 'light' || theme === 'dark' || theme === 'system') setPreference(theme);
+      refreshDb();
       setNotice(warning ?? 'Backup restored successfully.');
     } catch (err) { setError(message(err)); }
     finally { setBusy(false); }
-  }, [pending, setPreference]);
+  }, [pending, setPreference, refreshDb]);
 
   return { lastExportAt: data[0]?.lastManualExportAt ?? null, pending: pending !== null, cancelImport: () => setPending(null), busy, progress, notice, error, exportFile, selectFile, importFile };
 }

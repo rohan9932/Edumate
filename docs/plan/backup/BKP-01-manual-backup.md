@@ -29,7 +29,7 @@ Manual export serializes all 14 SQLite tables into one versioned JSON file. Impo
 - [x] Wire `src/app/backup.tsx`
 
 ## Acceptance Checks
-- [ ] `npm run check` passes (including `backup.test.ts`)
+- [x] `npm run check` passes (including `backup.test.ts`)
 - [ ] **Manual (test phone):** Export JSON, wipe/modify data, import JSON and verify all 14 tables + notifications + Pomodoro restore cleanly; test invalid/newer-version file rejection
 
 ## Out of Scope

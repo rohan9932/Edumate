@@ -53,3 +53,4 @@ After any restore (Auto Backup or Manual Import):
 1. Run pending Drizzle migrations before rendering data.
 2. Reconcile notifications: stored `os_notification_id` values are stale—compare with OS scheduled list and call `reconcile()`.
 3. Check `pomodoro_state`: if `status === 'running'` and `phase_end_at <= Date.now()`, close the phase cleanly (`status = 'waiting_next'`).
+4. After manual restore, refresh mounted screens from the restored database so they do not retain pre-import live-query results. Show the restore result, including any reminder-reconciliation warning.

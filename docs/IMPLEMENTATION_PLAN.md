@@ -77,7 +77,7 @@
 ### Backup (`backup`)
 | Status | ID | Title | Wave | Depends | Chunk file | Owner | Started | Finished |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| [~] | `BKP-01` | Manual export and import: versioned JSON, atomic restore, Backup screen | 8 | `SET-01` | [BKP-01-manual-backup.md](file:///home/rohan/Documents/Edumate/docs/plan/backup/BKP-01-manual-backup.md) | Rohan / Codex | 2026-12-01 | |
+| [x] | `BKP-01` | Manual export and import: versioned JSON, atomic restore, Backup screen | 8 | `SET-01` | [BKP-01-manual-backup.md](file:///home/rohan/Documents/Edumate/docs/plan/backup/BKP-01-manual-backup.md) | Rohan / Codex & Antigravity | 2026-12-01 | 2026-12-01 |
 | [ ] | `BKP-02` | Android Auto Backup setup and `bmgr` restore tests | 9 | `BKP-01` | [BKP-02-auto-backup-and-final-release.md](file:///home/rohan/Documents/Edumate/docs/plan/backup/BKP-02-auto-backup-and-final-release.md) | | | |
 
 ### Release (`release`)
@@ -109,6 +109,7 @@
 | 2026-12-01 | `DSH-01` | Rohan | Codex | Dashboard implementation merged in PR #18. Completion remains blocked by the differing Home section order in the merged code and specification, and the unperformed phone acceptance check. | Pre-push `npm run check` passed (13 suites, 37 tests); physical phone check not performed. | PR #18 |
 | 2026-12-01 | `DSH-01` | Rohan | Codex | Recorded phone verification and updated the Home specifications to match the merged section order. | Rohan confirmed the phone check; `npm run check` passed before merge. | `main` |
 | 2026-12-01 | `SET-01` | Rohan | Codex | Added persistent settings, theme and haptics controls, notification preferences, and the Backup entry. | `npm run check` passed; Rohan confirmed phone checks including Android 8 and notification reconciliation. | `feat/SET-01-settings` |
+| 2026-12-01 | `BKP-01` | Rohan | Codex & Antigravity | Implemented versioned JSON export/import (`src/lib/backup*.ts`), safety copy & atomic SQLite restore (`src/services/backup*.ts`), post-restore `DbProvider` tab refresh, `useBackup`, `BackupScreen`, `ImportProgressOverlay`, and `src/app/backup.tsx`. | `npm run check` passed 0 errors (16 suites, 45 tests); physical phone export/import check pending manual test. | `feat/BKP-01-manual-backup` |
 
 ---
 

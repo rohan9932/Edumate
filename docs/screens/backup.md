@@ -38,6 +38,7 @@ Import Loading Overlay (blocks input):
 - **Never exported:** `"Last manual export: Never"`.
 - **Importing:** Full-screen or modal animated loading view with real step progress (`0%`–`100%`), blocking all other input and hardware back.
 - **Invalid / newer schema file:** Clear error message (`"Update Edumate to import this backup"`); existing data untouched.
+- **Restored:** Refresh mounted screens from the restored data and show a result, including any reminder-reconciliation warning.
 
 ## Actions
 - **Export Backup:** Builds versioned JSON, opens `expo-sharing`, updates `last_manual_export_at`.
