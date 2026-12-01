@@ -31,7 +31,7 @@ Exact section order:
 - [x] Wire `src/app/(tabs)/index.tsx`
 
 ## Acceptance Checks
-- [ ] `npm run check` passes (including `dashboard.test.ts`)
+- [x] `npm run check` passes (including `dashboard.test.ts`)
 - [ ] **Manual (test phone):** Verify all 5 sections in order, check a task and watch Tasks ring update immediately, test **Add your routine** / **Open routine** transitions
 
 ## Out of Scope
