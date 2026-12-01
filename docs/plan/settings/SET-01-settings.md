@@ -24,7 +24,7 @@ Settings reads and writes the singleton `settings` row (`id = 1`) in SQLite. Upd
 
 ## Tasks
 - [x] Implement `src/db/repositories/settings.ts` and `useSettings` hook
-- [ ] Build `SettingsScreen` with Theme, Haptics, Notification preferences, and Backup row
+- [x] Build `SettingsScreen` with Theme, Haptics, Notification preferences, and Backup row
 - [ ] Wire `src/app/settings.tsx` and theme sync in root layout/provider
 
 ## Acceptance Checks
