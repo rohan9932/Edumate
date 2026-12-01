@@ -26,7 +26,7 @@ Manual export serializes all 14 SQLite tables into one versioned JSON file. Impo
 - [x] Implement `src/lib/backup.ts` (validation, older-version migration) + unit tests
 - [x] Implement `src/services/backup.ts` (export, safety copy, atomic restore, post-restore)
 - [x] Build `BackupScreen` and `ImportProgressOverlay`
-- [ ] Wire `src/app/backup.tsx`
+- [x] Wire `src/app/backup.tsx`
 
 ## Acceptance Checks
 - [ ] `npm run check` passes (including `backup.test.ts`)
