@@ -72,7 +72,7 @@
 ### Settings (`settings`)
 | Status | ID | Title | Wave | Depends | Chunk file | Owner | Started | Finished |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| [ ] | `SET-01` | Settings: theme, vibration, notification preferences | 7 | `NTF-02` | [SET-01-settings.md](file:///home/rohan/Documents/Edumate/docs/plan/settings/SET-01-settings.md) | | | |
+| [~] | `SET-01` | Settings: theme, vibration, notification preferences | 7 | `NTF-02` | [SET-01-settings.md](file:///home/rohan/Documents/Edumate/docs/plan/settings/SET-01-settings.md) | Rohan / Codex | 2026-12-01 | |
 
 ### Release (`release`)
 | Status | ID | Title | Wave | Depends | Chunk file | Owner | Started | Finished |
