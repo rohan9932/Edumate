@@ -6,9 +6,8 @@ import { View } from 'react-native';
 
 import { ConfirmModal } from '@/components/common/ConfirmModal';
 import { EmptyState } from '@/components/common/EmptyState';
-import { QuickAddMenu } from '@/components/common/QuickAddMenu';
+import { FloatingAddButton } from '@/components/common/FloatingAddButton';
 import { ScreenShell } from '@/components/layout/ScreenShell';
-import { TaskFormModal, type TaskFormValues } from '@/components/tasks/TaskFormModal';
 import { TaskRow } from '@/components/tasks/TaskRow';
 import { Button } from '@/components/ui/button';
 import { Icon } from '@/components/ui/icon';
@@ -18,20 +17,12 @@ import type { TaskListItem } from '@/lib/tasks';
 
 /** Main Tasks tab screen with grouped FlashList, Completed Tasks section, and Quick-Add FAB. */
 export function TasksScreen() {
-  const { items, completedCount, addTask, toggleTask, deleteCompleted } = useTasks();
-  const [formOpen, setFormOpen] = React.useState(false);
+  const { items, completedCount, toggleTask, deleteCompleted } = useTasks();
   const [deleteCompletedOpen, setDeleteCompletedOpen] = React.useState(false);
 
   const handleOpenTask = React.useCallback((id: number) => {
     router.push(`/tasks/${id}`);
   }, []);
-
-  const handleCreate = React.useCallback(
-    (values: TaskFormValues) => {
-      addTask(values);
-    },
-    [addTask]
-  );
 
   const handleDeleteCompletedConfirm = React.useCallback(() => {
     setDeleteCompletedOpen(false);
@@ -82,7 +73,7 @@ export function TasksScreen() {
             title="No tasks yet"
             subtitle="Add a task to track deadlines and priorities."
             actionLabel="Add a task"
-            onAction={() => setFormOpen(true)}
+            onAction={() => router.push('/quick-add/task')}
           />
         </View>
       ) : (
@@ -96,13 +87,7 @@ export function TasksScreen() {
         />
       )}
 
-      <QuickAddMenu />
-
-      <TaskFormModal
-        open={formOpen}
-        onClose={() => setFormOpen(false)}
-        onSubmit={handleCreate}
-      />
+      <FloatingAddButton accessibilityLabel="Add task" onPress={() => router.push('/quick-add/task')} />
 
       <ConfirmModal
         open={deleteCompletedOpen}

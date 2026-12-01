@@ -24,7 +24,7 @@ interface HabitFormModalProps {
   onSubmit: (values: HabitFormValues) => void;
 }
 
-function HabitFormBody({
+export function HabitFormBody({
   initialItem,
   onClose,
   onSubmit,

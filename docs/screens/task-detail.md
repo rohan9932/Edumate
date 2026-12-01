@@ -29,5 +29,5 @@
 
 ## Actions
 - Toggle completion checkbox → updates `completed_at`, calls `requestReconcile()`.
-- **Edit:** Opens Task edit form (`name`, `priority`, `dueDate`, `description`).
+- **Edit:** Opens the full-screen Task form with existing `name`, `priority`, `dueDate`, and `description` prefilled; saving returns to the detail screen.
 - **Delete:** `ConfirmModal` → deletes task, calls `requestReconcile()`, navigates back.

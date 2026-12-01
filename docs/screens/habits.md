@@ -23,7 +23,7 @@
 ```
 
 ## Components Used
-- `TopBar`, `ScreenShell`, `FlashList`, `Card`, `Checkbox`, `Button`, `CalendarHeatmap` (horizontal scroll inside card; captures horizontal swipe), `FormDialog` for create/edit, `ConfirmModal`, `EmptyState`.
+- `TopBar`, `ScreenShell`, `FlashList`, `Card`, `Checkbox`, `Button`, `CalendarHeatmap` (horizontal scroll inside card; captures horizontal swipe), full-screen creation form, `FormDialog` for editing, `ConfirmModal`, `EmptyState`.
 
 ## States
 - **Empty:** `EmptyState` (`"No habits yet"`, CTA `"Create habit"`).
@@ -32,5 +32,5 @@
 
 ## Actions
 - Toggle today's checkbox → upserts/deletes `habit_logs` for today, updates streak, calls `requestReconcile()`.
-- Tap `+ New` or Edit → opens Habit form (`name`, `question`, `frequency N >= 1`, optional `reminder_time`, optional `notes`). Changing `N` inserts a new `habit_schedules` row effective today without altering past history.
+- Tap `+ New` or the empty-state action → opens the full-screen Habit creation form. Edit opens the existing dialog. Both use `name`, `question`, `frequency N >= 1`, optional `reminder_time`, and optional `notes`. Changing `N` inserts a new `habit_schedules` row effective today without altering past history.
 - Delete habit → `ConfirmModal` → deletes habit and cascades schedules/logs, calls `requestReconcile()`.

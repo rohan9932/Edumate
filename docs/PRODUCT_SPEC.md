@@ -51,7 +51,7 @@ Screens opened on top of a main screen:
 - Modals and bottom sheets close on system back first before navigating back.
 
 ### 1.3 Quick-Add Floating Action Button
-- Floating quick-add button (`PD-11`: on Tasks and Courses; omitted from Home) opens a menu with three creation actions:
+- The Tasks floating add button opens the full-screen Task creation form directly. The Courses floating quick-add button opens a menu with three creation actions:
   - **Task** → opens Task creation form
   - **Topic** → opens Topic creation form (requires picking a current-semester course)
   - **Exam** → opens Exam creation form (requires picking a current-semester course)
@@ -102,6 +102,7 @@ Displays five sections in this exact order:
   5. Completed tasks (when any exist)
   - Inside pending groups, sort by priority (`P1` first, `P4` last).
 - **Detail view:** Tapping a task opens Task detail showing name, priority (with label + colour), date, and description, with edit/delete actions.
+- **Forms:** Create and edit tasks on a full-screen form, prefilled when editing.
 - **Completion & cleanup:**
   - Completing a task moves it into the **Completed tasks** section with a strikethrough line.
   - A compact **Delete all** button on the right side of the **Completed tasks** section header opens a confirmation dialog (`ConfirmModal`) to permanently delete all completed tasks at once.
@@ -119,6 +120,7 @@ Displays five sections in this exact order:
 
 ### 2.5 Habits
 - **Create/edit fields:** `name` (required), `question` (yes/no prompt, required), `frequency` (`every N days`, `N >= 1`, where `1` = daily), `reminder` (optional time of day, `PD-07`), `notes` (optional).
+- **Forms:** Create a habit on a full-screen form; editing an existing habit uses the edit dialog.
 - **Marking:** Only **today's due occurrence** can be marked done/undone. **Past days are never editable.**
 - **Heatmap & streak:**
   - Each habit has a calendar heatmap defaulting to the **current month**, showing **done**, **missed**, and **not-scheduled** days.

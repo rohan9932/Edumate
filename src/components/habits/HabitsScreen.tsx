@@ -1,4 +1,5 @@
 import { FlashList } from '@shopify/flash-list';
+import { router } from 'expo-router';
 import { Flame, Plus } from 'lucide-react-native';
 import * as React from 'react';
 import { View } from 'react-native';
@@ -15,14 +16,13 @@ import { useHabits, type HabitItemView } from '@/hooks/habits/useHabits';
 
 /** Main Habits tab screen with FlashList of HabitCards, today-only marking, and HabitFormModal. */
 export function HabitsScreen() {
-  const { items, addHabit, editHabit, toggleToday, removeHabit } = useHabits();
+  const { items, editHabit, toggleToday, removeHabit } = useHabits();
   const [formOpen, setFormOpen] = React.useState(false);
   const [editingItem, setEditingItem] = React.useState<HabitItemView | null>(null);
   const [deleteTarget, setDeleteTarget] = React.useState<HabitItemView | null>(null);
 
   const handleOpenCreate = React.useCallback(() => {
-    setEditingItem(null);
-    setFormOpen(true);
+    router.push('/habits/new');
   }, []);
 
   const handleEdit = React.useCallback((item: HabitItemView) => {
@@ -34,12 +34,10 @@ export function HabitsScreen() {
     (values: HabitFormValues) => {
       if (editingItem) {
         editHabit(editingItem.habit.id, values);
-      } else {
-        addHabit(values);
       }
       setEditingItem(null);
     },
-    [editingItem, editHabit, addHabit]
+    [editingItem, editHabit]
   );
 
   const renderItem = React.useCallback(
