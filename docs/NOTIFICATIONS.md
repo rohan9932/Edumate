@@ -30,12 +30,12 @@ All notifications are **100% local** (`expo-notifications`). No push server, no 
 - **Android 13+ (`POST_NOTIFICATIONS`):** Handle denial gracefully (app remains fully usable; show an inline banner in Notifications/Settings if denied).
 - **Android 12+ / 14+ (`SCHEDULE_EXACT_ALARM`):** Denied by default for new installs on Android 14+. Check exact-alarm status, explain why exact timing helps (Pomodoro & class alerts), and **degrade cleanly to approximate timing** if refused. Test on a physical phone.
 - **Android 8.0+ (API 26) Notification Channels:**
-  - `pomodoro_alert` — Pomodoro phase end (high importance, bundled sound/vibration)
+  - `pomodoro_alert_v2` — Pomodoro phase end (high importance, bundled sound/vibration)
   - `classes` — Upcoming class reminders (default/high)
   - `deadlines` — Exams & assignments (default)
   - `habits` — Habit reminders (default)
   - `daily_summary` — Daily task summary (low/default)
-- For the system default sound, omit the Android channel `sound` option. Expo treats a supplied string as a bundled custom-sound filename; `null` makes the channel silent. The Pomodoro channel uses `assets/sounds/pomodoro.wav`, a short excerpt of the supplied alert; other channels use the system default. A new native build is required after changing bundled sounds. Android preserves existing channel settings, so `pomodoro_alert` is a new channel and has its own system settings. Other platforms retain the default notification sound.
+- For the system default sound, omit the Android channel `sound` option. Expo treats a supplied string as a bundled custom-sound filename; `null` makes the channel silent. The Pomodoro channel uses `assets/sounds/pomodoro.wav`, a short excerpt of the supplied alert; other channels use the system default. A new native build is required after changing bundled sounds. Android preserves existing channel settings, so `pomodoro_alert_v2` is a new channel and has its own system settings; it also replaces the earlier channel that could have been created before the sound was installed. Other platforms retain the default notification sound.
 
 ---
 
