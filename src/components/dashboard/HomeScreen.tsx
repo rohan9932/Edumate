@@ -24,21 +24,21 @@ function DashboardContent({ onRetry }: { onRetry: () => void }) {
       ) : null}
       <RingsSection tasks={dashboard.taskStats} habits={dashboard.habitStats} />
       <View className="gap-8 pt-2">
-        <DailyTasksSection
-          tasks={dashboard.tasks}
-          today={dashboard.today}
-          onToggle={dashboard.toggleTask}
-        />
-        <UpcomingExamsSection exams={dashboard.exams} today={dashboard.today} />
         <TodaysClassesSection
           classes={dashboard.classes}
           slots={dashboard.slots}
           hasRoutine={dashboard.hasRoutine}
         />
+        <DailyTasksSection
+          tasks={dashboard.tasks}
+          today={dashboard.today}
+          onToggle={dashboard.toggleTask}
+        />
         <WeeklyTopicsSection
           topics={dashboard.topics}
           onToggle={dashboard.toggleTopic}
         />
+        <UpcomingExamsSection exams={dashboard.exams} today={dashboard.today} />
       </View>
     </ScrollView>
   );
