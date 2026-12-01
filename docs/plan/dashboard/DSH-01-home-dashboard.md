@@ -27,7 +27,7 @@ Exact section order:
 ## Tasks
 - [x] Implement `src/lib/dashboard.ts` (ring math, week exam filter, weekly topics filter) + unit tests
 - [x] Implement `useDashboard` hook combining live queries
-- [ ] Build the 5 dashboard section components and `HomeScreen`
+- [x] Build the 5 dashboard section components and `HomeScreen`
 - [ ] Wire `src/app/(tabs)/index.tsx`
 
 ## Acceptance Checks

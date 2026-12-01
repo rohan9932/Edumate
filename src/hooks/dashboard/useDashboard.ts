@@ -19,6 +19,8 @@ export function useDashboard() {
   const habits = useHabits();
   const routine = useRoutine();
   const [today, setToday] = React.useState(getTodayDateString);
+  const [touchedTasks, setTouchedTasks] = React.useState<number[]>([]);
+  const [touchedTopics, setTouchedTopics] = React.useState<number[]>([]);
   React.useEffect(() => {
     const sub = AppState.addEventListener('change', (state) => {
       if (state === 'active') setToday(getTodayDateString());
@@ -29,13 +31,13 @@ export function useDashboard() {
   const exams = filterWeeklyExams(examsQuery.data, today)
     .filter((exam) => courses.has(exam.courseId))
     .map((exam) => ({ ...exam, courseName: courses.get(exam.courseId)?.name ?? '' }));
-  const topics = filterWeeklyTopics(topicsQuery.data, today)
+  const topics = filterWeeklyTopics(topicsQuery.data.map((topic) => touchedTopics.includes(topic.id) ? { ...topic, isDone: false } : topic), today)
     .filter((topic) => courses.has(topic.courseId))
-    .map((topic) => ({ ...topic, courseName: courses.get(topic.courseId)?.name ?? '' }));
-  const tasks = tasksQuery.data.filter((task) => task.completedAt === null && task.dueDate !== null && task.dueDate <= today).sort(compareTasks);
+    .map((topic) => ({ ...topic, isDone: topicsQuery.data.find((row) => row.id === topic.id)?.isDone ?? false, courseName: courses.get(topic.courseId)?.name ?? '' }));
+  const tasks = tasksQuery.data.filter((task) => (task.completedAt === null || touchedTasks.includes(task.id)) && task.hiddenAt === null && task.dueDate !== null && task.dueDate <= today).sort(compareTasks);
   const classes = routine.entries.filter((entry) => entry.dayOfWeek === parseLocalDate(today).getDay());
-  const toggleTask = (id: number) => { toggleTaskCompletion(id); void triggerLightHaptic(); requestReconcile(); };
-  const toggleTopic = (id: number) => { toggleTopicDone(id); void triggerLightHaptic(); requestReconcile(); };
+  const toggleTask = (id: number) => { setTouchedTasks((ids) => ids.includes(id) ? ids : [...ids, id]); toggleTaskCompletion(id); void triggerLightHaptic(); requestReconcile(); };
+  const toggleTopic = (id: number) => { setTouchedTopics((ids) => ids.includes(id) ? ids : [...ids, id]); toggleTopicDone(id); void triggerLightHaptic(); requestReconcile(); };
   return {
     today, tasks, exams, topics, classes, slots: routine.slots, hasRoutine: routine.settings !== null,
     taskStats: computeTasksRingStats(tasksQuery.data, today),
