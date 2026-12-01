@@ -28,7 +28,7 @@ Settings reads and writes the singleton `settings` row (`id = 1`) in SQLite. Upd
 - [x] Wire `src/app/settings.tsx` and theme sync in root layout/provider
 
 ## Acceptance Checks
-- [ ] `npm run check` passes
+- [x] `npm run check` passes
 - [ ] **Manual (test phone + Android 8 check):** Switch Light/Dark/System, toggle haptics, edit notification lead days and verify reconcile updates scheduled alerts
 
 ## Out of Scope
