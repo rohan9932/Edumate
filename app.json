@@ -45,7 +45,10 @@
         {
           "android": {
             "minSdkVersion": 26,
-            "buildArchs": ["arm64-v8a", "armeabi-v7a"],
+            "buildArchs": [
+              "arm64-v8a",
+              "armeabi-v7a"
+            ],
             "enableMinifyInReleaseBuilds": true,
             "enableShrinkResourcesInReleaseBuilds": true,
             "useDayNightTheme": true
@@ -53,7 +56,15 @@
         }
       ],
       "@react-native-community/datetimepicker",
-      ["expo-notifications", { "sounds": ["./assets/sounds/pomodoro.wav"] }]
+      [
+        "expo-notifications",
+        {
+          "sounds": [
+            "./assets/sounds/pomodoro.wav"
+          ]
+        }
+      ],
+      "expo-sharing"
     ],
     "experiments": {
       "typedRoutes": true,
