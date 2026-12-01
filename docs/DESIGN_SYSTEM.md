@@ -117,7 +117,7 @@ Built strictly from the CSS/theme tokens above:
 - `StatRing`: Circular progress ring using `react-native-svg` and `chart-*` tokens.
 - `FormDialog`: Centered overlayed modal dialog for all create/edit forms across the app, with `KeyboardAvoidingView` adjustment for the on-screen keyboard, scrollable body, swipe-lock while open, and Android system-back dismissal (`src/components/common/FormDialog.tsx`).
 - `BottomSheet`: Accessible modal/sheet (for pickers/action sheets) with keyboard avoidance that closes on Android system back first.
-- `DateTimePicker`: Custom monochrome calendar (`YYYY-MM-DD`) and time (`HH:MM`) picker rendered inside `FormDialog` using design tokens (no system native picker dialogs). Always pass `minimumDate={new Date()}` for due-date and any future-only date fields to prevent past date selection. The calendar automatically disables days before `minimumDate`.
+- `DateTimePicker`: Custom monochrome calendar (`YYYY-MM-DD`) and 12-hour time picker with AM/PM (stored as 24-hour `HH:MM`) rendered inside `FormDialog` using design tokens (no system native picker dialogs). Always pass `minimumDate={new Date()}` for due-date and any future-only date fields to prevent past date selection. The calendar automatically disables days before `minimumDate`.
 - `FloatingAddButton`: Quick-add FAB (`h-12 w-12` / `rounded-full`) using primary tokens.
 - `EmptyState`: Centered monochrome icon, title, subtitle, and optional CTA button.
 - `ConfirmModal`: Compact (`max-w-xs` / `82%` width) destructive/warning confirmation dialog built on `AlertDialog`, with left-aligned title/description and compact horizontal `flex-row` Cancel + Action buttons (`h-9 px-3`) aligned to the right.

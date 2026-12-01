@@ -14,7 +14,7 @@
 |        7 / 10           Habits 2/3 ]  |  <- 1. Stat rings
 |                                       |
 |  Today's Classes       [Open routine] |  <- 2. Routine entry point
-|  08:00 CSE 2207 • R-302               |
+|  8:00 AM CSE 2207 • R-302               |
 |                                       |
 |  Daily Tasks                          |  <- 3. Overdue + Today pending
 |  [ ] Finish lab report (P1) Overdue   |

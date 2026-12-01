@@ -30,12 +30,12 @@ All notifications are **100% local** (`expo-notifications`). No push server, no 
 - **Android 13+ (`POST_NOTIFICATIONS`):** Handle denial gracefully (app remains fully usable; show an inline banner in Notifications/Settings if denied).
 - **Android 12+ / 14+ (`SCHEDULE_EXACT_ALARM`):** Denied by default for new installs on Android 14+. Check exact-alarm status, explain why exact timing helps (Pomodoro & class alerts), and **degrade cleanly to approximate timing** if refused. Test on a physical phone.
 - **Android 8.0+ (API 26) Notification Channels:**
-  - `pomodoro` — Pomodoro phase end (high importance, sound/vibration)
+  - `pomodoro_alert_v3` — Pomodoro phase end (high importance, bundled sound/vibration)
   - `classes` — Upcoming class reminders (default/high)
   - `deadlines` — Exams & assignments (default)
   - `habits` — Habit reminders (default)
   - `daily_summary` — Daily task summary (low/default)
-- For the system default sound, omit the Android channel `sound` option. Expo treats a supplied string as a bundled custom-sound filename; `null` makes the channel silent. Existing Android channels retain the user's sound settings.
+- For the system default sound, omit the Android channel `sound` option. Expo treats a supplied string as a bundled custom-sound filename; `null` makes the channel silent. The Pomodoro channel uses `assets/sounds/pomodoro.wav`, a short excerpt of the supplied alert; other channels use the system default. A new native build is required after changing bundled sounds. Android preserves existing channel settings, so `pomodoro_alert_v3` is a new channel and has its own system settings; it also replaces the earlier channel that could have been created before the sound was installed. Other platforms retain the default notification sound.
 
 ---
 
@@ -49,3 +49,5 @@ All notifications are **100% local** (`expo-notifications`). No push server, no 
 | **Assignment reminder** | `settings.assignment_alert_lead_days` (default `1` day before per `PD-07`) at `settings.assignment_alert_time` (`08:00`) when `due_date` is set. | Title: `"Assignment Due: <Course>"` / Body: `"<title> is due tomorrow"` | Cancelled if `status === 'finished'`, `due_date` cleared, deleted, or semester archived. |
 | **Class reminder** | `settings.class_alert_lead_min` (default `10` min per `PD-07`) before `routine_entry` start time on active days of the **active** semester. | Title: `"Class in 10 min: <Course>"` / Body: `"Room <room>"` | Cancelled if entry/course deleted, routine changed, or semester archived. |
 | **Pomodoro phase end** | Scheduled immediately on Start/Resume for `phase_end_at` (bypasses 14-day batch). | Title: `"Focus Complete"` / `"Break Complete"` / Body: `"Tap to start next phase."` | Cancelled immediately on Pause, Reset, or after restore if `phase_end_at` already passed. |
+
+When an active timer reaches zero in the foreground, request an immediate channel-aware notification without adding a one-second interval. Background delivery remains scheduled for the actual end time and can be delayed by Android's alarm permissions or battery management.

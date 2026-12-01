@@ -113,6 +113,13 @@ export function parseHHMMToMinutes(timeHHMM: string): number {
   return hours * 60 + minutes;
 }
 
+/** Formats a stored 24-hour HH:MM clock time for display in 12-hour AM/PM form. */
+export function formatClockTime12(timeHHMM: string): string {
+  const minutes = parseHHMMToMinutes(timeHHMM);
+  const hour = Math.floor(minutes / 60);
+  return `${hour % 12 || 12}:${pad2(minutes % 60)} ${hour < 12 ? 'AM' : 'PM'}`;
+}
+
 /** Formats minutes since midnight (wrapped modulo 24h) into HH:MM. */
 export function formatMinutesAsHHMM(totalMinutes: number): string {
   const normalized = ((Math.trunc(totalMinutes) % 1440) + 1440) % 1440;

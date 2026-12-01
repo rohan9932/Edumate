@@ -72,18 +72,18 @@
 ### Settings (`settings`)
 | Status | ID | Title | Wave | Depends | Chunk file | Owner | Started | Finished |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| [~] | `SET-01` | Settings: theme, vibration, notification preferences | 7 | `NTF-02` | [SET-01-settings.md](file:///home/rohan/Documents/Edumate/docs/plan/settings/SET-01-settings.md) | Rohan / Codex | 2026-12-01 | |
-
-### Release (`release`)
-| Status | ID | Title | Wave | Depends | Chunk file | Owner | Started | Finished |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| [ ] | `REL-01` | Polish, performance and size pass, release APK | 8 | All above (`DOC-00`..`SET-01`) | [REL-01-polish-and-release.md](file:///home/rohan/Documents/Edumate/docs/plan/release/REL-01-polish-and-release.md) | | | |
+| [x] | `SET-01` | Settings: theme, vibration, notification preferences | 7 | `NTF-02` | [SET-01-settings.md](file:///home/rohan/Documents/Edumate/docs/plan/settings/SET-01-settings.md) | Rohan / Codex | 2026-12-01 | 2026-12-01 |
 
 ### Backup (`backup`)
 | Status | ID | Title | Wave | Depends | Chunk file | Owner | Started | Finished |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| [ ] | `BKP-01` | Manual export and import: versioned JSON, atomic restore, Backup screen | 9 | `REL-01` | [BKP-01-manual-backup.md](file:///home/rohan/Documents/Edumate/docs/plan/backup/BKP-01-manual-backup.md) | | | |
-| [ ] | `BKP-02` | Android Auto Backup setup, `bmgr` restore tests, final release build | 10 | `BKP-01` | [BKP-02-auto-backup-and-final-release.md](file:///home/rohan/Documents/Edumate/docs/plan/backup/BKP-02-auto-backup-and-final-release.md) | | | |
+| [ ] | `BKP-01` | Manual export and import: versioned JSON, atomic restore, Backup screen | 8 | `SET-01` | [BKP-01-manual-backup.md](file:///home/rohan/Documents/Edumate/docs/plan/backup/BKP-01-manual-backup.md) | | | |
+| [ ] | `BKP-02` | Android Auto Backup setup and `bmgr` restore tests | 9 | `BKP-01` | [BKP-02-auto-backup-and-final-release.md](file:///home/rohan/Documents/Edumate/docs/plan/backup/BKP-02-auto-backup-and-final-release.md) | | | |
+
+### Release (`release`)
+| Status | ID | Title | Wave | Depends | Chunk file | Owner | Started | Finished |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [ ] | `REL-01` | Polish, performance and size pass, final release APK | 10 | All above (`DOC-00`..`BKP-02`) | [REL-01-polish-and-release.md](file:///home/rohan/Documents/Edumate/docs/plan/release/REL-01-polish-and-release.md) | | | |
 
 ---
 
@@ -108,6 +108,7 @@
 | 2026-12-01 | `QAD-01` | Rohan | Antigravity | Implemented `useQuickAdd` hook, shared `QuickAddMenu` wired into `TasksScreen` and `CoursesScreen`, `QuickCoursePicker`, full-screen `QuickTaskForm`, `QuickTopicForm`, `QuickExamForm`, and `src/app/quick-add/*` routes. | `npm run check` passed 0 errors; physical phone check pending manual test. | `feat/QAD-01-quick-add` |
 | 2026-12-01 | `DSH-01` | Rohan | Codex | Dashboard implementation merged in PR #18. Completion remains blocked by the differing Home section order in the merged code and specification, and the unperformed phone acceptance check. | Pre-push `npm run check` passed (13 suites, 37 tests); physical phone check not performed. | PR #18 |
 | 2026-12-01 | `DSH-01` | Rohan | Codex | Recorded phone verification and updated the Home specifications to match the merged section order. | Rohan confirmed the phone check; `npm run check` passed before merge. | `main` |
+| 2026-12-01 | `SET-01` | Rohan | Codex | Added persistent settings, theme and haptics controls, notification preferences, and the Backup entry. | `npm run check` passed; Rohan confirmed phone checks including Android 8 and notification reconciliation. | `feat/SET-01-settings` |
 
 ---
 

@@ -2,6 +2,7 @@ import { Pressable, ScrollView, View } from 'react-native';
 
 import { Text } from '@/components/ui/text';
 import type { RoutineEntryWithCourse } from '@/db/repositories/routine';
+import { formatClockTime12 } from '@/lib/dates';
 import { DAY_NAMES_SHORT, entriesOverlap, type RoutineSlot } from '@/lib/routine';
 import { cn } from '@/lib/utils';
 
@@ -67,9 +68,9 @@ export function RoutineGrid({
                   style={{ width: SLOT_WIDTH }}
                   className="items-center justify-center border-r border-border last:border-r-0">
                   <Text className="font-geist-semibold text-xs text-foreground">
-                    {slot.startTime}
+                    {formatClockTime12(slot.startTime)}
                   </Text>
-                  <Text className="text-[10px] text-muted-foreground">{slot.endTime}</Text>
+                  <Text className="text-[10px] text-muted-foreground">{formatClockTime12(slot.endTime)}</Text>
                 </View>
               ))}
             </View>
@@ -88,7 +89,7 @@ export function RoutineGrid({
                       disabled={readOnly}
                       onPress={() => onPressEmptyCell?.(day, slot.index)}
                       accessibilityRole={readOnly ? undefined : 'button'}
-                      accessibilityLabel={`${DAY_NAMES_SHORT[day]} ${slot.startTime}`}
+                      accessibilityLabel={`${DAY_NAMES_SHORT[day]} ${formatClockTime12(slot.startTime)}`}
                       style={{ width: SLOT_WIDTH, height: ROW_HEIGHT }}
                       className={cn(
                         'border-r border-border last:border-r-0',

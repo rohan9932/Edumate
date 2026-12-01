@@ -61,6 +61,9 @@ Screens opened on top of a main screen:
 
 ## 2. Features
 
+### Clock time display
+- Display and select clock times throughout the app in 12-hour format with AM/PM (for example, `8:00 AM`). Store and schedule times as 24-hour `HH:MM`; countdown durations are unchanged.
+
 ### 2.1 Home Dashboard
 Displays five sections in this exact order:
 1. **Stat rings:**
@@ -115,7 +118,7 @@ Displays five sections in this exact order:
 - **Display & Phase selection:** Shrinking circular SVG progress ring around the centered `MM:SS` countdown; compact `Focus` / `Short` / `Long` phase selector buttons switch phases immediately when not running.
 - **Defaults:** 25 min focus, 5 min short break, 15 min long break, long break after 4 rounds. All editable on the Pomodoro screen (`PD-10`).
 - **Background & kill resilience:** Persist `phaseEndTimestamp` (epoch ms) in SQLite. Never rely on a running JS `setInterval` to track elapsed time. Compute remaining time from `phaseEndTimestamp - Date.now()`.
-- **Notifications & Alert:** Schedule a local notification for `phaseEndTimestamp` when starting/resuming; cancel it on pause or reset. When a phase ends, vibrate the phone and ring its default alert/notification sound.
+- **Notifications & Alert:** Schedule a local notification for `phaseEndTimestamp` when starting/resuming; cancel it on pause or reset. When a phase ends, vibrate the phone and play the bundled Pomodoro alert on Android; other platforms use their default notification sound.
 - **Phase transition:** When a phase ends, the next phase waits for a user tap (`PD-10`). After `rounds_before_long` (default 4) focus rounds and 1 long break, the round counter resets to `1` automatically. No session history is stored.
 
 ### 2.5 Habits

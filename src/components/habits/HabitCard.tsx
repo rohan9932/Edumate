@@ -10,6 +10,7 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { Icon } from '@/components/ui/icon';
 import { Text } from '@/components/ui/text';
 import type { HabitItemView } from '@/hooks/habits/useHabits';
+import { formatClockTime12 } from '@/lib/dates';
 import { cn } from '@/lib/utils';
 
 interface HabitCardProps {
@@ -30,7 +31,7 @@ export const HabitCard = React.memo(function HabitCard({
     item;
   const freqLabel =
     currentFrequencyDays === 1 ? 'Every 1 day' : `Every ${currentFrequencyDays} days`;
-  const metaParts = [freqLabel, habit.reminderTime ? `Reminder ${habit.reminderTime}` : null]
+  const metaParts = [freqLabel, habit.reminderTime ? `Reminder ${formatClockTime12(habit.reminderTime)}` : null]
     .filter(Boolean)
     .join(' • ');
 

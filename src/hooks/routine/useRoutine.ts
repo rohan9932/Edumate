@@ -24,17 +24,36 @@ import { requestReconcile } from '@/services/notifications';
 
 /** Provides live active semester, routine settings, routine entries, and mutations. */
 export function useRoutine() {
-  const { data: semesterRows } = useLiveQuery(activeSemesterQuery());
-  const activeSemester = semesterRows[0] ?? null;
+  const { data: semesterRows, error: semesterError } = useLiveQuery(activeSemesterQuery());
+  const activeSemester = semesterRows[0]
+    ?? activeSemesterQuery().get()
+    ?? null;
   const semesterId = activeSemester?.id ?? -1;
 
-  const { data: courses } = useLiveQuery(coursesBySemesterQuery(semesterId), [semesterId]);
-  const { data: settingsRows } = useLiveQuery(routineSettingsBySemesterQuery(semesterId), [
+  const { data: courseRows } = useLiveQuery(coursesBySemesterQuery(semesterId), [semesterId]);
+  const { data: settingsRows, error: settingsError } = useLiveQuery(routineSettingsBySemesterQuery(semesterId), [
     semesterId,
   ]);
-  const { data: entries } = useLiveQuery(routineEntriesWithCoursesQuery(semesterId), [semesterId]);
+  const { data: entryRows } = useLiveQuery(routineEntriesWithCoursesQuery(semesterId), [semesterId]);
 
-  const settings = settingsRows[0] ?? null;
+  // Live queries retain their previous result while the semester changes. Read the
+  // current semester when needed so the grid and course picker do not flash empty.
+  const courses = React.useMemo(() => {
+    if (semesterId < 1) return [];
+    const current = courseRows.filter((row) => row.semesterId === semesterId);
+    return current.length ? current : coursesBySemesterQuery(semesterId).all();
+  }, [courseRows, semesterId]);
+  const entries = React.useMemo(() => {
+    if (semesterId < 1) return [];
+    const current = entryRows.filter((row) => row.semesterId === semesterId);
+    return current.length ? current : routineEntriesWithCoursesQuery(semesterId).all();
+  }, [entryRows, semesterId]);
+
+  // The settings query changes when the active semester arrives. Its previous result can
+  // belong to another semester, so check the current row directly until live data catches up.
+  const settings = settingsRows.find((row) => row.semesterId === semesterId)
+    ?? (semesterId > 0 ? routineSettingsBySemesterQuery(semesterId).get() : undefined)
+    ?? null;
 
   const activeDays = React.useMemo(
     () => (settings ? parseActiveDays(settings.activeDays) : [...DEFAULT_ACTIVE_DAYS]),
@@ -106,6 +125,7 @@ export function useRoutine() {
 
   return {
     activeSemester,
+    error: semesterError ?? settingsError,
     courses,
     settings,
     activeDays,

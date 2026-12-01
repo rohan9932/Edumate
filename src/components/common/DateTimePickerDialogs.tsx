@@ -7,6 +7,7 @@ import { Icon } from '@/components/ui/icon';
 import { Text } from '@/components/ui/text';
 import {
   formatLocalDate,
+  formatClockTime12,
   formatMinutesAsHHMM,
   getMonthGridBounds,
   getTodayDateString,
@@ -202,7 +203,7 @@ export function TimeDialogBody({
           <Button variant="outline" size="icon" accessibilityLabel="Increase hour" onPress={() => stepHours(1)}>
             <Icon as={Plus} size={16} className="text-foreground" />
           </Button>
-          <Text className="font-geist-bold text-3xl text-foreground">{String(hours).padStart(2, '0')}</Text>
+          <Text className="font-geist-bold text-3xl text-foreground">{hours % 12 || 12}</Text>
           <Button variant="outline" size="icon" accessibilityLabel="Decrease hour" onPress={() => stepHours(-1)}>
             <Icon as={Minus} size={16} className="text-foreground" />
           </Button>
@@ -219,6 +220,14 @@ export function TimeDialogBody({
             <Icon as={Minus} size={16} className="text-foreground" />
           </Button>
         </View>
+      </View>
+
+      <View className="flex-row justify-center gap-2">
+        {(['AM', 'PM'] as const).map((period) => (
+          <Button key={period} variant={(hours < 12 ? 'AM' : 'PM') === period ? 'default' : 'outline'} size="sm" accessibilityState={{ selected: (hours < 12 ? 'AM' : 'PM') === period }} onPress={() => setHours((current) => current % 12 + (period === 'PM' ? 12 : 0))}>
+            <Text>{period}</Text>
+          </Button>
+        ))}
       </View>
 
       <View className="flex-row gap-2">
@@ -249,7 +258,7 @@ export function TimeDialogBody({
           <Text>Cancel</Text>
         </Button>
         <Button size="sm" onPress={() => onSelect(formatted)}>
-          <Text>Set {formatted}</Text>
+          <Text>Set {formatClockTime12(formatted)}</Text>
         </Button>
       </View>
     </View>

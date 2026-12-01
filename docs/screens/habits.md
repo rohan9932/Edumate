@@ -13,7 +13,7 @@
 |  +---------------------------------+  |
 |  | Read 20 pages        Streak: 5  |  |
 |  | "Did you read 20 pages today?"  |  |
-|  | Every 1 day • Reminder 21:00    |  |
+|  | Every 1 day • Reminder 9:00 PM    |  |
 |  | [x] Done today                  |  |  <- Only today's due occurrence
 |  | [][][][][][][][][][][][][][][]  |  <- CalendarHeatmap (horizontal)
 |  +---------------------------------+  |

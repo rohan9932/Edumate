@@ -1,6 +1,6 @@
 # BKP-01: Manual Export and Import
 
-- **Depends:** `REL-01`
+- **Depends:** `SET-01`
 - **PD items to settle:** `PD-13`
 - **Read first:** `docs/BACKUP.md`, `docs/screens/backup.md`, `docs/DB_SCHEMA.md`
 

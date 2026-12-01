@@ -23,13 +23,13 @@ Settings reads and writes the singleton `settings` row (`id = 1`) in SQLite. Upd
 4. **Backup row:** Navigates to `/backup` (stubbed until `BKP-01` or enabled in `BKP-01`).
 
 ## Tasks
-- [ ] Implement `src/db/repositories/settings.ts` and `useSettings` hook
-- [ ] Build `SettingsScreen` with Theme, Haptics, Notification preferences, and Backup row
-- [ ] Wire `src/app/settings.tsx` and theme sync in root layout/provider
+- [x] Implement `src/db/repositories/settings.ts` and `useSettings` hook
+- [x] Build `SettingsScreen` with Theme, Haptics, Notification preferences, and Backup row
+- [x] Wire `src/app/settings.tsx` and theme sync in root layout/provider
 
 ## Acceptance Checks
-- [ ] `npm run check` passes
-- [ ] **Manual (test phone + Android 8 check):** Switch Light/Dark/System, toggle haptics, edit notification lead days and verify reconcile updates scheduled alerts
+- [x] `npm run check` passes
+- [x] **Manual (test phone + Android 8 check):** Switch Light/Dark/System, toggle haptics, edit notification lead days and verify reconcile updates scheduled alerts
 
 ## Out of Scope
 - Backup export/import implementation (`BKP-01`).

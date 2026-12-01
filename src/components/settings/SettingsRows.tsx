@@ -1,0 +1,44 @@
+import * as React from 'react';
+import { View } from 'react-native';
+
+import { Input } from '@/components/ui/input';
+import { Switch } from '@/components/ui/switch';
+import { Text } from '@/components/ui/text';
+
+export function SettingsHeading({ children }: { children: string }) {
+  return <Text className="font-geist-semibold text-sm tracking-wider text-muted-foreground">{children}</Text>;
+}
+
+export function SwitchRow({ label, checked, onChange }: { label: string; checked: boolean; onChange: (value: boolean) => void }) {
+  return (
+    <View className="flex-row items-center justify-between gap-3 py-2">
+      <Text className="flex-1 text-sm">{label}</Text>
+      <Switch checked={checked} onCheckedChange={onChange} accessibilityLabel={label} />
+    </View>
+  );
+}
+
+export function NumberRow({ label, value, onChange }: { label: string; value: number; onChange: (value: number) => void }) {
+  const [text, setText] = React.useState(String(value));
+  const [error, setError] = React.useState(false);
+  const save = () => {
+    const clean = text.trim();
+    const next = Number(clean);
+    if (!/^\d+$/.test(clean) || !Number.isSafeInteger(next)) {
+      setError(true);
+      return;
+    }
+    setError(false);
+    setText(String(next));
+    if (next !== value) onChange(next);
+  };
+  return (
+    <View className="gap-1 py-2">
+      <View className="flex-row items-center justify-between gap-3">
+        <Text className="flex-1 text-sm">{label}</Text>
+        <Input className="w-24" value={text} onChangeText={setText} onBlur={save} keyboardType="number-pad" accessibilityLabel={label} />
+      </View>
+      {error ? <Text className="text-xs text-destructive">Enter a whole number of 0 or more.</Text> : null}
+    </View>
+  );
+}

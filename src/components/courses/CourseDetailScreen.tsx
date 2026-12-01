@@ -48,6 +48,7 @@ export function CourseDetailScreen() {
 
   const {
     course,
+    error,
     topics,
     assignments,
     exams,
@@ -113,6 +114,15 @@ export function CourseDetailScreen() {
       </Button>
     </View>
   ) : null;
+
+  if (error) {
+    return (
+      <ScreenShell edges={['top', 'bottom']}>
+        <TopBar variant="secondary" title="Course Details" onBack={goBackOrCourses} />
+        <Text className="pt-4 text-destructive">Unable to load course.</Text>
+      </ScreenShell>
+    );
+  }
 
   if (!course) {
     return (

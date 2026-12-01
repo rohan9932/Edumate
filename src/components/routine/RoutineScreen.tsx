@@ -29,6 +29,7 @@ function goBackOrHome() {
 export function RoutineScreen() {
   const {
     activeSemester,
+    error,
     courses,
     settings,
     activeDays,
@@ -71,7 +72,9 @@ export function RoutineScreen() {
         rightSlot={rightSlot}
       />
 
-      {!settings ? (
+      {error ? (
+        <Text className="pt-4 text-destructive">Unable to load routine.</Text>
+      ) : !settings ? (
         <ScrollView
           showsVerticalScrollIndicator={false}
           contentContainerStyle={{ paddingBottom: 32 }}>

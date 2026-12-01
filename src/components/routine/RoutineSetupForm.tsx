@@ -164,7 +164,7 @@ export function RoutineSetupForm({
       <DateTimePicker
         mode="time"
         label="First slot start time *"
-        placeholder="08:00"
+        placeholder="8:00 AM"
         value={startTime}
         onChange={(next) => {
           setStartTime(next);
