@@ -12,6 +12,14 @@ export type NotificationChannelId =
   | 'habits'
   | 'daily_summary';
 
+const POMODORO_ANDROID_CHANNEL = 'pomodoro_alert';
+const POMODORO_SOUND = 'pomodoro.wav';
+
+/** Maps the logical Pomodoro channel to a new Android channel with its bundled sound. */
+export function getAndroidChannelId(id: NotificationChannelId): string {
+  return id === 'pomodoro' ? POMODORO_ANDROID_CHANNEL : id;
+}
+
 interface ChannelConfig {
   id: NotificationChannelId;
   name: string;
@@ -75,9 +83,10 @@ export async function registerNotificationChannels(): Promise<void> {
   if (Platform.OS !== 'android') return;
 
   for (const channel of CHANNELS) {
-    await setNotificationChannelAsync(channel.id, {
+    await setNotificationChannelAsync(getAndroidChannelId(channel.id), {
       name: channel.name,
       importance: channel.importance,
+      ...(channel.id === 'pomodoro' ? { sound: POMODORO_SOUND } : {}),
       enableVibrate: channel.enableVibrate,
       vibrationPattern:
         channel.id === 'pomodoro'

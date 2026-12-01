@@ -37,7 +37,7 @@
 - **Idle:** Displays configured phase duration; editing durations updates timer immediately.
 - **Running:** Computes remaining time from `phase_end_at - Date.now()`; persists across app background/kill. Duration inputs disabled while running.
 - **Paused:** Displays `remaining_ms`; OS notification cancelled.
-- **Waiting for tap (`waiting_next`):** When `phase_end_at` is reached, vibrates the phone, rings the device's default alert sound, shows `"Focus Complete"` / `"Break Complete"`, and displays a primary button to start the next phase (`PD-10`). After `rounds_before_long` (default 4) focus rounds and 1 long break, the round counter resets to `1` automatically.
+- **Waiting for tap (`waiting_next`):** When `phase_end_at` is reached, vibrates the phone, plays the bundled Pomodoro alert on Android (default notification sound elsewhere), shows `"Focus Complete"` / `"Break Complete"`, and displays a primary button to start the next phase (`PD-10`). After `rounds_before_long` (default 4) focus rounds and 1 long break, the round counter resets to `1` automatically.
 
 ## Actions
 - **Start / Resume:** Sets `phase_end_at = Date.now() + remaining_ms`, schedules local notification.

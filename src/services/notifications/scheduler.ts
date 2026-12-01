@@ -3,6 +3,7 @@ import { Platform } from 'react-native';
 
 import {
   configureForegroundNotificationHandler,
+  getAndroidChannelId,
   type NotificationChannelId,
 } from '@/services/notifications/channels';
 
@@ -34,7 +35,7 @@ export async function scheduleLocalNotification(
     trigger: {
       type: Notifications.SchedulableTriggerInputTypes.DATE,
       date: new Date(input.fireAtMs),
-      ...(Platform.OS === 'android' ? { channelId: input.channelId } : {}),
+      ...(Platform.OS === 'android' ? { channelId: getAndroidChannelId(input.channelId) } : {}),
     },
   });
 
@@ -55,7 +56,7 @@ export async function triggerImmediateNotification(
     },
     trigger:
       Platform.OS === 'android'
-        ? { type: Notifications.SchedulableTriggerInputTypes.TIME_INTERVAL, seconds: 1, channelId: input.channelId }
+        ? { type: Notifications.SchedulableTriggerInputTypes.TIME_INTERVAL, seconds: 1, channelId: getAndroidChannelId(input.channelId) }
         : null,
   });
 }
