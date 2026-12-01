@@ -2,6 +2,9 @@ import { useColorScheme as useNativeWindColorScheme } from 'nativewind';
 import * as React from 'react';
 import { useColorScheme as useSystemColorScheme } from 'react-native';
 
+import { useDbStatus } from '@/db/DbProvider';
+import { getSettings } from '@/db/repositories/settings';
+
 import {
   getThemeTokens,
   NAV_THEME,
@@ -23,6 +26,7 @@ const ThemePreferenceContext = React.createContext<ThemeContextValue | null>(nul
 
 /** Manages Light / Dark / System theme preference (PD-09) across NativeWind and Navigation. */
 export function ThemePreferenceProvider({ children }: { children: React.ReactNode }) {
+  const { isReady } = useDbStatus();
   const [preference, setPreferenceState] = React.useState<ThemePreference>('system');
   const systemScheme = useSystemColorScheme();
   const { setColorScheme } = useNativeWindColorScheme();
@@ -36,6 +40,16 @@ export function ThemePreferenceProvider({ children }: { children: React.ReactNod
     },
     [setColorScheme]
   );
+
+  React.useEffect(() => {
+    if (!isReady) return;
+    let active = true;
+    void Promise.resolve().then(() => {
+      const stored = getSettings();
+      if (active && stored) setPreferenceState(stored.theme);
+    });
+    return () => { active = false; };
+  }, [isReady]);
 
   React.useEffect(() => {
     setColorScheme(preference);
