@@ -20,11 +20,11 @@ Android Auto Backup is handled by the OS, not our JS code, so the only way to kn
 2. **Physical phone `bmgr` test:** Follow `https://developer.android.com/guide/topics/data/testingbackup.html`, run backup & restore, verify SQLite data + post-restore migrations/reconcile/Pomodoro, and record sideloaded APK behaviour in `docs/BACKUP.md`.
 
 ## Tasks
-- [ ] Enable `android.allowBackup: true` and add background WAL checkpointing
+- [x] Enable `android.allowBackup: true` and add background WAL checkpointing
 - [ ] Test Auto Backup & restore on physical phone with `adb shell bmgr` and record results in `docs/BACKUP.md`
 
 ## Acceptance Checks
-- [ ] `npm run check` passes
+- [x] `npm run check` passes
 - [ ] **Manual (test phone):** `bmgr` backup + uninstall + reinstall restores SQLite data completely
 
 ## Out of Scope
