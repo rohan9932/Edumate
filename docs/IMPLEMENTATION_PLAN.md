@@ -77,7 +77,7 @@
 ### Backup (`backup`)
 | Status | ID | Title | Wave | Depends | Chunk file | Owner | Started | Finished |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| [ ] | `BKP-01` | Manual export and import: versioned JSON, atomic restore, Backup screen | 8 | `SET-01` | [BKP-01-manual-backup.md](file:///home/rohan/Documents/Edumate/docs/plan/backup/BKP-01-manual-backup.md) | | | |
+| [~] | `BKP-01` | Manual export and import: versioned JSON, atomic restore, Backup screen | 8 | `SET-01` | [BKP-01-manual-backup.md](file:///home/rohan/Documents/Edumate/docs/plan/backup/BKP-01-manual-backup.md) | Rohan / Codex | 2026-12-01 | |
 | [ ] | `BKP-02` | Android Auto Backup setup and `bmgr` restore tests | 9 | `BKP-01` | [BKP-02-auto-backup-and-final-release.md](file:///home/rohan/Documents/Edumate/docs/plan/backup/BKP-02-auto-backup-and-final-release.md) | | | |
 
 ### Release (`release`)
