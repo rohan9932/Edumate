@@ -30,7 +30,7 @@
 - Leave a clear vertical gap before each section heading to distinguish topics, assignments, and exams.
 
 ## States
-- **Loading:** Show a page-shaped shimmering skeleton while the course is being read; show the not-found state only after the query completes without a match.
+- **Loading:** Read the local course and its sections before the first render, then update them through live queries. Avoid a brief loading skeleton or false not-found state when the course exists.
 - **Empty (per section):** Compact inline empty message (e.g., `"No topics yet"`).
 - **Read-only mode:** Reused or mirrored in Archived Semester Detail where edit/delete/add/checkbox controls are disabled/hidden.
 

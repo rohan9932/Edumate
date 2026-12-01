@@ -34,12 +34,27 @@ import { requestReconcile } from '@/services/notifications';
 export function useCourseDetail(courseId: number) {
   const validId = Number.isInteger(courseId) && courseId > 0 ? courseId : -1;
 
-  const { data: courseRows, updatedAt: courseLoadedAt, error: courseError } = useLiveQuery(courseByIdQuery(validId), [validId]);
-  const { data: topics } = useLiveQuery(topicsByCourseQuery(validId), [validId]);
-  const { data: assignments } = useLiveQuery(assignmentsByCourseQuery(validId), [validId]);
-  const { data: exams } = useLiveQuery(examsByCourseQuery(validId), [validId]);
+  const { data: courseRows, error: courseError } = useLiveQuery(courseByIdQuery(validId), [validId]);
+  const { data: topicRows } = useLiveQuery(topicsByCourseQuery(validId), [validId]);
+  const { data: assignmentRows } = useLiveQuery(assignmentsByCourseQuery(validId), [validId]);
+  const { data: examRows } = useLiveQuery(examsByCourseQuery(validId), [validId]);
 
   const course = courseRows.find((row) => row.id === validId) ?? (validId > 0 ? courseByIdQuery(validId).get() : undefined) ?? null;
+  const topics = React.useMemo(() => {
+    if (validId < 1) return [];
+    const current = topicRows.filter((row) => row.courseId === validId);
+    return current.length ? current : topicsByCourseQuery(validId).all();
+  }, [topicRows, validId]);
+  const assignments = React.useMemo(() => {
+    if (validId < 1) return [];
+    const current = assignmentRows.filter((row) => row.courseId === validId);
+    return current.length ? current : assignmentsByCourseQuery(validId).all();
+  }, [assignmentRows, validId]);
+  const exams = React.useMemo(() => {
+    if (validId < 1) return [];
+    const current = examRows.filter((row) => row.courseId === validId);
+    return current.length ? current : examsByCourseQuery(validId).all();
+  }, [examRows, validId]);
 
   const editCourse = React.useCallback(
     (input: UpdateCourseInput) => {
@@ -137,7 +152,6 @@ export function useCourseDetail(courseId: number) {
 
   return {
     course,
-    isLoading: !courseLoadedAt && !course,
     error: courseError,
     topics,
     assignments,
