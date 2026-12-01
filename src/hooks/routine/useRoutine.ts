@@ -24,17 +24,22 @@ import { requestReconcile } from '@/services/notifications';
 
 /** Provides live active semester, routine settings, routine entries, and mutations. */
 export function useRoutine() {
-  const { data: semesterRows } = useLiveQuery(activeSemesterQuery());
+  const { data: semesterRows, updatedAt: semesterLoadedAt, error: semesterError } = useLiveQuery(activeSemesterQuery());
   const activeSemester = semesterRows[0] ?? null;
   const semesterId = activeSemester?.id ?? -1;
 
   const { data: courses } = useLiveQuery(coursesBySemesterQuery(semesterId), [semesterId]);
-  const { data: settingsRows } = useLiveQuery(routineSettingsBySemesterQuery(semesterId), [
+  const { data: settingsRows, updatedAt: settingsLoadedAt, error: settingsError } = useLiveQuery(routineSettingsBySemesterQuery(semesterId), [
     semesterId,
   ]);
   const { data: entries } = useLiveQuery(routineEntriesWithCoursesQuery(semesterId), [semesterId]);
 
-  const settings = settingsRows[0] ?? null;
+  // The settings query changes when the active semester arrives. Its previous result can
+  // belong to another semester, so check the current row directly until live data catches up.
+  const settings = settingsRows.find((row) => row.semesterId === semesterId)
+    ?? (semesterId > 0 ? routineSettingsBySemesterQuery(semesterId).get() : undefined)
+    ?? null;
+  const isLoading = !semesterLoadedAt || (semesterId > 0 && !settingsLoadedAt && !settings);
 
   const activeDays = React.useMemo(
     () => (settings ? parseActiveDays(settings.activeDays) : [...DEFAULT_ACTIVE_DAYS]),
@@ -106,6 +111,8 @@ export function useRoutine() {
 
   return {
     activeSemester,
+    isLoading,
+    error: semesterError ?? settingsError,
     courses,
     settings,
     activeDays,

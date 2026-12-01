@@ -5,6 +5,7 @@ import { ScrollView, View } from 'react-native';
 
 import { ConfirmModal } from '@/components/common/ConfirmModal';
 import { EmptyState } from '@/components/common/EmptyState';
+import { PageSkeleton } from '@/components/common/PageSkeleton';
 import { AssignmentFormModal } from '@/components/courses/AssignmentFormModal';
 import { CourseDetailSections } from '@/components/courses/CourseDetailSections';
 import { CourseFormModal, type CourseFormValues } from '@/components/courses/CourseFormModal';
@@ -48,6 +49,8 @@ export function CourseDetailScreen() {
 
   const {
     course,
+    isLoading,
+    error,
     topics,
     assignments,
     exams,
@@ -113,6 +116,15 @@ export function CourseDetailScreen() {
       </Button>
     </View>
   ) : null;
+
+  if (isLoading || error) {
+    return (
+      <ScreenShell edges={['top', 'bottom']}>
+        <TopBar variant="secondary" title="Course Details" onBack={goBackOrCourses} />
+        {error ? <Text className="pt-4 text-destructive">Unable to load course.</Text> : <PageSkeleton variant="course" />}
+      </ScreenShell>
+    );
+  }
 
   if (!course) {
     return (

@@ -4,6 +4,7 @@ import * as React from 'react';
 import { ScrollView, View } from 'react-native';
 
 import { FormDialog } from '@/components/common/FormDialog';
+import { PageSkeleton } from '@/components/common/PageSkeleton';
 import { RoutineGrid } from '@/components/common/RoutineGrid';
 import { ScreenShell } from '@/components/layout/ScreenShell';
 import { TopBar } from '@/components/layout/TopBar';
@@ -29,6 +30,8 @@ function goBackOrHome() {
 export function RoutineScreen() {
   const {
     activeSemester,
+    isLoading,
+    error,
     courses,
     settings,
     activeDays,
@@ -71,7 +74,11 @@ export function RoutineScreen() {
         rightSlot={rightSlot}
       />
 
-      {!settings ? (
+      {error ? (
+        <Text className="pt-4 text-destructive">Unable to load routine.</Text>
+      ) : isLoading ? (
+        <PageSkeleton variant="routine" />
+      ) : !settings ? (
         <ScrollView
           showsVerticalScrollIndicator={false}
           contentContainerStyle={{ paddingBottom: 32 }}>

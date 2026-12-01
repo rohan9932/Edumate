@@ -26,6 +26,7 @@
 - `TopBar` (secondary back button), `ScreenShell`, `RoutineGrid` (from `src/components/common/`, editable mode), `FormDialog` (add/edit entry), `ConfirmModal` (slot settings shrink / overlap stack prompt), `Button`.
 
 ## States
+- **Loading:** Show a page-shaped shimmering skeleton while the active semester and routine are being read; do not flash the setup form for an existing routine.
 - **First visit (no `routine_settings`):** Setup form asking: semester name (if none yet, `PD-12`), number of slots, minutes per slot, first slot start time (`PD-02`), and active days (`PD-02`, Sun–Thu preselected).
 - **No courses yet:** Picker inside entry form offers to add a course first.
 - **Overlap:** Placing an entry on an occupied slot asks before stacking (up to 2 stacked entries per slot; `PD-04`).
