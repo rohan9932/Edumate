@@ -11,6 +11,15 @@ const ENUMS: Record<string, readonly string[]> = {
 };
 const TIMES = new Set(['start_time', 'reminder_time', 'daily_summary_time', 'exam_alert_time', 'assignment_alert_time']);
 const DATES = new Set(['due_date', 'date', 'effective_from']);
+const RANGES: Record<string, readonly [number, number]> = {
+  'routine_settings.slot_count': [1, 20],
+  'routine_settings.slot_duration_min': [10, 240],
+  'routine_entries.day_of_week': [0, 6],
+  'routine_entries.start_slot': [0, 19],
+  'routine_entries.span_slots': [1, 20],
+  'routine_entries.stack_order': [0, 1],
+  'habit_schedules.frequency_days': [1, 365],
+};
 
 function record(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -39,6 +48,13 @@ function validateRow(table: BackupTable, value: unknown): BackupRow {
     if (typeof field === 'string' && TIMES.has(key)) parseHHMMToMinutes(field);
     if (typeof field === 'string' && DATES.has(key)) parseLocalDate(field);
     if ((key === 'id' || key.endsWith('_id')) && typeof field === 'number' && field < 1) throw new Error(`Invalid ${table}.${key}.`);
+    const range = RANGES[`${table}.${key}`];
+    if (range && (typeof field !== 'number' || field < range[0] || field > range[1])) throw new Error(`Invalid ${table}.${key}.`);
+    if (table === 'routine_settings' && key === 'active_days' && typeof field === 'string') {
+      let days: unknown;
+      try { days = JSON.parse(field); } catch { throw new Error('Invalid routine active days.'); }
+      if (!Array.isArray(days) || !days.length || days.some((day: unknown) => !Number.isInteger(day) || typeof day !== 'number' || day < 0 || day > 6) || new Set(days).size !== days.length) throw new Error('Invalid routine active days.');
+    }
   }
   return value as BackupRow;
 }
