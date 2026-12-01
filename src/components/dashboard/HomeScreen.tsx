@@ -23,7 +23,7 @@ function DashboardContent({ onRetry }: { onRetry: () => void }) {
         </View>
       ) : null}
       <RingsSection tasks={dashboard.taskStats} habits={dashboard.habitStats} />
-      <View className="gap-6">
+      <View className="gap-8 pt-2">
         <DailyTasksSection
           tasks={dashboard.tasks}
           today={dashboard.today}
