@@ -25,8 +25,8 @@ Exact section order:
 5. **Topics to finish this week:** Open topics due this week (+ overdue open topics, excluding undated per `PD-06`).
 
 ## Tasks
-- [ ] Implement `src/lib/dashboard.ts` (ring math, week exam filter, weekly topics filter) + unit tests
-- [ ] Implement `useDashboard` hook combining live queries
+- [x] Implement `src/lib/dashboard.ts` (ring math, week exam filter, weekly topics filter) + unit tests
+- [x] Implement `useDashboard` hook combining live queries
 - [ ] Build the 5 dashboard section components and `HomeScreen`
 - [ ] Wire `src/app/(tabs)/index.tsx`
 
