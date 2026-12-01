@@ -16,8 +16,12 @@ Reference: `https://developer.android.com/identity/data/autobackup`
 - **OS-controlled schedule:** Android decides when Auto Backup runs (device backup enabled, ≥ 24h since last backup, device idle, typically on Wi-Fi). It keeps only the latest copy and stops uploading above **25 MB**.
 - **No in-app toggle or fake timestamp:** The app cannot trigger or query Auto Backup status. The Backup screen explains how Auto Backup works and where the phone's system setting lives, and **never** shows an invented "last backup" time.
 - **Restore timing:** Occurs at install time (device setup, Play Store, or `adb install`) before first launch. A new phone that skipped restore during setup can only restore its own backups. Behaviour for sideloaded APKs is **unverified** until tested in `BKP-02`.
-- **WAL checkpointing:** Because SQLite may use Write-Ahead Logging (WAL), checkpoint the database (`PRAGMA wal_checkpoint(TRUNCATE)`) when the app goes to the background so Auto Backup captures a complete single-file state.
-- **Verification (`BKP-02`):** Test on a physical phone with `adb shell bmgr` following `https://developer.android.com/guide/topics/data/testingbackup.html` and record exact commands and results.
+- **WAL checkpointing:** Because SQLite uses Write-Ahead Logging (WAL), `src/db/client.ts` listens to `AppState` and runs `PRAGMA wal_checkpoint(TRUNCATE);` whenever the app transitions to `'background'`, so Auto Backup captures a complete single-file state.
+- **Verification (`BKP-02`):** Follow `https://developer.android.com/guide/topics/data/testingbackup.html` on a physical Android device with USB debugging enabled:
+  1. Confirm Auto Backup is enabled on the device: `adb shell bmgr enabled`
+  2. Trigger an immediate backup after creating sample data: `adb shell bmgr backupnow com.edumate.app`
+  3. Uninstall and reinstall the app (or run `adb shell bmgr restore com.edumate.app`) and launch to verify SQLite data is intact.
+  4. **Status:** Not yet run on a physical device (`adb devices` returned no connected devices during `BKP-02` implementation); sideloaded APK restore behaviour remains **unverified**.
 
 ---
 

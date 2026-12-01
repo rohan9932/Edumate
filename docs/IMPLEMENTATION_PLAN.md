@@ -110,6 +110,7 @@
 | 2026-12-01 | `DSH-01` | Rohan | Codex | Recorded phone verification and updated the Home specifications to match the merged section order. | Rohan confirmed the phone check; `npm run check` passed before merge. | `main` |
 | 2026-12-01 | `SET-01` | Rohan | Codex | Added persistent settings, theme and haptics controls, notification preferences, and the Backup entry. | `npm run check` passed; Rohan confirmed phone checks including Android 8 and notification reconciliation. | `feat/SET-01-settings` |
 | 2026-12-01 | `BKP-01` | Rohan | Codex & Antigravity | Implemented versioned JSON export/import (`src/lib/backup*.ts`), safety copy & atomic SQLite restore (`src/services/backup*.ts`), post-restore `DbProvider` tab refresh, `useBackup`, `BackupScreen`, `ImportProgressOverlay`, and `src/app/backup.tsx`. | `npm run check` passed 0 errors (16 suites, 45 tests); physical phone export/import check pending manual test. | `feat/BKP-01-manual-backup` |
+| 2026-12-01 | `BKP-02` | Rohan | Antigravity | Verified `android.allowBackup: true` in `app.json`, added `AppState` background `PRAGMA wal_checkpoint(TRUNCATE);` in `src/db/client.ts`, and documented `adb shell bmgr` restore test steps in `docs/BACKUP.md`; remains `[~]` pending physical-phone `bmgr` test. | `npm run check` passed 0 errors (16 suites, 45 tests); physical phone `bmgr` backup/restore check pending connected device. | `feat/BKP-02-auto-backup-and-final-release` |
 
 ---
 
