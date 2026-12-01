@@ -67,7 +67,7 @@
 ### Dashboard (`dashboard`)
 | Status | ID | Title | Wave | Depends | Chunk file | Owner | Started | Finished |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| [~] | `DSH-01` | Home dashboard: rings, tasks, exams, classes, topics | 6 | `TSK-01`, `HAB-01`, `CRS-02`, `RTN-01` | [DSH-01-home-dashboard.md](file:///home/rohan/Documents/Edumate/docs/plan/dashboard/DSH-01-home-dashboard.md) | Rohan / Codex | 2026-12-01 | |
+| [!] | `DSH-01` | Home dashboard: rings, tasks, exams, classes, topics | 6 | `TSK-01`, `HAB-01`, `CRS-02`, `RTN-01` | [DSH-01-home-dashboard.md](file:///home/rohan/Documents/Edumate/docs/plan/dashboard/DSH-01-home-dashboard.md) | Rohan / Codex | 2026-12-01 | |
 
 ### Settings (`settings`)
 | Status | ID | Title | Wave | Depends | Chunk file | Owner | Started | Finished |
@@ -106,6 +106,7 @@
 | 2026-11-30 | `NTF-02` | Rohan | Antigravity | Implemented pure 14-day/60-cap notification planner (`src/lib/notifications.ts`) + unit tests, `src/db/repositories/notifications.ts`, `reconcile.ts` wired into `_layout.tsx`, `useNotifications`, `NotificationsScreen`, and `src/app/notifications.tsx`. | `npm run check` passed 0 errors; physical phone check pending manual test. | `feat/NTF-02-notifications-reconcile-and-history` |
 | 2026-11-30 | `POM-01` | Rohan | Antigravity | Implemented pure Pomodoro state/restore math (`src/lib/pomodoro.ts`) + unit tests, `src/db/repositories/pomodoro.ts`, `usePomodoro` hook with OS alert schedule/cancel, `PomodoroScreen` with shrinking SVG progress ring around centered countdown, and `(tabs)/pomodoro.tsx`. | `npm run check` passed 0 errors; physical phone check pending manual test. | `feat/POM-01-pomodoro` |
 | 2026-12-01 | `QAD-01` | Rohan | Antigravity | Implemented `useQuickAdd` hook, shared `QuickAddMenu` wired into `TasksScreen` and `CoursesScreen`, `QuickCoursePicker`, full-screen `QuickTaskForm`, `QuickTopicForm`, `QuickExamForm`, and `src/app/quick-add/*` routes. | `npm run check` passed 0 errors; physical phone check pending manual test. | `feat/QAD-01-quick-add` |
+| 2026-12-01 | `DSH-01` | Rohan | Codex | Dashboard implementation merged in PR #18. Completion remains blocked by the differing Home section order in the merged code and specification, and the unperformed phone acceptance check. | Pre-push `npm run check` passed (13 suites, 37 tests); physical phone check not performed. | PR #18 |
 
 ---
 
