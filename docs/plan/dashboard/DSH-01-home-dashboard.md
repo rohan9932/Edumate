@@ -25,13 +25,13 @@ Exact section order:
 5. **Topics to finish this week:** Open topics due this week (+ overdue open topics, excluding undated per `PD-06`).
 
 ## Tasks
-- [ ] Implement `src/lib/dashboard.ts` (ring math, week exam filter, weekly topics filter) + unit tests
-- [ ] Implement `useDashboard` hook combining live queries
-- [ ] Build the 5 dashboard section components and `HomeScreen`
-- [ ] Wire `src/app/(tabs)/index.tsx`
+- [x] Implement `src/lib/dashboard.ts` (ring math, week exam filter, weekly topics filter) + unit tests
+- [x] Implement `useDashboard` hook combining live queries
+- [x] Build the 5 dashboard section components and `HomeScreen`
+- [x] Wire `src/app/(tabs)/index.tsx`
 
 ## Acceptance Checks
-- [ ] `npm run check` passes (including `dashboard.test.ts`)
+- [x] `npm run check` passes (including `dashboard.test.ts`)
 - [ ] **Manual (test phone):** Verify all 5 sections in order, check a task and watch Tasks ring update immediately, test **Add your routine** / **Open routine** transitions
 
 ## Out of Scope

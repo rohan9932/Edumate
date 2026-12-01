@@ -14,7 +14,8 @@ Scaffolded with `npx create-expo-app@latest` (verified baseline on 30 Nov 2026: 
 | Backup I/O | `expo-sharing`, `expo-document-picker` | Approved for `BKP-01` |
 
 ### Verified Bundler & Drizzle Configuration
-- `babel.config.js`: presets `[['babel-preset-expo', { jsxImportSource: 'nativewind' }], 'nativewind/babel']`; plugin `['inline-import', { extensions: ['.sql'] }]`.
+- `babel.config.js`: presets `[['babel-preset-expo', { jsxImportSource: 'nativewind' }], 'nativewind/babel']`; plugins include SQL inline imports and `scripts/nativewind-image-background-compat.cjs`.
+- NativeWind 4's CSS interop eagerly accesses React Native's deprecated `ImageBackground` export. The compatibility plugin removes only that registration from `react-native-css-interop` at build time; recheck and remove the workaround when upgrading NativeWind. App code must use a `View` containing an absolutely positioned `Image` for background images, following [React Native's guidance](https://reactnative.dev/docs/imagebackground).
 - `metro.config.js`: push `'sql'` to `resolver.sourceExts`; wrap with `withNativeWind(config, { input: './src/global.css', inlineRem: 16 })`.
 - Type declarations: `nativewind/types` reference, plus `*.css` module declaration if `tsc` requires it.
 - Swipeable main screens: Expo Router's `TopTabs` from `expo-router/js-top-tabs` with `tabBarPosition="bottom"` and a custom bar built from design tokens. Verify pager package versions with `npx expo-doctor` and test gestures on a physical phone.

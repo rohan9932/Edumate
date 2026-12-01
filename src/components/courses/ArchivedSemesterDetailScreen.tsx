@@ -86,7 +86,7 @@ function ReadOnlyCourseCard({
           ) : null}
 
           <View className="gap-1">
-            <Text className="font-geist-semibold text-[11px] tracking-wider text-muted-foreground">
+            <Text className="font-geist-semibold text-xs tracking-wider text-muted-foreground">
               TOPICS ({items.topics.length})
             </Text>
             {items.topics.length === 0 ? (
@@ -109,7 +109,7 @@ function ReadOnlyCourseCard({
           </View>
 
           <View className="gap-1">
-            <Text className="font-geist-semibold text-[11px] tracking-wider text-muted-foreground">
+            <Text className="font-geist-semibold text-xs tracking-wider text-muted-foreground">
               ASSIGNMENTS ({items.assignments.length})
             </Text>
             {items.assignments.length === 0 ? (
@@ -127,7 +127,7 @@ function ReadOnlyCourseCard({
           </View>
 
           <View className="gap-1">
-            <Text className="font-geist-semibold text-[11px] tracking-wider text-muted-foreground">
+            <Text className="font-geist-semibold text-xs tracking-wider text-muted-foreground">
               EXAMS ({items.exams.length})
             </Text>
             {items.exams.length === 0 ? (
@@ -212,7 +212,7 @@ export function ArchivedSemesterDetailScreen() {
 
         {theoryCourses.length > 0 ? (
           <View className="mt-2">
-            <Text className="font-geist-semibold mb-2 text-xs tracking-wider text-muted-foreground">
+            <Text className="font-geist-semibold mb-2 text-sm tracking-wider text-muted-foreground">
               THEORY
             </Text>
             {theoryCourses.map((course) => (
@@ -229,7 +229,7 @@ export function ArchivedSemesterDetailScreen() {
 
         {labCourses.length > 0 ? (
           <View className="mt-2">
-            <Text className="font-geist-semibold mb-2 text-xs tracking-wider text-muted-foreground">
+            <Text className="font-geist-semibold mb-2 text-sm tracking-wider text-muted-foreground">
               LAB
             </Text>
             {labCourses.map((course) => (
@@ -245,7 +245,7 @@ export function ArchivedSemesterDetailScreen() {
         ) : null}
 
         <View className="mt-4">
-          <Text className="font-geist-semibold mb-2 text-xs tracking-wider text-muted-foreground">
+          <Text className="font-geist-semibold mb-2 text-sm tracking-wider text-muted-foreground">
             ROUTINE
           </Text>
           {routineSettings ? (

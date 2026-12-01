@@ -77,7 +77,7 @@ export function RoutineScreen() {
           contentContainerStyle={{ paddingBottom: 32 }}>
           <Card className="mt-2">
             <CardContent className="gap-3 py-4">
-              <Text className="font-geist-semibold text-base text-foreground">
+              <Text className="font-geist-semibold text-[17px] text-foreground">
                 Set up your weekly routine
               </Text>
               <Text variant="muted" className="text-xs">

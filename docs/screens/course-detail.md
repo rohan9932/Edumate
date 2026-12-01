@@ -27,6 +27,7 @@
 
 ## Components Used
 - `TopBar` (secondary back button), `ScreenShell`, `Card`, `Badge`, `Checkbox`, `Select` (assignment status: `Not started`, `Working`, `Finished`), `Button`, `FormDialog` for create/edit forms, `ConfirmModal`, `EmptyState`.
+- Leave a clear vertical gap before each section heading to distinguish topics, assignments, and exams.
 
 ## States
 - **Empty (per section):** Compact inline empty message (e.g., `"No topics yet"`).

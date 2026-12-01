@@ -1,4 +1,5 @@
 import { FlashList } from '@shopify/flash-list';
+import { router } from 'expo-router';
 import { Flame, Plus } from 'lucide-react-native';
 import * as React from 'react';
 import { View } from 'react-native';
@@ -15,14 +16,13 @@ import { useHabits, type HabitItemView } from '@/hooks/habits/useHabits';
 
 /** Main Habits tab screen with FlashList of HabitCards, today-only marking, and HabitFormModal. */
 export function HabitsScreen() {
-  const { items, addHabit, editHabit, toggleToday, removeHabit } = useHabits();
+  const { items, editHabit, toggleToday, removeHabit } = useHabits();
   const [formOpen, setFormOpen] = React.useState(false);
   const [editingItem, setEditingItem] = React.useState<HabitItemView | null>(null);
   const [deleteTarget, setDeleteTarget] = React.useState<HabitItemView | null>(null);
 
   const handleOpenCreate = React.useCallback(() => {
-    setEditingItem(null);
-    setFormOpen(true);
+    router.push('/habits/new');
   }, []);
 
   const handleEdit = React.useCallback((item: HabitItemView) => {
@@ -34,12 +34,10 @@ export function HabitsScreen() {
     (values: HabitFormValues) => {
       if (editingItem) {
         editHabit(editingItem.habit.id, values);
-      } else {
-        addHabit(values);
       }
       setEditingItem(null);
     },
-    [editingItem, editHabit, addHabit]
+    [editingItem, editHabit]
   );
 
   const renderItem = React.useCallback(
@@ -58,7 +56,7 @@ export function HabitsScreen() {
     <ScreenShell edges={[]}>
       {items.length > 0 ? (
         <View className="flex-row items-center justify-between pt-3 pb-2">
-          <Text className="font-geist-semibold text-base text-foreground">Habits</Text>
+          <Text className="font-geist-semibold text-[17px] text-foreground">Habits</Text>
           <Button variant="outline" size="sm" className="h-8 px-2.5" onPress={handleOpenCreate}>
             <Icon as={Plus} size={14} className="text-foreground" />
             <Text className="text-xs">New</Text>

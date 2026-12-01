@@ -7,7 +7,6 @@ import { ConfirmModal } from '@/components/common/ConfirmModal';
 import { EmptyState } from '@/components/common/EmptyState';
 import { ScreenShell } from '@/components/layout/ScreenShell';
 import { TopBar } from '@/components/layout/TopBar';
-import { TaskFormModal, type TaskFormValues } from '@/components/tasks/TaskFormModal';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
@@ -43,16 +42,8 @@ export function TaskDetailScreen() {
   const parsedId = Number(id);
   const taskId = Number.isInteger(parsedId) && parsedId > 0 ? parsedId : -1;
 
-  const { task, toggleTask, editTask, removeTask } = useTaskDetail(taskId);
-  const [editOpen, setEditOpen] = React.useState(false);
+  const { task, toggleTask, removeTask } = useTaskDetail(taskId);
   const [deleteOpen, setDeleteOpen] = React.useState(false);
-
-  const handleEditSubmit = React.useCallback(
-    (values: TaskFormValues) => {
-      editTask(values);
-    },
-    [editTask]
-  );
 
   const handleDeleteConfirm = React.useCallback(() => {
     setDeleteOpen(false);
@@ -65,7 +56,7 @@ export function TaskDetailScreen() {
       <Button
         variant="ghost"
         size="icon"
-        onPress={() => setEditOpen(true)}
+        onPress={() => router.push({ pathname: '/quick-add/task', params: { id: String(taskId) } })}
         accessibilityLabel="Edit task">
         <Icon as={Pencil} className="size-5 text-foreground" />
       </Button>
@@ -168,13 +159,6 @@ export function TaskDetailScreen() {
           </CardContent>
         </Card>
       </ScrollView>
-
-      <TaskFormModal
-        open={editOpen}
-        initialTask={task}
-        onClose={() => setEditOpen(false)}
-        onSubmit={handleEditSubmit}
-      />
 
       <ConfirmModal
         open={deleteOpen}

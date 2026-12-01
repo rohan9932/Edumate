@@ -10,6 +10,7 @@ Use its components, spacing, border radius, typography, and variants unmodified.
 1. **CLI-managed UI primitives:** Add library components with `npx @react-native-reusables/cli@latest add <name>`. Never hand-rewrite a component the library provides.
 2. **Phone sizes:** Keep default phone sizes (`Button` default `h-10`, small `h-9`, icon `h-10 w-10`; body text `text-sm`). No oversized controls.
 3. **Typography:** Font family **Geist**, bundling **only** weights `400`, `500`, `600`, and `700` (with `700` bold used for `TopBar` titles and highlighted `BottomNav` labels).
+   Section headings should be noticeable without dominating the screen: use semibold 17 px for main content headings, 14 px for uppercase section labels, and 12 px for nested compact labels. Keep ordinary field labels and item text at their existing sizes.
 4. **Icons:** `lucide-react-native` only.
 5. **Monochrome discipline:** Monochrome everywhere. Colour is allowed **only** in:
    - Destructive / error states (`destructive`)

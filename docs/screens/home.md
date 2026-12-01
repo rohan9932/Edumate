@@ -33,6 +33,7 @@
 
 ## Components Used
 - `TopBar` (main variant), `ScreenShell`, `StatRing` (`chart-1`, `chart-2`), `Checkbox`, `Badge`, `Button`, `EmptyState`.
+- Leave a clear vertical gap between dashboard sections so their headings and contents are easy to distinguish.
 
 ## States
 - **Loading:** Splash handles initial boot; live queries update reactively.

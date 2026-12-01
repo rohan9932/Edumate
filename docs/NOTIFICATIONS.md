@@ -35,6 +35,7 @@ All notifications are **100% local** (`expo-notifications`). No push server, no 
   - `deadlines` — Exams & assignments (default)
   - `habits` — Habit reminders (default)
   - `daily_summary` — Daily task summary (low/default)
+- For the system default sound, omit the Android channel `sound` option. Expo treats a supplied string as a bundled custom-sound filename; `null` makes the channel silent. Existing Android channels retain the user's sound settings.
 
 ---
 
