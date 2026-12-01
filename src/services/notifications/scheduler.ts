@@ -42,7 +42,7 @@ export async function scheduleLocalNotification(
   return osId;
 }
 
-/** Fires an immediate local notification (plays default alert tone in foreground). */
+/** Requests immediate delivery on the selected Android channel or the platform default. */
 export async function triggerImmediateNotification(
   input: Omit<ScheduleNotificationInput, 'fireAtMs'>
 ): Promise<void> {
@@ -56,7 +56,7 @@ export async function triggerImmediateNotification(
     },
     trigger:
       Platform.OS === 'android'
-        ? { type: Notifications.SchedulableTriggerInputTypes.TIME_INTERVAL, seconds: 1, channelId: getAndroidChannelId(input.channelId) }
+        ? { channelId: getAndroidChannelId(input.channelId) }
         : null,
   });
 }
