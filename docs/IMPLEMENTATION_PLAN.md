@@ -67,7 +67,7 @@
 ### Dashboard (`dashboard`)
 | Status | ID | Title | Wave | Depends | Chunk file | Owner | Started | Finished |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| [ ] | `DSH-01` | Home dashboard: rings, tasks, exams, classes, topics | 6 | `TSK-01`, `HAB-01`, `CRS-02`, `RTN-01` | [DSH-01-home-dashboard.md](file:///home/rohan/Documents/Edumate/docs/plan/dashboard/DSH-01-home-dashboard.md) | | | |
+| [~] | `DSH-01` | Home dashboard: rings, tasks, exams, classes, topics | 6 | `TSK-01`, `HAB-01`, `CRS-02`, `RTN-01` | [DSH-01-home-dashboard.md](file:///home/rohan/Documents/Edumate/docs/plan/dashboard/DSH-01-home-dashboard.md) | Rohan / Codex | 2026-12-01 | |
 
 ### Settings (`settings`)
 | Status | ID | Title | Wave | Depends | Chunk file | Owner | Started | Finished |
