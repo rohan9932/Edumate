@@ -68,12 +68,12 @@ Displays five sections in this exact order:
      - `done` = tasks completed today (including ones already cleared from the list via `hiddenAt`).
      - `total` = `done` + open tasks whose due date is today or earlier.
    - **Habits ring:** `done / total due today`.
-2. **Daily tasks:** Overdue and today's pending tasks, checkable in place.
-3. **Upcoming exams:** Exams in the **current week only** (today through Saturday), each showing days left (`"Today"`, `"in 1 day"`, `"in 2 days"`, etc.).
-4. **Today's classes:** Classes from the current semester's routine for today's weekday. This section is the entry point to the Routine screen:
+2. **Today's classes:** Classes from the current semester's routine for today's weekday. This section is the entry point to the Routine screen:
    - No routine yet: empty area shows an **Add your routine** button that starts routine setup.
    - Routine exists: an **Open routine** button opens the Routine screen. If there are no classes today, display `"No classes today"`.
-5. **Topics to finish this week:** Open topics due this week (and overdue open topics per `PD-06`; undated topics excluded per `PD-06`).
+3. **Daily tasks:** Overdue and today's pending tasks, checkable in place.
+4. **Topics to finish this week:** Open topics due this week (and overdue open topics per `PD-06`; undated topics excluded per `PD-06`).
+5. **Upcoming exams:** Exams in the **current week only** (today through Saturday), each showing days left (`"Today"`, `"in 1 day"`, `"in 2 days"`, etc.).
 
 **Acceptance criteria & edge cases:**
 - If `total === 0` for either ring, render `0/0` cleanly with an empty ring track (no `NaN` or division by zero).

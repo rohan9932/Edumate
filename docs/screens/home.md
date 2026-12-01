@@ -13,19 +13,17 @@
 |  [ StatRing: Tasks ]  [ StatRing:     |
 |        7 / 10           Habits 2/3 ]  |  <- 1. Stat rings
 |                                       |
-|  Daily Tasks                          |  <- 2. Overdue + Today pending
-|  [ ] Finish lab report (P1) Overdue   |
-|  [ ] Read Ch. 4 (P3)                  |
-|                                       |
-|  Upcoming Exams (This Week)           |  <- 3. Today .. Saturday only
-|  CSE 2207 Quiz — in 2 days            |
-|                                       |
-|  Today's Classes       [Open routine] |  <- 4. Routine entry point
+|  Today's Classes       [Open routine] |  <- 2. Routine entry point
 |  08:00 CSE 2207 • R-302               |
-|  (or "Add your routine" if none)      |
 |                                       |
-|  Topics to Finish This Week           |  <- 5. Open due this week (+ overdue)
+|  Daily Tasks                          |  <- 3. Overdue + Today pending
+|  [ ] Finish lab report (P1) Overdue   |
+|                                       |
+|  Topics to Finish This Week           |  <- 4. Open due this week (+ overdue)
 |  [ ] AVL Trees (CSE 2207)             |
+|                                       |
+|  Upcoming Exams (This Week)           |  <- 5. Today .. Saturday only
+|  CSE 2207 Quiz — in 2 days            |
 +---------------------------------------+
 | Home | Tasks | Pomodoro | Habits | Crs|  <- BottomNav
 +---------------------------------------+
