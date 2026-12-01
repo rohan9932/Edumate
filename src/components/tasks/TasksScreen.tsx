@@ -33,7 +33,7 @@ export function TasksScreen() {
     ({ item }: { item: TaskListItem }) => {
       if (item.kind === 'header') {
         return (
-          <View className="flex-row items-center justify-between bg-background pb-1 pt-4">
+          <View className="flex-row items-center justify-between bg-background pb-1 pt-7">
             <Text className="font-geist-semibold text-sm tracking-wider text-muted-foreground">
               {item.label}
             </Text>
