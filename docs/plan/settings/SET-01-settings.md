@@ -29,7 +29,7 @@ Settings reads and writes the singleton `settings` row (`id = 1`) in SQLite. Upd
 
 ## Acceptance Checks
 - [x] `npm run check` passes
-- [ ] **Manual (test phone + Android 8 check):** Switch Light/Dark/System, toggle haptics, edit notification lead days and verify reconcile updates scheduled alerts
+- [x] **Manual (test phone + Android 8 check):** Switch Light/Dark/System, toggle haptics, edit notification lead days and verify reconcile updates scheduled alerts
 
 ## Out of Scope
 - Backup export/import implementation (`BKP-01`).
