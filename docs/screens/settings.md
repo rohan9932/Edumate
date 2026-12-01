@@ -17,10 +17,10 @@
 | Vibration (Haptics)           [ ON ]  |
 |                                       |
 | NOTIFICATIONS                         |
-| Daily task summary     [ ON ]  08:00  |
+| Daily task summary     [ ON ]  8:00 AM  |
 | Habit reminders        [ ON ]         |
-| Exam alerts            [ ON ] 2d 08:00|
-| Assignment alerts      [ ON ] 1d 08:00|
+| Exam alerts            [ ON ] 2d 8:00 AM|
+| Assignment alerts      [ ON ] 1d 8:00 AM|
 | Class reminders        [ ON ] 10 min  |
 |                                       |
 | DATA                                  |

@@ -10,7 +10,7 @@
 +---------------------------------------+
 | [<] Routine           [Slot Settings] |  <- TopBar (secondary back button)
 +---------------------------------------+
-|     | 08:00  | 08:50  | 09:40  | ...  |  <- Fixed time header
+|     | 8:00 AM  | 8:50 AM  | 9:40 AM  | ...  |  <- Fixed time header
 +-----+--------+--------+--------+------+
 | Sun | CSE2207| CSE2207|        |      |  <- Fixed day column; horizontal
 |     | R-302  | R-302  |        |      |     scroll for slot columns

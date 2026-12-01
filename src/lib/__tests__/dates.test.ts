@@ -3,6 +3,7 @@ import {
   combineLocalDateAndTimeMs,
   diffCalendarDays,
   formatDaysLeftLabel,
+  formatClockTime12,
   formatLocalDate,
   formatMinutesAsHHMM,
   getCurrentWeekRange,
@@ -14,6 +15,13 @@ import {
 } from '../dates';
 
 describe('date and week helpers', () => {
+  it('formats midnight, noon, morning and evening in 12-hour time', () => {
+    expect(formatClockTime12('00:00')).toBe('12:00 AM');
+    expect(formatClockTime12('12:00')).toBe('12:00 PM');
+    expect(formatClockTime12('08:05')).toBe('8:05 AM');
+    expect(formatClockTime12('23:59')).toBe('11:59 PM');
+    expect(() => formatClockTime12('24:00')).toThrow();
+  });
   it('formats and parses local dates strictly without UTC shift', () => {
     const d = new Date(2026, 10, 30, 23, 55);
     expect(formatLocalDate(d)).toBe('2026-11-30');

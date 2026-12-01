@@ -3,6 +3,7 @@ import { View } from "react-native";
 import { Button } from "@/components/ui/button";
 import { Text } from "@/components/ui/text";
 import type { RoutineEntryWithCourse } from "@/db/repositories/routine";
+import { formatClockTime12 } from "@/lib/dates";
 import type { RoutineSlot } from "@/lib/routine";
 
 export function TodaysClassesSection({
@@ -31,13 +32,16 @@ export function TodaysClassesSection({
       {hasRoutine && classes.length === 0 ? (
         <Text variant="muted">No classes today</Text>
       ) : (
-        classes.map((entry) => (
+        classes.map((entry) => {
+          const slot = slots[entry.startSlot];
+          return (
           <Text key={entry.id} className="py-1">
-            {slots[entry.startSlot]?.startTime}{" "}
+            {slot ? formatClockTime12(slot.startTime) : ""}{" "}
             {entry.courseCode || entry.courseName}
             {entry.room ? ` · ${entry.room}` : ""}
           </Text>
-        ))
+          );
+        })
       )}
     </View>
   );

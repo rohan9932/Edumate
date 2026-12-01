@@ -7,6 +7,7 @@ import { FormDialog } from '@/components/common/FormDialog';
 import { Button } from '@/components/ui/button';
 import { Icon } from '@/components/ui/icon';
 import { Text } from '@/components/ui/text';
+import { formatClockTime12 } from '@/lib/dates';
 import { cn } from '@/lib/utils';
 
 interface DateTimePickerProps {
@@ -38,7 +39,7 @@ export function DateTimePicker({
   const [open, setOpen] = React.useState(false);
 
   const TriggerIcon = mode === 'date' ? Calendar : Clock;
-  const displayText = value ?? placeholder ?? (mode === 'date' ? 'Select date' : 'Select time');
+  const displayText = value ? (mode === 'time' ? formatClockTime12(value) : value) : placeholder ?? (mode === 'date' ? 'Select date' : 'Select time');
 
   return (
     <View className={cn('gap-1.5', className)}>

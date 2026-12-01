@@ -7,6 +7,7 @@ import { Input } from '@/components/ui/input';
 import { Text } from '@/components/ui/text';
 import type { CourseRecord, CourseType, CreateCourseInput } from '@/db/repositories/courses';
 import type { RoutineEntryWithCourse } from '@/db/repositories/routine';
+import { formatClockTime12 } from '@/lib/dates';
 import { DAY_NAMES_SHORT, type RoutineSlot } from '@/lib/routine';
 import { cn } from '@/lib/utils';
 
@@ -107,7 +108,7 @@ export function RoutineEntrySelectors({
                       'font-geist-medium text-xs',
                       selected ? 'text-primary-foreground' : 'text-muted-foreground'
                     )}>
-                    {slot.startTime}
+                    {formatClockTime12(slot.startTime)}
                   </Text>
                 </Pressable>
               );

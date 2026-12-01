@@ -61,6 +61,9 @@ Screens opened on top of a main screen:
 
 ## 2. Features
 
+### Clock time display
+- Display and select clock times throughout the app in 12-hour format with AM/PM (for example, `8:00 AM`). Store and schedule times as 24-hour `HH:MM`; countdown durations are unchanged.
+
 ### 2.1 Home Dashboard
 Displays five sections in this exact order:
 1. **Stat rings:**
