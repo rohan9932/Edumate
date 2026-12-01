@@ -11,7 +11,7 @@ export function UpcomingExamsSection({
 }) {
   return (
     <View className="gap-2">
-      <Text className="font-geist-semibold text-base">
+      <Text className="font-geist-semibold text-[17px]">
         Upcoming Exams (This Week)
       </Text>
       {exams.length === 0 ? (

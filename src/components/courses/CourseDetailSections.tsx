@@ -29,7 +29,7 @@ const STATUS_LABEL: Record<AssignmentStatus, string> = {
 function SectionHeader({ title, onAdd }: { title: string; onAdd: () => void }) {
   return (
     <View className="mb-2 mt-8 flex-row items-center justify-between">
-      <Text className="font-geist-semibold text-xs tracking-wider text-muted-foreground">
+      <Text className="font-geist-semibold text-sm tracking-wider text-muted-foreground">
         {title}
       </Text>
       <Button variant="ghost" size="sm" className="h-7 px-2" onPress={onAdd}>

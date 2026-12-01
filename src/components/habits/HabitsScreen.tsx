@@ -56,7 +56,7 @@ export function HabitsScreen() {
     <ScreenShell edges={[]}>
       {items.length > 0 ? (
         <View className="flex-row items-center justify-between pt-3 pb-2">
-          <Text className="font-geist-semibold text-base text-foreground">Habits</Text>
+          <Text className="font-geist-semibold text-[17px] text-foreground">Habits</Text>
           <Button variant="outline" size="sm" className="h-8 px-2.5" onPress={handleOpenCreate}>
             <Icon as={Plus} size={14} className="text-foreground" />
             <Text className="text-xs">New</Text>

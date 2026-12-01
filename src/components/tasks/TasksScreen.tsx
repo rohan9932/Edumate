@@ -34,7 +34,7 @@ export function TasksScreen() {
       if (item.kind === 'header') {
         return (
           <View className="flex-row items-center justify-between bg-background pb-1 pt-4">
-            <Text className="font-geist-semibold text-xs tracking-wider text-muted-foreground">
+            <Text className="font-geist-semibold text-sm tracking-wider text-muted-foreground">
               {item.label}
             </Text>
             {item.group === 'completed' ? (
