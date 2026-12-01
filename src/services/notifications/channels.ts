@@ -78,7 +78,6 @@ export async function registerNotificationChannels(): Promise<void> {
     await setNotificationChannelAsync(channel.id, {
       name: channel.name,
       importance: channel.importance,
-      sound: 'default',
       enableVibrate: channel.enableVibrate,
       vibrationPattern:
         channel.id === 'pomodoro'
