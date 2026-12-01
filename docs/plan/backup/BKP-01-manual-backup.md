@@ -23,13 +23,13 @@ Manual export serializes all 14 SQLite tables into one versioned JSON file. Impo
 3. **Post-restore:** Run migrations, call `reconcile()`, and close any expired running Pomodoro phase.
 
 ## Tasks
-- [ ] Implement `src/lib/backup.ts` (validation, older-version migration) + unit tests
-- [ ] Implement `src/services/backup.ts` (export, safety copy, atomic restore, post-restore)
-- [ ] Build `BackupScreen` and `ImportProgressOverlay`
-- [ ] Wire `src/app/backup.tsx`
+- [x] Implement `src/lib/backup.ts` (validation, older-version migration) + unit tests
+- [x] Implement `src/services/backup.ts` (export, safety copy, atomic restore, post-restore)
+- [x] Build `BackupScreen` and `ImportProgressOverlay`
+- [x] Wire `src/app/backup.tsx`
 
 ## Acceptance Checks
-- [ ] `npm run check` passes (including `backup.test.ts`)
+- [x] `npm run check` passes (including `backup.test.ts`)
 - [ ] **Manual (test phone):** Export JSON, wipe/modify data, import JSON and verify all 14 tables + notifications + Pomodoro restore cleanly; test invalid/newer-version file rejection
 
 ## Out of Scope

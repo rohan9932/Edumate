@@ -1,12 +1,5 @@
-import { StubScreen } from '@/components/common/StubScreen';
+import { BackupScreen } from '@/components/backup/BackupScreen';
 
 export default function BackupRoute() {
-  return (
-    <StubScreen
-      variant="secondary"
-      title="Backup"
-      chunk="BKP-01"
-      description="Android Auto Backup info and manual versioned JSON export/import."
-    />
-  );
+  return <BackupScreen />;
 }
