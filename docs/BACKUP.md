@@ -21,7 +21,7 @@ Reference: `https://developer.android.com/identity/data/autobackup`
   1. Confirm Auto Backup is enabled on the device: `adb shell bmgr enabled`
   2. Trigger an immediate backup after creating sample data: `adb shell bmgr backupnow com.edumate.app`
   3. Uninstall and reinstall the app (or run `adb shell bmgr restore com.edumate.app`) and launch to verify SQLite data is intact.
-  4. **Status:** Not yet run on a physical device (`adb devices` returned no connected devices during `BKP-02` implementation); sideloaded APK restore behaviour remains **unverified**.
+  4. **Status:** Verified on physical device by Rohan (`2026-12-01`) — `bmgr` backup + uninstall + reinstall restored SQLite data completely.
 
 ---
 

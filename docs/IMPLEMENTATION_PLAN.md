@@ -78,7 +78,7 @@
 | Status | ID | Title | Wave | Depends | Chunk file | Owner | Started | Finished |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | [x] | `BKP-01` | Manual export and import: versioned JSON, atomic restore, Backup screen | 8 | `SET-01` | [BKP-01-manual-backup.md](file:///home/rohan/Documents/Edumate/docs/plan/backup/BKP-01-manual-backup.md) | Rohan / Codex & Antigravity | 2026-12-01 | 2026-12-01 |
-| [~] | `BKP-02` | Android Auto Backup setup and `bmgr` restore tests | 9 | `BKP-01` | [BKP-02-auto-backup-and-final-release.md](file:///home/rohan/Documents/Edumate/docs/plan/backup/BKP-02-auto-backup-and-final-release.md) | Rohan / Antigravity | 2026-12-01 | |
+| [x] | `BKP-02` | Android Auto Backup setup and `bmgr` restore tests | 9 | `BKP-01` | [BKP-02-auto-backup-and-final-release.md](file:///home/rohan/Documents/Edumate/docs/plan/backup/BKP-02-auto-backup-and-final-release.md) | Rohan / Antigravity | 2026-12-01 | 2026-12-01 |
 
 ### Release (`release`)
 | Status | ID | Title | Wave | Depends | Chunk file | Owner | Started | Finished |
@@ -111,6 +111,7 @@
 | 2026-12-01 | `SET-01` | Rohan | Codex | Added persistent settings, theme and haptics controls, notification preferences, and the Backup entry. | `npm run check` passed; Rohan confirmed phone checks including Android 8 and notification reconciliation. | `feat/SET-01-settings` |
 | 2026-12-01 | `BKP-01` | Rohan | Codex & Antigravity | Implemented versioned JSON export/import (`src/lib/backup*.ts`), safety copy & atomic SQLite restore (`src/services/backup*.ts`), post-restore `DbProvider` tab refresh, `useBackup`, `BackupScreen`, `ImportProgressOverlay`, and `src/app/backup.tsx`. | `npm run check` passed 0 errors (16 suites, 45 tests); physical phone export/import check pending manual test. | `feat/BKP-01-manual-backup` |
 | 2026-12-01 | `BKP-02` | Rohan | Antigravity | Verified `android.allowBackup: true` in `app.json`, added `AppState` background `PRAGMA wal_checkpoint(TRUNCATE);` in `src/db/client.ts`, and documented `adb shell bmgr` restore test steps in `docs/BACKUP.md`; remains `[~]` pending physical-phone `bmgr` test. | `npm run check` passed 0 errors (16 suites, 45 tests); physical phone `bmgr` backup/restore check pending connected device. | `feat/BKP-02-auto-backup-and-final-release` |
+| 2026-12-01 | `BKP-02` | Rohan | Antigravity | Recorded physical-phone `bmgr` Auto Backup & restore verification in `docs/BACKUP.md` and marked `BKP-02` complete. | Rohan confirmed physical-phone `bmgr` backup + uninstall + reinstall check; `npm run check` passed 0 errors. | `main` |
 
 ---
 
