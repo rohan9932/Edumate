@@ -13,6 +13,7 @@ import * as SystemUI from 'expo-system-ui';
 import * as React from 'react';
 import { View } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import { configureReanimatedLogger, ReanimatedLogLevel } from 'react-native-reanimated';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { Text } from '@/components/ui/text';
@@ -20,6 +21,11 @@ import { DbProvider, useDbStatus } from '@/db/DbProvider';
 import { SwipeLockProvider } from '@/hooks/useSwipeLock';
 import { ThemePreferenceProvider, useThemePreference } from '@/hooks/useThemePreference';
 import { startNotificationReconciler } from '@/services/notifications';
+
+configureReanimatedLogger({
+  level: ReanimatedLogLevel.warn,
+  strict: false,
+});
 
 SplashScreen.preventAutoHideAsync();
 

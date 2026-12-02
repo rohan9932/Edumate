@@ -158,6 +158,7 @@ erDiagram
         int class_reminders_enabled
         int class_alert_lead_min
         int last_manual_export_at
+        text dashboard_rings
     }
 ```
 
@@ -349,3 +350,4 @@ Singleton row (`id = 1`).
 | `class_reminders_enabled` | `INTEGER` | `NOT NULL DEFAULT 1` | |
 | `class_alert_lead_min` | `INTEGER` | `NOT NULL DEFAULT 10` | Minutes before slot start |
 | `last_manual_export_at` | `INTEGER` | `NULL` | Epoch ms of last manual JSON export |
+| `dashboard_rings` | `TEXT` | `NOT NULL DEFAULT 'tasks,habits,classes,exams'` | Comma-separated dashboard ring IDs (1–4) |

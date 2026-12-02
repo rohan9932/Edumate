@@ -20,13 +20,13 @@ After both backup chunks, we check that FlashList keys are stable, no unnecessar
 3. **Release APK & Budgets:** Build per-ABI release APKs with R8 minify + resource shrinking. Measure installed size (target ~50 MB, hard limit **70 MB**) and cold start (**≤ 2.5 s**) on the test phone. Test Android 8.0 behaviour (channels, haptics, theme, splash).
 
 ## Tasks
-- [ ] Audit all screens in Light and Dark themes and fix any visual or back-navigation issues
-- [ ] Audit list virtualization, memoization, and SQLite query performance
-- [ ] Build release APK and measure size, cold start, and scroll/swipe smoothness on test phone
-- [ ] Log exact measurements in `docs/PERFORMANCE.md`
+- [x] Audit all screens in Light and Dark themes and fix any visual or back-navigation issues
+- [x] Audit list virtualization, memoization, and SQLite query performance
+- [x] Build release APK and measure size, cold start, and scroll/swipe smoothness on test phone
+- [x] Log exact measurements in `docs/PERFORMANCE.md`
 
 ## Acceptance Checks
-- [ ] `npm run check` passes
+- [x] `npm run check` passes
 - [ ] **Manual (test phone):** Installed size ≤ 70 MB, cold start ≤ 2.5 s, smooth 60fps swipe & scroll, Android 8 checks pass
 
 ## Out of Scope

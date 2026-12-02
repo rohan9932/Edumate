@@ -1,6 +1,6 @@
 import { Flame, Pencil, Trash2 } from 'lucide-react-native';
 import * as React from 'react';
-import { View } from 'react-native';
+import { Pressable, View } from 'react-native';
 
 import { CalendarHeatmap } from '@/components/habits/CalendarHeatmap';
 import { Badge } from '@/components/ui/badge';
@@ -15,6 +15,7 @@ import { cn } from '@/lib/utils';
 
 interface HabitCardProps {
   item: HabitItemView;
+  onPress: (id: number) => void;
   onToggleToday: (id: number) => void;
   onEdit: (item: HabitItemView) => void;
   onDelete: (item: HabitItemView) => void;
@@ -23,6 +24,7 @@ interface HabitCardProps {
 /** Habit card showing question, streak, today-only checkbox, and current-month heatmap. */
 export const HabitCard = React.memo(function HabitCard({
   item,
+  onPress,
   onToggleToday,
   onEdit,
   onDelete,
@@ -39,7 +41,11 @@ export const HabitCard = React.memo(function HabitCard({
     <Card className="mb-3">
       <CardContent className="gap-3 py-3.5">
         <View className="flex-row items-start justify-between gap-2">
-          <View className="flex-1 gap-0.5">
+          <Pressable
+            onPress={() => onPress(habit.id)}
+            accessibilityRole="button"
+            accessibilityLabel={`Open ${habit.name} details`}
+            className="flex-1 gap-0.5 active:opacity-75">
             <View className="flex-row flex-wrap items-center gap-2">
               <Text className="font-geist-semibold text-base text-foreground">{habit.name}</Text>
               <Badge variant="secondary" className="gap-1">
@@ -47,11 +53,11 @@ export const HabitCard = React.memo(function HabitCard({
                 <Text className="text-[11px]">Streak: {streak}</Text>
               </Badge>
             </View>
-            <Text className="text-xs italic text-muted-foreground">&ldquo;{habit.question}&rdquo;</Text>
+            <Text className="text-xs italic text-muted-foreground">{habit.question}</Text>
             <Text variant="muted" className="text-[11px]">
               {metaParts}
             </Text>
-          </View>
+          </Pressable>
 
           <View className="flex-row items-center gap-0.5">
             <Button
@@ -73,7 +79,17 @@ export const HabitCard = React.memo(function HabitCard({
           </View>
         </View>
 
-        <View className="flex-row items-center gap-2.5 rounded-lg border border-border/70 bg-background px-3 py-2">
+        <Pressable
+          disabled={!isDueToday}
+          onPress={() => {
+            if (isDueToday) onToggleToday(habit.id);
+          }}
+          accessibilityRole="checkbox"
+          accessibilityState={{ checked: isDoneToday, disabled: !isDueToday }}
+          className={cn(
+            'flex-row items-center gap-2.5 rounded-lg border border-border/70 bg-background px-3 py-2',
+            isDueToday && 'active:bg-accent/50'
+          )}>
           <Checkbox
             checked={isDoneToday}
             disabled={!isDueToday}
@@ -94,9 +110,9 @@ export const HabitCard = React.memo(function HabitCard({
                 ? `Next due on ${nextDueDate}`
                 : 'Not due today'}
           </Text>
-        </View>
+        </Pressable>
 
-        <CalendarHeatmap heatmap={heatmap} />
+        <CalendarHeatmap heatmap={heatmap} variant="bars" />
       </CardContent>
     </Card>
   );

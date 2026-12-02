@@ -1,3 +1,4 @@
+import * as React from 'react';
 import { Pencil, Trash2 } from 'lucide-react-native';
 import { Pressable, View } from 'react-native';
 
@@ -20,7 +21,12 @@ function formatCredit(credit: number): string {
 }
 
 /** Course card with non-colour Theory/Lab distinction (badge + left bar style). */
-export function CourseCard({ course, onPress, onEdit, onDelete }: CourseCardProps) {
+export const CourseCard = React.memo(function CourseCard({
+  course,
+  onPress,
+  onEdit,
+  onDelete,
+}: CourseCardProps) {
   const isLab = course.type === 'lab';
   const titleText = course.code ? `${course.code} • ${course.name}` : course.name;
   const metaParts = [course.teacherName.trim(), formatCredit(course.credit)].filter(Boolean);
@@ -72,4 +78,4 @@ export function CourseCard({ course, onPress, onEdit, onDelete }: CourseCardProp
       </View>
     </Pressable>
   );
-}
+});

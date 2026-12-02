@@ -1,0 +1,1 @@
+ALTER TABLE `settings` ADD `dashboard_rings` text DEFAULT 'tasks,habits,classes,exams' NOT NULL;

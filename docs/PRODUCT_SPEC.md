@@ -66,11 +66,16 @@ Screens opened on top of a main screen:
 
 ### 2.1 Home Dashboard
 Displays five sections in this exact order:
-1. **Stat rings:**
+1. **Stat rings (1–4 user-selected in Settings; default Tasks, Habits, Classes, Exams):**
    - **Tasks ring:** `done / total` (e.g., `7/10`).
      - `done` = tasks completed today (including ones already cleared from the list via `hiddenAt`).
      - `total` = `done` + open tasks whose due date is today or earlier.
    - **Habits ring:** `done / total due today`.
+   - **Classes ring:** `completed / total` classes scheduled today (based on class end time vs. current time).
+   - **Exams ring:** `completed / total` active-semester exams in the current week (Sunday–Saturday).
+   - **Pomodoro cycle ring:** completed focus rounds / `rounds_before_long` in the current cycle.
+   - **Topics ring:** completed / total active-semester topics due this week (including overdue open topics).
+   - **Assignments ring:** finished / total active-semester assignments.
 2. **Today's classes:** Classes from the current semester's routine for today's weekday. This section is the entry point to the Routine screen:
    - No routine yet: empty area shows an **Add your routine** button that starts routine setup.
    - Routine exists: an **Open routine** button opens the Routine screen. If there are no classes today, display `"No classes today"`.

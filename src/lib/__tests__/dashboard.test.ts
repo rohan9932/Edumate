@@ -1,8 +1,15 @@
 import {
+  computeAssignmentsRingStats,
+  computeClassesRingStats,
+  computeExamsRingStats,
   computeHabitsRingStats,
+  computePomodoroRingStats,
   computeTasksRingStats,
+  computeTopicsRingStats,
   filterWeeklyExams,
   filterWeeklyTopics,
+  parseDashboardRings,
+  toggleDashboardRing,
 } from "../dashboard";
 import type { TaskRecord } from "../tasks";
 
@@ -66,5 +73,82 @@ describe("dashboard", () => {
     expect(filterWeeklyTopics(topics, "2026-12-01")).toEqual(
       topics.slice(0, 2),
     );
+  });
+  it("counts today classes whose end time has passed", () => {
+    const slots = [
+      { endTime: "08:50" },
+      { endTime: "09:40" },
+      { endTime: "10:30" },
+    ];
+    const classes = [
+      { startSlot: 0, spanSlots: 1 },
+      { startSlot: 1, spanSlots: 2 },
+    ];
+    expect(computeClassesRingStats(classes, slots, "09:00")).toEqual({
+      done: 1,
+      total: 2,
+    });
+    expect(computeClassesRingStats(classes, slots, "10:30")).toEqual({
+      done: 2,
+      total: 2,
+    });
+  });
+  it("counts completed vs total exams in the current Sunday-Saturday week", () => {
+    const exams = [
+      { date: "2026-11-28" }, // prev week
+      { date: "2026-11-30" }, // Mon (done before Tue 2026-12-01)
+      { date: "2026-12-01" }, // Tue (today, not yet done)
+      { date: "2026-12-05" }, // Sat (upcoming)
+      { date: "2026-12-06" }, // next week
+    ];
+    expect(computeExamsRingStats(exams, "2026-12-01")).toEqual({
+      done: 1,
+      total: 3,
+    });
+  });
+  it("parses and toggles dashboard rings with min 1 and max 4 bounds", () => {
+    expect(parseDashboardRings(null)).toEqual(["tasks", "habits", "classes", "exams"]);
+    expect(parseDashboardRings("pomodoro,topics")).toEqual(["pomodoro", "topics"]);
+    expect(toggleDashboardRing(["tasks"], "tasks")).toEqual(["tasks"]);
+    expect(toggleDashboardRing(["tasks", "habits", "classes", "exams"], "topics")).toEqual([
+      "tasks",
+      "habits",
+      "classes",
+      "exams",
+    ]);
+    expect(toggleDashboardRing(["tasks", "habits"], "topics")).toEqual([
+      "tasks",
+      "habits",
+      "topics",
+    ]);
+    expect(toggleDashboardRing(["tasks", "habits"], "habits")).toEqual(["tasks"]);
+  });
+  it("computes pomodoro, topics, and assignments ring stats", () => {
+    expect(computePomodoroRingStats({ round: 3, roundsBeforeLong: 4, phase: "focus" })).toEqual({
+      done: 2,
+      total: 4,
+    });
+    expect(computePomodoroRingStats({ round: 4, roundsBeforeLong: 4, phase: "long_break" })).toEqual({
+      done: 4,
+      total: 4,
+    });
+    expect(
+      computeTopicsRingStats(
+        [
+          { dueDate: "2026-11-20", isDone: false },
+          { dueDate: "2026-12-01", isDone: true },
+          { dueDate: "2026-12-05", isDone: false },
+          { dueDate: null, isDone: false },
+        ],
+        "2026-12-01",
+      ),
+    ).toEqual({ done: 1, total: 3 });
+    expect(
+      computeAssignmentsRingStats([
+        { status: "not_started" },
+        { status: "working" },
+        { status: "finished" },
+      ]),
+    ).toEqual({ done: 1, total: 3 });
   });
 });

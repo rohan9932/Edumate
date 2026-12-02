@@ -65,7 +65,9 @@ export function StatRing({
           ) : null}
         </Svg>
         <View className="absolute inset-0 items-center justify-center">
-          <Text className="font-semibold text-base text-foreground">{label}</Text>
+          <Text className={size < 84 ? 'font-semibold text-sm text-foreground' : 'font-semibold text-base text-foreground'}>
+            {label}
+          </Text>
         </View>
       </View>
       <Text variant="muted" className="text-xs font-medium">

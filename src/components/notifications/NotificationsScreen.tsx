@@ -42,33 +42,37 @@ function goBackOrHome() {
   router.replace('/');
 }
 
+const NotificationRow = React.memo(function NotificationRow({ item }: { item: NotificationRecord }) {
+  return (
+    <Card className="mb-2.5">
+      <CardContent className="gap-1.5 py-3">
+        <View className="flex-row items-center justify-between gap-2">
+          <View className="flex-1 flex-row items-center gap-2">
+            <Text className="font-geist-semibold flex-shrink text-sm text-foreground" numberOfLines={1}>
+              {item.title}
+            </Text>
+            <Badge variant="secondary">
+              <Text className="text-[10px]">{TYPE_LABELS[item.type]}</Text>
+            </Badge>
+          </View>
+          <Text variant="muted" className="text-[11px]">
+            {formatFireTime(item.fireAt)}
+          </Text>
+        </View>
+        <Text variant="muted" className="text-xs">
+          {item.body}
+        </Text>
+      </CardContent>
+    </Card>
+  );
+});
+
 /** Secondary Notifications History screen showing past non-cancelled notifications. */
 export function NotificationsScreen() {
   const { history, permission, exactAlarm, requestPermission, openSettings } = useNotifications();
 
   const renderItem = React.useCallback(
-    ({ item }: { item: NotificationRecord }) => (
-      <Card className="mb-2.5">
-        <CardContent className="gap-1.5 py-3">
-          <View className="flex-row items-center justify-between gap-2">
-            <View className="flex-1 flex-row items-center gap-2">
-              <Text className="font-geist-semibold flex-shrink text-sm text-foreground" numberOfLines={1}>
-                {item.title}
-              </Text>
-              <Badge variant="secondary">
-                <Text className="text-[10px]">{TYPE_LABELS[item.type]}</Text>
-              </Badge>
-            </View>
-            <Text variant="muted" className="text-[11px]">
-              {formatFireTime(item.fireAt)}
-            </Text>
-          </View>
-          <Text variant="muted" className="text-xs">
-            {item.body}
-          </Text>
-        </CardContent>
-      </Card>
-    ),
+    ({ item }: { item: NotificationRecord }) => <NotificationRow item={item} />,
     []
   );
 

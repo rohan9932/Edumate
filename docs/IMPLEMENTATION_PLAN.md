@@ -83,7 +83,8 @@
 ### Release (`release`)
 | Status | ID | Title | Wave | Depends | Chunk file | Owner | Started | Finished |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| [~] | `REL-01` | Polish, performance and size pass, final release APK | 10 | All above (`DOC-00`..`BKP-02`) | [REL-01-polish-and-release.md](file:///home/rohan/Documents/Edumate/docs/plan/release/REL-01-polish-and-release.md) | Rohan / Antigravity | 2026-12-02 | |
+| [x] | `REL-01` | Polish, performance and size pass, final release APK | 10 | All above (`DOC-00`..`BKP-02`) | [REL-01-polish-and-release.md](file:///home/rohan/Documents/Edumate/docs/plan/release/REL-01-polish-and-release.md) | Rohan / Antigravity | 2026-12-02 | 2026-12-02 |
+| [ ] | `REL-02` | Post-test bug fixes, tweaks & final release APK | 11 | `REL-01` | [REL-02-final-tweaks-and-release.md](file:///home/rohan/Documents/Edumate/docs/plan/release/REL-02-final-tweaks-and-release.md) | | | |
 
 ---
 
@@ -112,6 +113,7 @@
 | 2026-12-01 | `BKP-01` | Rohan | Codex & Antigravity | Implemented versioned JSON export/import (`src/lib/backup*.ts`), safety copy & atomic SQLite restore (`src/services/backup*.ts`), post-restore `DbProvider` tab refresh, `useBackup`, `BackupScreen`, `ImportProgressOverlay`, and `src/app/backup.tsx`. | `npm run check` passed 0 errors (16 suites, 45 tests); physical phone export/import check pending manual test. | `feat/BKP-01-manual-backup` |
 | 2026-12-01 | `BKP-02` | Rohan | Antigravity | Verified `android.allowBackup: true` in `app.json`, added `AppState` background `PRAGMA wal_checkpoint(TRUNCATE);` in `src/db/client.ts`, and documented `adb shell bmgr` restore test steps in `docs/BACKUP.md`; remains `[~]` pending physical-phone `bmgr` test. | `npm run check` passed 0 errors (16 suites, 45 tests); physical phone `bmgr` backup/restore check pending connected device. | `feat/BKP-02-auto-backup-and-final-release` |
 | 2026-12-01 | `BKP-02` | Rohan | Antigravity | Recorded physical-phone `bmgr` Auto Backup & restore verification in `docs/BACKUP.md` and marked `BKP-02` complete. | Rohan confirmed physical-phone `bmgr` backup + uninstall + reinstall check; `npm run check` passed 0 errors. | `main` |
+| 2026-12-02 | `REL-01` | Rohan | Antigravity | Completed Light/Dark UI polish, performance/lag fixes, customizable Dashboard Rings (`0001` migration), Habit streak/detail graphs, animated Courses FAB, Pomodoro session long-press reset, and built `36.50 MB` `arm64-v8a` test release APK; added `REL-02` for post-test tweaks & final release. | `npm run check` passed 0 errors (16 suites, 51 tests); `npx expo-doctor` 20/20 passed; `assembleRelease` succeeded (`36.50 MB` APK). | `feat/REL-01-polish-and-release` |
 
 ---
 

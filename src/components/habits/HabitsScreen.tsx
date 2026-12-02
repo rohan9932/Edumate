@@ -1,28 +1,32 @@
 import { FlashList } from '@shopify/flash-list';
 import { router } from 'expo-router';
-import { Flame, Plus } from 'lucide-react-native';
+import { Flame } from 'lucide-react-native';
 import * as React from 'react';
 import { View } from 'react-native';
 
 import { ConfirmModal } from '@/components/common/ConfirmModal';
 import { EmptyState } from '@/components/common/EmptyState';
+import { FloatingAddButton } from '@/components/common/FloatingAddButton';
 import { HabitCard } from '@/components/habits/HabitCard';
 import { HabitFormModal, type HabitFormValues } from '@/components/habits/HabitFormModal';
+import { HabitStreakGraph } from '@/components/habits/HabitStreakGraph';
 import { ScreenShell } from '@/components/layout/ScreenShell';
-import { Button } from '@/components/ui/button';
-import { Icon } from '@/components/ui/icon';
 import { Text } from '@/components/ui/text';
 import { useHabits, type HabitItemView } from '@/hooks/habits/useHabits';
 
 /** Main Habits tab screen with FlashList of HabitCards, today-only marking, and HabitFormModal. */
 export function HabitsScreen() {
-  const { items, editHabit, toggleToday, removeHabit } = useHabits();
+  const { items, completionTrend, editHabit, toggleToday, removeHabit } = useHabits();
   const [formOpen, setFormOpen] = React.useState(false);
   const [editingItem, setEditingItem] = React.useState<HabitItemView | null>(null);
   const [deleteTarget, setDeleteTarget] = React.useState<HabitItemView | null>(null);
 
   const handleOpenCreate = React.useCallback(() => {
     router.push('/habits/new');
+  }, []);
+
+  const handleOpenDetail = React.useCallback((id: number) => {
+    router.push({ pathname: '/habits/[id]', params: { id: String(id) } });
   }, []);
 
   const handleEdit = React.useCallback((item: HabitItemView) => {
@@ -44,23 +48,20 @@ export function HabitsScreen() {
     ({ item }: { item: HabitItemView }) => (
       <HabitCard
         item={item}
+        onPress={handleOpenDetail}
         onToggleToday={toggleToday}
         onEdit={handleEdit}
         onDelete={setDeleteTarget}
       />
     ),
-    [toggleToday, handleEdit]
+    [handleOpenDetail, toggleToday, handleEdit]
   );
 
   return (
-    <ScreenShell edges={[]}>
+    <ScreenShell edges={[]} className="relative">
       {items.length > 0 ? (
-        <View className="flex-row items-center justify-between pt-3 pb-2">
+        <View className="pt-3 pb-2">
           <Text className="font-geist-semibold text-[17px] text-foreground">Habits</Text>
-          <Button variant="outline" size="sm" className="h-8 px-2.5" onPress={handleOpenCreate}>
-            <Icon as={Plus} size={14} className="text-foreground" />
-            <Text className="text-xs">New</Text>
-          </Button>
         </View>
       ) : null}
 
@@ -78,11 +79,14 @@ export function HabitsScreen() {
         <FlashList
           data={items}
           keyExtractor={(item) => String(item.habit.id)}
+          ListHeaderComponent={<HabitStreakGraph trend={completionTrend} />}
           renderItem={renderItem}
-          contentContainerStyle={{ paddingBottom: 24 }}
+          contentContainerStyle={{ paddingBottom: 88 }}
           showsVerticalScrollIndicator={false}
         />
       )}
+
+      <FloatingAddButton accessibilityLabel="Add habit" onPress={handleOpenCreate} />
 
       <HabitFormModal
         open={formOpen}

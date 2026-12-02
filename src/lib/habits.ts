@@ -146,3 +146,102 @@ export function computeHabitStreak(
 
   return streak;
 }
+
+export interface HabitTrendInput {
+  schedules: HabitScheduleVersion[];
+  doneDates: ReadonlySet<string>;
+}
+
+export interface HabitTrendPoint {
+  date: string;
+  done: number;
+  due: number;
+  rate: number;
+}
+
+export interface HabitCompletionTrend {
+  points: HabitTrendPoint[];
+  averageRate: number;
+  todayDone: number;
+  todayDue: number;
+}
+
+/** Builds a daily completion rate series across all habits for the last `days` days. */
+export function buildHabitCompletionTrend(
+  habits: HabitTrendInput[],
+  todayDateStr: string,
+  days: number = 14
+): HabitCompletionTrend {
+  const safeDays = Math.max(2, days);
+  const points: HabitTrendPoint[] = [];
+  let activeDayCount = 0;
+  let rateSum = 0;
+
+  for (let offset = -(safeDays - 1); offset <= 0; offset += 1) {
+    const date = addDays(todayDateStr, offset);
+    let due = 0;
+    let done = 0;
+    for (const habit of habits) {
+      if (!isHabitDueOnDate(date, habit.schedules)) continue;
+      due += 1;
+      if (habit.doneDates.has(date)) done += 1;
+    }
+    const rate = due > 0 ? done / due : 0;
+    if (due > 0) {
+      activeDayCount += 1;
+      rateSum += rate;
+    }
+    points.push({ date, done, due, rate });
+  }
+
+  const last = points[points.length - 1];
+  return {
+    points,
+    averageRate: activeDayCount > 0 ? rateSum / activeDayCount : 0,
+    todayDone: last?.done ?? 0,
+    todayDue: last?.due ?? 0,
+  };
+}
+
+/** Builds a rolling-window completion progress series for a single habit over `days` days. */
+export function buildHabitProgressTrend(
+  schedules: HabitScheduleVersion[],
+  doneDates: ReadonlySet<string>,
+  todayDateStr: string,
+  days: number = 30,
+  windowDays: number = 7
+): HabitCompletionTrend {
+  const safeDays = Math.max(2, days);
+  const safeWindow = Math.max(1, windowDays);
+  const points: HabitTrendPoint[] = [];
+  let activeDayCount = 0;
+  let rateSum = 0;
+
+  for (let offset = -(safeDays - 1); offset <= 0; offset += 1) {
+    const date = addDays(todayDateStr, offset);
+    let due = 0;
+    let done = 0;
+    for (let w = -(safeWindow - 1); w <= 0; w += 1) {
+      const wd = addDays(date, w);
+      if (!isHabitDueOnDate(wd, schedules)) continue;
+      due += 1;
+      if (doneDates.has(wd)) done += 1;
+    }
+    const rate = due > 0 ? done / due : 0;
+    if (due > 0) {
+      activeDayCount += 1;
+      rateSum += rate;
+    }
+    points.push({ date, done, due, rate });
+  }
+
+  const todayDue = isHabitDueOnDate(todayDateStr, schedules) ? 1 : 0;
+  const todayDone = todayDue === 1 && doneDates.has(todayDateStr) ? 1 : 0;
+
+  return {
+    points,
+    averageRate: activeDayCount > 0 ? rateSum / activeDayCount : 0,
+    todayDone,
+    todayDue,
+  };
+}
