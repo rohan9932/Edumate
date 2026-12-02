@@ -1,5 +1,7 @@
 import {
   buildCurrentMonthHeatmap,
+  buildHabitCompletionTrend,
+  buildHabitProgressTrend,
   computeHabitStreak,
   getNextDueDate,
   isHabitDueOnDate,
@@ -52,5 +54,39 @@ describe('habits helpers', () => {
     expect(heatmap.cells[3]?.status).toBe('missed'); // Nov 4
     expect(heatmap.cells[5]?.status).toBe('due_today'); // Nov 6
     expect(heatmap.cells[6]?.status).toBe('future'); // Nov 7
+  });
+
+  it('builds 14-day habit completion trend across multiple habits', () => {
+    const trend = buildHabitCompletionTrend(
+      [
+        {
+          schedules: [{ frequencyDays: 1, effectiveFrom: '2026-11-01' }],
+          doneDates: new Set(['2026-11-04', '2026-11-05', '2026-11-06']),
+        },
+        {
+          schedules: [{ frequencyDays: 1, effectiveFrom: '2026-11-05' }],
+          doneDates: new Set(['2026-11-05']),
+        },
+      ],
+      '2026-11-06',
+      4
+    );
+
+    expect(trend.points).toHaveLength(4);
+    expect(trend.points.map((p) => p.rate)).toEqual([0, 1, 1, 0.5]);
+    expect(trend.todayDone).toBe(1);
+    expect(trend.todayDue).toBe(2);
+    expect(trend.averageRate).toBeCloseTo(2.5 / 4);
+  });
+
+  it('builds single-habit rolling progress trend', () => {
+    const schedules: HabitScheduleVersion[] = [{ frequencyDays: 1, effectiveFrom: '2026-11-01' }];
+    const done = new Set(['2026-11-01', '2026-11-02', '2026-11-04']);
+    const progress = buildHabitProgressTrend(schedules, done, '2026-11-04', 4, 2);
+
+    expect(progress.points).toHaveLength(4);
+    expect(progress.points.map((p) => p.rate)).toEqual([1, 1, 0.5, 0.5]);
+    expect(progress.todayDone).toBe(1);
+    expect(progress.todayDue).toBe(1);
   });
 });

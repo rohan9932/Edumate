@@ -157,6 +157,19 @@ export function usePomodoro() {
     await cancelActivePomodoroAlert();
   }, []);
 
+  const resetSession = React.useCallback(async () => {
+    savePomodoroState({
+      phase: 'focus',
+      round: 1,
+      status: 'idle',
+      phaseEndAt: null,
+      remainingMs: null,
+    });
+    setNowMs(Date.now());
+    void triggerLightHaptic();
+    await cancelActivePomodoroAlert();
+  }, []);
+
   const startNextPhase = React.useCallback(async () => {
     const next = getNextPhaseAndRound(
       snapshot.phase,
@@ -225,6 +238,7 @@ export function usePomodoro() {
     startOrResume,
     pause,
     reset,
+    resetSession,
     startNextPhase,
     selectPhase,
     setDurations,

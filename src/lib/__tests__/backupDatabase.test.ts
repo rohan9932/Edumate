@@ -1,5 +1,5 @@
 /// <reference types="node" />
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
 import { resolve } from 'node:path';
 
@@ -10,7 +10,10 @@ import { readBackupData, replaceBackupData } from '../../services/backupData';
 
 function database() {
   const db = new DatabaseSync(':memory:');
-  db.exec(readFileSync(resolve('src/db/migrations/0000_chemical_firelord.sql'), 'utf8'));
+  const migrationsDir = resolve('src/db/migrations');
+  for (const file of readdirSync(migrationsDir).filter((f) => f.endsWith('.sql')).sort()) {
+    db.exec(readFileSync(resolve(migrationsDir, file), 'utf8'));
+  }
   db.exec("PRAGMA foreign_keys = ON; INSERT INTO settings (id) VALUES (1); INSERT INTO pomodoro_state (id) VALUES (1); INSERT INTO semesters (id, name, created_at) VALUES (1, 'Term', 1); INSERT INTO tasks (id, name, priority, created_at) VALUES (1, 'Original', 'P1', 1);");
   const tx = {
     getAllAsync: async (sql: string) => db.prepare(sql).all(),

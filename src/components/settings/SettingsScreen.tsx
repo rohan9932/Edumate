@@ -4,6 +4,7 @@ import { ScrollView, View } from 'react-native';
 
 import { ScreenShell } from '@/components/layout/ScreenShell';
 import { TopBar } from '@/components/layout/TopBar';
+import { DashboardRingsSettings } from '@/components/settings/DashboardRingsSettings';
 import { NotificationSettings } from '@/components/settings/NotificationSettings';
 import { SettingsHeading, SwitchRow } from '@/components/settings/SettingsRows';
 import { Button } from '@/components/ui/button';
@@ -58,6 +59,10 @@ export function SettingsScreen() {
             <SettingsHeading>FEEDBACK</SettingsHeading>
             <SwitchRow label="Vibration (Haptics)" checked={settings.hapticsEnabled} onChange={(value) => update({ hapticsEnabled: value })} />
           </View>
+          <DashboardRingsSettings
+            value={settings.dashboardRings}
+            onChange={(dashboardRings) => update({ dashboardRings })}
+          />
           <NotificationSettings settings={settings} update={update} onToggle={toggleNotification} />
           {permissionDenied ? <Text className="text-sm text-destructive">Notification permission has not been granted.</Text> : null}
           <View className="gap-3">

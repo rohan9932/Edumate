@@ -31,4 +31,5 @@ export const settings = sqliteTable('settings', {
     .default(sql`1`),
   classAlertLeadMin: integer('class_alert_lead_min').notNull().default(10),
   lastManualExportAt: integer('last_manual_export_at'),
+  dashboardRings: text('dashboard_rings').notNull().default('tasks,habits,classes,exams'),
 });

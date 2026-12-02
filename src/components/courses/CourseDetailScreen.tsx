@@ -165,7 +165,7 @@ export function CourseDetailScreen() {
         <Card className="mt-2">
           <CardContent className="gap-2 py-4">
             <View className="flex-row flex-wrap items-center justify-between gap-2">
-              <Text className="font-geist-semibold flex-1 text-base text-foreground">
+              <Text className="font-geist-semibold flex-1 text-xl text-foreground">
                 {course.name}
               </Text>
               <Badge

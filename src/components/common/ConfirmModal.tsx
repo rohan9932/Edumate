@@ -1,18 +1,9 @@
 import * as React from "react";
+import { Modal, Pressable, View } from "react-native";
 
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-} from "@/components/ui/alert-dialog";
+import { Button } from "@/components/ui/button";
+import { Text } from "@/components/ui/text";
 import { useSwipeLock } from "@/hooks/useSwipeLock";
-import { cn } from "@/lib/utils";
-import { Text as RNText } from "react-native";
 
 interface ConfirmModalProps {
   open: boolean;
@@ -25,7 +16,7 @@ interface ConfirmModalProps {
   onCancel: () => void;
 }
 
-/** Compact destructive or warning confirmation dialog built on AlertDialog. */
+/** Compact destructive or warning confirmation dialog. */
 export function ConfirmModal({
   open,
   title,
@@ -44,49 +35,42 @@ export function ConfirmModal({
   }, [open, lockSwipe]);
 
   return (
-    <AlertDialog
-      open={open}
-      onOpenChange={(next) => (!next ? onCancel() : undefined)}
+    <Modal
+      visible={open}
+      transparent
+      animationType="fade"
+      statusBarTranslucent
+      onRequestClose={onCancel}
     >
-      <AlertDialogContent className="w-[82%] max-w-xs gap-4 rounded-2xl bg-card p-5">
-        <AlertDialogHeader className="items-start gap-1.5">
-          <AlertDialogTitle className="font-geist-semibold text-left text-base">
-            {title}
-          </AlertDialogTitle>
-          <AlertDialogDescription className="text-left text-sm">
-            {description}
-          </AlertDialogDescription>
-        </AlertDialogHeader>
-        <AlertDialogFooter className="flex-row justify-end gap-2">
-          <AlertDialogCancel
-            onPress={onCancel}
-            className="h-9 items-center justify-center border-0 px-3 active:bg-accent"
-          >
-            <RNText
-              style={{ fontSize: 14, textAlign: "center", color: "#000000" }}
+      <View className="flex-1 items-center justify-center bg-black/50 px-4">
+        <Pressable
+          accessibilityLabel="Close dialog"
+          onPress={onCancel}
+          className="absolute inset-0"
+        />
+        <View className="w-[82%] max-w-xs gap-4 rounded-2xl border border-border bg-card p-5 shadow-lg">
+          <View className="items-start gap-1.5">
+            <Text className="font-geist-semibold text-left text-base text-foreground">
+              {title}
+            </Text>
+            <Text variant="muted" className="text-left text-sm">
+              {description}
+            </Text>
+          </View>
+          <View className="flex-row items-center justify-end gap-2">
+            <Button variant="ghost" size="sm" onPress={onCancel}>
+              <Text>{cancelLabel}</Text>
+            </Button>
+            <Button
+              variant={destructive ? "destructive" : "default"}
+              size="sm"
+              onPress={onConfirm}
             >
-              {cancelLabel}
-            </RNText>
-          </AlertDialogCancel>
-          <AlertDialogAction
-            onPress={onConfirm}
-            className={cn(
-              "h-9 items-center justify-center px-3",
-              destructive && "bg-destructive active:bg-destructive/90",
-            )}
-          >
-            <RNText
-              style={{
-                fontSize: 14,
-                textAlign: "center",
-                color: destructive ? "#ffffff" : undefined,
-              }}
-            >
-              {confirmLabel}
-            </RNText>
-          </AlertDialogAction>
-        </AlertDialogFooter>
-      </AlertDialogContent>
-    </AlertDialog>
+              <Text>{confirmLabel}</Text>
+            </Button>
+          </View>
+        </View>
+      </View>
+    </Modal>
   );
 }

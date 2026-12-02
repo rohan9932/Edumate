@@ -29,7 +29,7 @@ export function EmptyState({
       <View className="mb-3 h-12 w-12 items-center justify-center rounded-full border border-border bg-muted">
         <Icon as={icon} size={22} className="text-muted-foreground" />
       </View>
-      <Text className="text-center font-medium text-sm text-foreground">{title}</Text>
+      <Text className="font-geist-medium text-center text-sm text-foreground">{title}</Text>
       {subtitle ? (
         <Text variant="muted" className="mt-1 text-center text-xs">
           {subtitle}

@@ -17,10 +17,13 @@ import {
 import { getTodayDateString } from '@/lib/dates';
 import {
   buildCurrentMonthHeatmap,
+  buildHabitCompletionTrend,
   computeHabitStreak,
   getNextDueDate,
   isHabitDueOnDate,
+  type HabitCompletionTrend,
   type HabitScheduleVersion,
+  type HabitTrendInput,
   type MonthHeatmapData,
 } from '@/lib/habits';
 import { triggerLightHaptic } from '@/services/haptics';
@@ -52,7 +55,10 @@ export function useHabits() {
     return () => sub.remove();
   }, []);
 
-  const items = React.useMemo<HabitItemView[]>(() => {
+  const { items, completionTrend } = React.useMemo<{
+    items: HabitItemView[];
+    completionTrend: HabitCompletionTrend;
+  }>(() => {
     const schedulesByHabit = new Map<number, HabitScheduleVersion[]>();
     for (const s of scheduleRows) {
       const list = schedulesByHabit.get(s.habitId) ?? [];
@@ -68,9 +74,11 @@ export function useHabits() {
       doneDatesByHabit.set(log.habitId, set);
     }
 
-    return habitRows.map((habit) => {
+    const trendInputs: HabitTrendInput[] = [];
+    const builtItems = habitRows.map((habit) => {
       const schedules = schedulesByHabit.get(habit.id) ?? [];
       const doneDates = doneDatesByHabit.get(habit.id) ?? new Set<string>();
+      trendInputs.push({ schedules, doneDates });
       const latestSchedule = schedules[schedules.length - 1];
       const currentFrequencyDays = latestSchedule?.frequencyDays ?? 1;
       const isDueToday = isHabitDueOnDate(todayDateStr, schedules);
@@ -89,6 +97,11 @@ export function useHabits() {
         heatmap,
       };
     });
+
+    return {
+      items: builtItems,
+      completionTrend: buildHabitCompletionTrend(trendInputs, todayDateStr, 14),
+    };
   }, [habitRows, scheduleRows, logRows, todayDateStr]);
 
   const addHabit = React.useCallback(
@@ -126,6 +139,7 @@ export function useHabits() {
 
   return {
     items,
+    completionTrend,
     todayDateStr,
     addHabit,
     editHabit,

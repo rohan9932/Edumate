@@ -79,40 +79,41 @@ export function DateTimePicker({
         ) : null}
       </View>
 
-      <FormDialog
-        open={open}
-        onClose={() => setOpen(false)}
-        title={label ?? (mode === 'date' ? 'Select Date' : 'Select Time')}>
-        {open && mode === 'date' ? (
-          <CalendarDialogBody
-            key={value ?? 'today'}
-            value={value}
-            allowClear={allowClear}
-            minimumDate={minimumDate}
-            maximumDate={maximumDate}
-            onSelect={(next) => {
-              onChange(next);
-              setOpen(false);
-            }}
-            onClear={() => {
-              onChange(null);
-              setOpen(false);
-            }}
-            onClose={() => setOpen(false)}
-          />
-        ) : null}
-        {open && mode === 'time' ? (
-          <TimeDialogBody
-            key={value ?? 'default-time'}
-            value={value}
-            onSelect={(next) => {
-              onChange(next);
-              setOpen(false);
-            }}
-            onClose={() => setOpen(false)}
-          />
-        ) : null}
-      </FormDialog>
+      {open ? (
+        <FormDialog
+          open={open}
+          onClose={() => setOpen(false)}
+          title={label ?? (mode === 'date' ? 'Select Date' : 'Select Time')}>
+          {mode === 'date' ? (
+            <CalendarDialogBody
+              key={value ?? 'today'}
+              value={value}
+              allowClear={allowClear}
+              minimumDate={minimumDate}
+              maximumDate={maximumDate}
+              onSelect={(next) => {
+                onChange(next);
+                setOpen(false);
+              }}
+              onClear={() => {
+                onChange(null);
+                setOpen(false);
+              }}
+              onClose={() => setOpen(false)}
+            />
+          ) : (
+            <TimeDialogBody
+              key={value ?? 'default-time'}
+              value={value}
+              onSelect={(next) => {
+                onChange(next);
+                setOpen(false);
+              }}
+              onClose={() => setOpen(false)}
+            />
+          )}
+        </FormDialog>
+      ) : null}
     </View>
   );
 }

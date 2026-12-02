@@ -3,42 +3,80 @@ import * as React from "react";
 import { AppState } from "react-native";
 
 import {
+  allAssignmentsQuery,
   allExamsQuery,
   allTopicsQuery,
   toggleTopicDone,
 } from "@/db/repositories/courseItems";
+import { pomodoroStateQuery } from "@/db/repositories/pomodoro";
+import { settingsQuery } from "@/db/repositories/settings";
 import { allTasksQuery, toggleTaskCompletion } from "@/db/repositories/tasks";
 import { useHabits } from "@/hooks/habits/useHabits";
 import { useRoutine } from "@/hooks/routine/useRoutine";
 import {
+  computeAssignmentsRingStats,
+  computeClassesRingStats,
+  computeExamsRingStats,
   computeHabitsRingStats,
+  computePomodoroRingStats,
   computeTasksRingStats,
+  computeTopicsRingStats,
+  DASHBOARD_RING_OPTIONS,
   filterWeeklyExams,
   filterWeeklyTopics,
+  parseDashboardRings,
+  type DashboardRingId,
+  type RingChartColorKey,
 } from "@/lib/dashboard";
 import { getTodayDateString, parseLocalDate } from "@/lib/dates";
 import { compareTasks } from "@/lib/tasks";
 import { triggerLightHaptic } from "@/services/haptics";
 import { requestReconcile } from "@/services/notifications";
 
+function getCurrentTimeHHMM(now: Date = new Date()): string {
+  const hh = String(now.getHours()).padStart(2, "0");
+  const mm = String(now.getMinutes()).padStart(2, "0");
+  return `${hh}:${mm}`;
+}
+
+export interface DashboardRingItem {
+  id: DashboardRingId;
+  label: string;
+  colorKey: RingChartColorKey;
+  done: number;
+  total: number;
+}
+
 export function useDashboard() {
   const tasksQuery = useLiveQuery(allTasksQuery());
   const examsQuery = useLiveQuery(allExamsQuery());
   const topicsQuery = useLiveQuery(allTopicsQuery());
+  const assignmentsQuery = useLiveQuery(allAssignmentsQuery());
+  const pomodoroQuery = useLiveQuery(pomodoroStateQuery());
+  const settingsLive = useLiveQuery(settingsQuery());
   const habits = useHabits();
   const routine = useRoutine();
   const [today, setToday] = React.useState(getTodayDateString);
+  const [nowHHMM, setNowHHMM] = React.useState(getCurrentTimeHHMM);
   const [touchedTasks, setTouchedTasks] = React.useState<number[]>([]);
   const [touchedTopics, setTouchedTopics] = React.useState<number[]>([]);
   React.useEffect(() => {
+    const refreshClock = () => {
+      setToday(getTodayDateString());
+      setNowHHMM(getCurrentTimeHHMM());
+    };
     const sub = AppState.addEventListener("change", (state) => {
-      if (state === "active") setToday(getTodayDateString());
+      if (state === "active") refreshClock();
     });
-    return () => sub.remove();
+    const timer = setInterval(refreshClock, 60_000);
+    return () => {
+      sub.remove();
+      clearInterval(timer);
+    };
   }, []);
   const courses = new Map(routine.courses.map((course) => [course.id, course]));
-  const exams = filterWeeklyExams(examsQuery.data, today)
-    .filter((exam) => courses.has(exam.courseId))
+  const activeExams = examsQuery.data.filter((exam) => courses.has(exam.courseId));
+  const exams = filterWeeklyExams(activeExams, today)
     .map((exam) => ({
       ...exam,
       courseName: courses.get(exam.courseId)?.name ?? "",
@@ -80,6 +118,28 @@ export function useDashboard() {
     void triggerLightHaptic();
     requestReconcile();
   };
+  const activeTopics = topicsQuery.data.filter((topic) => courses.has(topic.courseId));
+  const activeAssignments = assignmentsQuery.data.filter((a) => courses.has(a.courseId));
+  const ringStatsById: Record<DashboardRingId, { done: number; total: number }> = {
+    tasks: computeTasksRingStats(tasksQuery.data, today),
+    habits: computeHabitsRingStats(habits.items),
+    classes: computeClassesRingStats(classes, routine.slots, nowHHMM),
+    exams: computeExamsRingStats(activeExams, today),
+    pomodoro: computePomodoroRingStats(pomodoroQuery.data[0]),
+    topics: computeTopicsRingStats(activeTopics, today),
+    assignments: computeAssignmentsRingStats(activeAssignments),
+  };
+  const selectedRingIds = parseDashboardRings(settingsLive.data[0]?.dashboardRings);
+  const rings: DashboardRingItem[] = selectedRingIds.map((id) => {
+    const meta = DASHBOARD_RING_OPTIONS.find((opt) => opt.id === id) ?? DASHBOARD_RING_OPTIONS[0]!;
+    return {
+      id,
+      label: meta.shortLabel,
+      colorKey: meta.colorKey,
+      ...ringStatsById[id],
+    };
+  });
+
   return {
     today,
     tasks,
@@ -88,8 +148,7 @@ export function useDashboard() {
     classes,
     slots: routine.slots,
     hasRoutine: routine.settings !== null,
-    taskStats: computeTasksRingStats(tasksQuery.data, today),
-    habitStats: computeHabitsRingStats(habits.items),
+    rings,
     toggleTask,
     toggleTopic,
     error: tasksQuery.error || examsQuery.error || topicsQuery.error,

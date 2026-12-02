@@ -4,14 +4,13 @@ import { KeyboardAvoidingView, Platform, Pressable, ScrollView, View } from 'rea
 import Svg, { Circle } from 'react-native-svg';
 
 import { ScreenShell } from '@/components/layout/ScreenShell';
+import { DurationsCard } from '@/components/pomodoro/DurationsCard';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
 import { Icon } from '@/components/ui/icon';
-import { Input } from '@/components/ui/input';
 import { Text } from '@/components/ui/text';
 import { usePomodoro } from '@/hooks/pomodoro/usePomodoro';
 import { useThemePreference } from '@/hooks/useThemePreference';
-import type { PomodoroDurations, PomodoroPhase } from '@/lib/pomodoro';
+import type { PomodoroPhase } from '@/lib/pomodoro';
 import { computeRingMetrics } from '@/lib/ringMath';
 import { cn } from '@/lib/utils';
 
@@ -23,118 +22,6 @@ const PHASE_OPTIONS: { value: PomodoroPhase; label: string }[] = [
   { value: 'short_break', label: 'Short' },
   { value: 'long_break', label: 'Long' },
 ];
-
-function DurationsCard({
-  durations,
-  disabled,
-  onSave,
-}: {
-  durations: PomodoroDurations;
-  disabled: boolean;
-  onSave: (patch: Partial<PomodoroDurations>) => void;
-}) {
-  const [focusText, setFocusText] = React.useState(String(durations.focusMin));
-  const [shortText, setShortText] = React.useState(String(durations.shortBreakMin));
-  const [longText, setLongText] = React.useState(String(durations.longBreakMin));
-  const [roundsText, setRoundsText] = React.useState(String(durations.roundsBeforeLong));
-
-  const fields: {
-    key: keyof PomodoroDurations;
-    label: string;
-    value: string;
-    fallback: number;
-    max: number;
-    setValue: (v: string) => void;
-  }[] = [
-    {
-      key: 'focusMin',
-      label: 'Focus',
-      value: focusText,
-      fallback: durations.focusMin,
-      max: 180,
-      setValue: setFocusText,
-    },
-    {
-      key: 'shortBreakMin',
-      label: 'Short',
-      value: shortText,
-      fallback: durations.shortBreakMin,
-      max: 180,
-      setValue: setShortText,
-    },
-    {
-      key: 'longBreakMin',
-      label: 'Long',
-      value: longText,
-      fallback: durations.longBreakMin,
-      max: 180,
-      setValue: setLongText,
-    },
-    {
-      key: 'roundsBeforeLong',
-      label: 'Rounds',
-      value: roundsText,
-      fallback: durations.roundsBeforeLong,
-      max: 12,
-      setValue: setRoundsText,
-    },
-  ];
-
-  const commitField = (
-    key: keyof PomodoroDurations,
-    raw: string,
-    fallback: number,
-    max: number,
-    setValue: (v: string) => void
-  ) => {
-    const parsed = Number.parseInt(raw.trim(), 10);
-    if (Number.isInteger(parsed) && parsed >= 1 && parsed <= max) {
-      onSave({ [key]: parsed });
-    } else {
-      setValue(String(fallback));
-    }
-  };
-
-  return (
-    <Card className="mt-7">
-      <CardContent className="gap-3 py-4">
-        <View className="flex-row items-center justify-between">
-          <Text className="font-geist-semibold text-sm tracking-wider text-muted-foreground">
-            DURATIONS (MIN)
-          </Text>
-          {disabled ? (
-            <Text variant="muted" className="text-[11px]">
-              Pause to edit
-            </Text>
-          ) : null}
-        </View>
-
-        <View className="flex-row gap-2.5">
-          {fields.map((field) => (
-            <View key={field.key} className="flex-1 gap-1">
-              <Text variant="muted" className="text-[11px]">
-                {field.label}
-              </Text>
-              <Input
-                value={field.value}
-                editable={!disabled}
-                keyboardType="number-pad"
-                onChangeText={field.setValue}
-                onBlur={() =>
-                  commitField(field.key, field.value, field.fallback, field.max, field.setValue)
-                }
-                onSubmitEditing={() =>
-                  commitField(field.key, field.value, field.fallback, field.max, field.setValue)
-                }
-                className="h-9 text-center text-sm"
-              />
-            </View>
-          ))}
-        </View>
-      </CardContent>
-    </Card>
-  );
-}
 
 /** Standalone Pomodoro tab screen with phase selector, shrinking progress ring, and persistent countdown. */
 export function PomodoroScreen() {
@@ -149,6 +36,7 @@ export function PomodoroScreen() {
     startOrResume,
     pause,
     reset,
+    resetSession,
     startNextPhase,
     selectPhase,
     setDurations,
@@ -163,6 +51,8 @@ export function PomodoroScreen() {
   const center = RING_SIZE / 2;
   const isRunning = snapshot.status === 'running';
   const isWaitingNext = snapshot.status === 'waiting_next';
+  const hasActiveSession = snapshot.round > 1 || snapshot.phase !== 'focus';
+  const canReset = snapshot.status !== 'idle' || hasActiveSession;
 
   return (
     <ScreenShell edges={[]}>
@@ -267,12 +157,25 @@ export function PomodoroScreen() {
 
               <Button
                 variant="outline"
-                onPress={() => void reset()}
-                disabled={snapshot.status === 'idle'}>
+                className="min-w-[128px]"
+                onPress={() => {
+                  if (snapshot.status !== 'idle') void reset();
+                }}
+                onLongPress={() => {
+                  if (canReset) void resetSession();
+                }}
+                delayLongPress={450}
+                disabled={!canReset}
+                accessibilityHint="Tap to reset current round, hold to reset full session">
                 <Icon as={RotateCcw} size={15} className="text-foreground" />
                 <Text>Reset</Text>
               </Button>
             </View>
+            {hasActiveSession ? (
+              <Text variant="muted" className="text-[11px]">
+                Hold Reset to restart from Round 1
+              </Text>
+            ) : null}
           </View>
 
           <DurationsCard
