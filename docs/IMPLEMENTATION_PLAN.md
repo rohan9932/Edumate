@@ -83,7 +83,7 @@
 ### Release (`release`)
 | Status | ID | Title | Wave | Depends | Chunk file | Owner | Started | Finished |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| [ ] | `REL-01` | Polish, performance and size pass, final release APK | 10 | All above (`DOC-00`..`BKP-02`) | [REL-01-polish-and-release.md](file:///home/rohan/Documents/Edumate/docs/plan/release/REL-01-polish-and-release.md) | | | |
+| [~] | `REL-01` | Polish, performance and size pass, final release APK | 10 | All above (`DOC-00`..`BKP-02`) | [REL-01-polish-and-release.md](file:///home/rohan/Documents/Edumate/docs/plan/release/REL-01-polish-and-release.md) | Rohan / Antigravity | 2026-12-02 | |
 
 ---
 
