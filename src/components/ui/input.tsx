@@ -19,8 +19,8 @@ function Input({
   return (
     <TextInput
       className={cn(
-        'border-input bg-background text-foreground dark:border-foreground/30 dark:bg-secondary/50 flex h-10 w-full min-w-0 flex-row items-center rounded-md border px-3 py-1 text-base leading-5 shadow-sm shadow-black/5 sm:h-9',
-        isFocused && 'border-primary dark:border-foreground',
+        'border-border/80 bg-secondary/40 text-foreground dark:border-foreground/25 dark:bg-secondary/50 flex h-10 w-full min-w-0 flex-row items-center rounded-xl border px-3.5 py-1 text-base leading-5 shadow-none sm:h-9',
+        isFocused && 'border-foreground bg-background dark:border-foreground',
         props.editable === false &&
           cn(
             'opacity-50',

@@ -73,7 +73,7 @@ export function BottomNav({
   const isTapMode = tapTarget !== null;
 
   return (
-    <View style={{ paddingBottom: insets.bottom }} className="border-t border-border bg-background">
+    <View style={{ paddingBottom: insets.bottom }} className="border-t border-border/60 bg-background">
       <View className="h-14 flex-row items-center px-1">
         {state.routes.map((route, index) => {
           const isFocused = state.index === index;

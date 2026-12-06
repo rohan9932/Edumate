@@ -57,10 +57,10 @@ export function TopBar(props: TopBarProps) {
     return (
       <View
         className={cn(
-          'h-14 flex-row items-center justify-between border-b border-border bg-background',
+          'h-14 flex-row items-center justify-between border-b border-border/60 bg-background',
           props.className
         )}>
-        <Text className="font-bold text-lg text-foreground" numberOfLines={1}>
+        <Text className="font-bold tracking-tight text-lg text-foreground" numberOfLines={1}>
           {props.title}
         </Text>
         <View className="flex-row items-center gap-1">
