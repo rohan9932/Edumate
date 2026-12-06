@@ -1,6 +1,6 @@
 # Screen: Quick-Add Menu & Creation Forms
 
-**Components:** `src/components/quick-add/QuickAddMenu.tsx`, full-screen forms for Task, Topic, Exam  
+**Components:** `src/components/quick-add/QuickAddMenu.tsx`, full-screen forms for Task, Assignment, Topic, Exam  
 **Chunk:** `QAD-01`
 
 ## Layout Sketch
@@ -9,7 +9,7 @@
 Quick-Add Menu (from FAB on Courses; the Tasks FAB opens New Task directly):
 +---------------------------------------+
 |                                       |
-|                    [ + New Task   ]   |
+|                    [ + New Assignment ] |
 |                    [ + New Topic  ]   |
 |                    [ + New Exam   ]   |
 |                              ( X )    |

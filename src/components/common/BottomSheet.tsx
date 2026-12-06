@@ -75,7 +75,7 @@ export function BottomSheet({
           </View>
           {title ? (
             <View className="mb-3 flex-row items-center justify-between border-b border-border pb-2">
-              <Text className="font-geist-semibold text-base text-foreground">{title}</Text>
+              <Text className="font-semibold text-base text-foreground">{title}</Text>
               <Button
                 variant="ghost"
                 size="icon"

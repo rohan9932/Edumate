@@ -50,7 +50,7 @@ export function ConfirmModal({
         />
         <View className="w-[82%] max-w-xs gap-4 rounded-2xl border border-border bg-card p-5 shadow-lg">
           <View className="items-start gap-1.5">
-            <Text className="font-geist-semibold text-left text-base text-foreground">
+            <Text className="font-semibold text-left text-base text-foreground">
               {title}
             </Text>
             <Text variant="muted" className="text-left text-sm">

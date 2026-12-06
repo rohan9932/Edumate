@@ -81,7 +81,7 @@ export function PomodoroScreen() {
                     )}>
                     <Text
                       className={cn(
-                        'font-geist-medium text-xs',
+                        'font-medium text-xs',
                         selected ? 'text-primary-foreground' : 'text-muted-foreground'
                       )}>
                       {option.label}
@@ -91,7 +91,7 @@ export function PomodoroScreen() {
               })}
             </View>
 
-            <Text className="font-geist-medium text-sm text-muted-foreground">
+            <Text className="font-medium text-sm text-muted-foreground">
               {isWaitingNext
                 ? `${phaseLabel} Complete`
                 : `${phaseLabel} • Round ${snapshot.round} / ${snapshot.roundsBeforeLong}`}
@@ -125,7 +125,7 @@ export function PomodoroScreen() {
                 ) : null}
               </Svg>
               <View className="absolute inset-0 items-center justify-center gap-1">
-                <Text className="font-geist-bold text-4xl tracking-tight text-foreground">
+                <Text className="font-bold text-4xl tracking-tight text-foreground">
                   {countdownLabel}
                 </Text>
                 <Text variant="muted" className="text-xs">

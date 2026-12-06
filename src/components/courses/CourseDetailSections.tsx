@@ -29,7 +29,7 @@ const STATUS_LABEL: Record<AssignmentStatus, string> = {
 function SectionHeader({ title, onAdd }: { title: string; onAdd: () => void }) {
   return (
     <View className="mb-2 mt-8 flex-row items-center justify-between">
-      <Text className="font-geist-semibold text-sm tracking-wider text-muted-foreground">
+      <Text className="font-semibold text-sm tracking-wider text-muted-foreground">
         {title}
       </Text>
       <Button variant="ghost" size="sm" className="h-7 px-2" onPress={onAdd}>
@@ -137,7 +137,7 @@ export function CourseDetailSections({
                 <View className="flex-1 gap-0.5">
                   <Text
                     className={cn(
-                      'font-geist-medium text-sm',
+                      'font-medium text-sm',
                       isFinished && 'text-muted-foreground line-through'
                     )}>
                     {assignment.title}
@@ -185,7 +185,7 @@ export function CourseDetailSections({
               key={exam.id}
               className="flex-row items-center justify-between rounded-xl border border-border bg-card px-3 py-2.5">
               <View className="flex-1">
-                <Text className="font-geist-medium text-sm">{exam.title}</Text>
+                <Text className="font-medium text-sm">{exam.title}</Text>
                 <Text variant="muted" className="text-xs">
                   {exam.date}
                 </Text>

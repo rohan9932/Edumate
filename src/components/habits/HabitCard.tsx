@@ -47,7 +47,7 @@ export const HabitCard = React.memo(function HabitCard({
             accessibilityLabel={`Open ${habit.name} details`}
             className="flex-1 gap-0.5 active:opacity-75">
             <View className="flex-row flex-wrap items-center gap-2">
-              <Text className="font-geist-semibold text-base text-foreground">{habit.name}</Text>
+              <Text className="font-semibold text-base text-foreground">{habit.name}</Text>
               <Badge variant="secondary" className="gap-1">
                 <Icon as={Flame} size={11} className="text-foreground" />
                 <Text className="text-[11px]">Streak: {streak}</Text>
@@ -100,7 +100,7 @@ export const HabitCard = React.memo(function HabitCard({
           <Text
             className={cn(
               'text-xs',
-              isDueToday ? 'font-geist-medium text-foreground' : 'text-muted-foreground'
+              isDueToday ? 'font-medium text-foreground' : 'text-muted-foreground'
             )}>
             {isDueToday
               ? isDoneToday

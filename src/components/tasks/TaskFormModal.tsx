@@ -89,7 +89,7 @@ function TaskFormBody({
                 )}>
                 <Text
                   className={cn(
-                    'font-geist-medium text-xs',
+                    'font-medium text-xs',
                     selected ? style.textClass : 'text-muted-foreground'
                   )}>
                   {option}

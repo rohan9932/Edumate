@@ -120,7 +120,7 @@ function CourseFormBody({
                 )}>
                 <Text
                   className={cn(
-                    'font-geist-medium text-xs capitalize',
+                    'font-medium text-xs capitalize',
                     selected ? 'text-primary-foreground' : 'text-muted-foreground'
                   )}>
                   {option}

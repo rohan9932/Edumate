@@ -26,16 +26,16 @@ All notifications are **100% local** (`expo-notifications`). No push server, no 
 
 ## 2. Permissions & Android Channels
 
-- **In-context permission prompt:** Request notification permission when the user first enables a reminder or reaches `NTF-01` / `NTF-02` setup—not blindly on cold boot.
+- **First-launch permission prompt:** Request notification permission once on first app entry (after boot/migrations complete in `src/app/_layout.tsx`), and re-check in-context when enabling reminders in Settings/Notifications.
 - **Android 13+ (`POST_NOTIFICATIONS`):** Handle denial gracefully (app remains fully usable; show an inline banner in Notifications/Settings if denied).
 - **Android 12+ / 14+ (`SCHEDULE_EXACT_ALARM`):** Denied by default for new installs on Android 14+. Check exact-alarm status, explain why exact timing helps (Pomodoro & class alerts), and **degrade cleanly to approximate timing** if refused. Test on a physical phone.
 - **Android 8.0+ (API 26) Notification Channels:**
-  - `pomodoro_alert_v3` — Pomodoro phase end (high importance, bundled sound/vibration)
+  - `pomodoro_alert_v4` — Pomodoro phase end (high importance, bundled sound/vibration)
   - `classes` — Upcoming class reminders (default/high)
   - `deadlines` — Exams & assignments (default)
   - `habits` — Habit reminders (default)
   - `daily_summary` — Daily task summary (low/default)
-- For the system default sound, omit the Android channel `sound` option. Expo treats a supplied string as a bundled custom-sound filename; `null` makes the channel silent. The Pomodoro channel uses `assets/sounds/pomodoro.wav`, a short excerpt of the supplied alert; other channels use the system default. A new native build is required after changing bundled sounds. Android preserves existing channel settings, so `pomodoro_alert_v3` is a new channel and has its own system settings; it also replaces the earlier channel that could have been created before the sound was installed. Other platforms retain the default notification sound.
+- For the system default sound, omit the Android channel `sound` option or pass `'default'` on notification content. Expo treats a supplied string as a bundled custom-sound filename; `null` makes the channel silent. The Pomodoro channel uses `assets/sounds/pomodoro.wav` (both on `pomodoro_alert_v4` and notification content `sound: 'pomodoro.wav'`), plus an `expo-audio` in-app foreground fallback (`src/services/pomodoroSound.ts`) so phase completion rings reliably even when notifications are muted or foregrounded; other channels use the system default. A new native build is required after changing bundled sounds or adding `expo-audio`. Android preserves existing channel settings, so `pomodoro_alert_v4` is a new channel with its own system settings. Other platforms use `'pomodoro.wav'` for Pomodoro alerts and retain the default notification sound elsewhere.
 
 ---
 

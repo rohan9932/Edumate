@@ -23,6 +23,7 @@ import {
   type PomodoroSnapshot,
 } from '@/lib/pomodoro';
 import { triggerLightHaptic, triggerTimerEndVibration } from '@/services/haptics';
+import { playPomodoroCompletionSound } from '@/services/pomodoroSound';
 import {
   cancelLocalNotification,
   ensureNotificationPermission,
@@ -105,12 +106,15 @@ export function usePomodoro() {
       void cancelActivePomodoroAlert();
       if (expiredRecently) {
         triggerTimerEndVibration();
-        void triggerImmediateNotification({
-          title: endedPhase === 'focus' ? 'Focus Complete' : 'Break Complete',
-          body: 'Tap to start next phase.',
-          channelId: 'pomodoro',
-          data: { type: 'pomodoro' },
-        });
+        void playPomodoroCompletionSound();
+        void registerNotificationChannels().then(() =>
+          triggerImmediateNotification({
+            title: endedPhase === 'focus' ? 'Focus Complete' : 'Break Complete',
+            body: 'Tap to start next phase.',
+            channelId: 'pomodoro',
+            data: { type: 'pomodoro' },
+          })
+        );
       }
     }
   }, [snapshot.status, snapshot.phaseEndAt, snapshot.phase, nowMs]);

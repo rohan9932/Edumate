@@ -39,9 +39,11 @@ export function SettingsScreen() {
     }
   };
   return (
-    <ScreenShell edges={['top', 'bottom']}>
-      <TopBar variant="secondary" title="Settings" onBack={goBackSafe} />
-      <ScrollView contentContainerStyle={{ paddingTop: 16, paddingBottom: 32 }} keyboardShouldPersistTaps="handled">
+    <ScreenShell edges={['top', 'bottom']} padded={false}>
+      <TopBar variant="secondary" title="Settings" onBack={goBackSafe} className="px-6" />
+      <ScrollView
+        contentContainerStyle={{ paddingHorizontal: 24, paddingTop: 16, paddingBottom: 32 }}
+        keyboardShouldPersistTaps="handled">
         {error ? <Text className="text-destructive">Unable to load settings.</Text> : null}
         {settings ? <View className="gap-8">
           <View className="gap-3">

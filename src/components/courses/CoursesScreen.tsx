@@ -105,7 +105,7 @@ export function CoursesScreen() {
       {activeSemester ? (
         <View className="flex-row items-center justify-between pt-3 pb-1">
           <View>
-            <Text className="font-geist-semibold text-[17px] text-foreground">
+            <Text className="font-semibold text-[17px] text-foreground">
               {activeSemester.name}
             </Text>
             <Text variant="muted" className="text-xs">
@@ -152,7 +152,7 @@ export function CoursesScreen() {
           contentContainerStyle={{ paddingBottom: 88 }}>
           {theoryCourses.length > 0 ? (
             <View className="mt-3">
-              <Text className="font-geist-semibold mb-2 text-sm tracking-wider text-muted-foreground">
+              <Text className="font-semibold mb-2 text-sm tracking-wider text-muted-foreground">
                 THEORY
               </Text>
               {theoryCourses.map((course) => (
@@ -169,7 +169,7 @@ export function CoursesScreen() {
 
           {labCourses.length > 0 ? (
             <View className="mt-3">
-              <Text className="font-geist-semibold mb-2 text-sm tracking-wider text-muted-foreground">
+              <Text className="font-semibold mb-2 text-sm tracking-wider text-muted-foreground">
                 LAB
               </Text>
               {labCourses.map((course) => (

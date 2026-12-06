@@ -6,7 +6,7 @@ import { Switch } from '@/components/ui/switch';
 import { Text } from '@/components/ui/text';
 
 export function SettingsHeading({ children }: { children: string }) {
-  return <Text className="font-geist-semibold text-sm tracking-wider text-muted-foreground">{children}</Text>;
+  return <Text className="font-semibold text-sm tracking-wider text-muted-foreground">{children}</Text>;
 }
 
 export function SwitchRow({ label, checked, onChange }: { label: string; checked: boolean; onChange: (value: boolean) => void }) {

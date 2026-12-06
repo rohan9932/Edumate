@@ -37,7 +37,7 @@ export function ArchivedSemestersScreen() {
         accessibilityLabel="Delete all archived semesters"
         onPress={() => setDeleteAllOpen(true)}>
         <Icon as={Trash2} size={14} className="text-destructive" />
-        <Text className="font-geist-medium text-xs text-destructive">Delete all</Text>
+        <Text className="font-medium text-xs text-destructive">Delete all</Text>
       </Button>
     ) : null;
 
@@ -84,7 +84,7 @@ export function ArchivedSemestersScreen() {
                     accessibilityLabel={semester.name}
                     className="flex-1 flex-row items-center justify-between active:opacity-70">
                     <View className="flex-1 gap-0.5">
-                      <Text className="font-geist-semibold text-sm text-foreground">
+                      <Text className="font-semibold text-sm text-foreground">
                         {semester.name}
                       </Text>
                       <Text variant="muted" className="text-xs">

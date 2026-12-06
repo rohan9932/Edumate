@@ -93,7 +93,7 @@ export function CalendarDialogBody({
         <Button variant="ghost" size="icon" accessibilityLabel="Previous month" onPress={() => shiftMonth(-1)}>
           <Icon as={ChevronLeft} size={18} className="text-foreground" />
         </Button>
-        <Text className="font-geist-semibold text-base text-foreground">
+        <Text className="font-semibold text-base text-foreground">
           {MONTH_NAMES[month0]} {year}
         </Text>
         <Button variant="ghost" size="icon" accessibilityLabel="Next month" onPress={() => shiftMonth(1)}>
@@ -104,7 +104,7 @@ export function CalendarDialogBody({
       <View className="flex-row">
         {WEEKDAY_HEADERS.map((day) => (
           <View key={day} className="flex-1 items-center py-1">
-            <Text className="font-geist-medium text-xs text-muted-foreground">{day}</Text>
+            <Text className="font-medium text-xs text-muted-foreground">{day}</Text>
           </View>
         ))}
       </View>
@@ -140,8 +140,8 @@ export function CalendarDialogBody({
                   <Text
                     className={cn(
                       'text-sm',
-                      isSelected ? 'font-geist-semibold text-primary-foreground' : 'text-foreground',
-                      !isSelected && isToday && 'font-geist-semibold'
+                      isSelected ? 'font-semibold text-primary-foreground' : 'text-foreground',
+                      !isSelected && isToday && 'font-semibold'
                     )}>
                     {day}
                   </Text>
@@ -203,19 +203,19 @@ export function TimeDialogBody({
           <Button variant="outline" size="icon" accessibilityLabel="Increase hour" onPress={() => stepHours(1)}>
             <Icon as={Plus} size={16} className="text-foreground" />
           </Button>
-          <Text className="font-geist-bold text-3xl text-foreground">{hours % 12 || 12}</Text>
+          <Text className="font-bold text-3xl text-foreground">{hours % 12 || 12}</Text>
           <Button variant="outline" size="icon" accessibilityLabel="Decrease hour" onPress={() => stepHours(-1)}>
             <Icon as={Minus} size={16} className="text-foreground" />
           </Button>
         </View>
 
-        <Text className="font-geist-bold text-3xl text-muted-foreground">:</Text>
+        <Text className="font-bold text-3xl text-muted-foreground">:</Text>
 
         <View className="items-center gap-2">
           <Button variant="outline" size="icon" accessibilityLabel="Increase minute" onPress={() => stepMinutes(5)}>
             <Icon as={Plus} size={16} className="text-foreground" />
           </Button>
-          <Text className="font-geist-bold text-3xl text-foreground">{String(minutes).padStart(2, '0')}</Text>
+          <Text className="font-bold text-3xl text-foreground">{String(minutes).padStart(2, '0')}</Text>
           <Button variant="outline" size="icon" accessibilityLabel="Decrease minute" onPress={() => stepMinutes(-5)}>
             <Icon as={Minus} size={16} className="text-foreground" />
           </Button>
@@ -243,7 +243,7 @@ export function TimeDialogBody({
               )}>
               <Text
                 className={cn(
-                  'font-geist-medium text-xs',
+                  'font-medium text-xs',
                   selected ? 'text-primary-foreground' : 'text-foreground'
                 )}>
                 :{String(preset).padStart(2, '0')}

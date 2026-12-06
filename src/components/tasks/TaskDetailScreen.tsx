@@ -111,7 +111,7 @@ export function TaskDetailScreen() {
             <View className="flex-1 gap-1">
               <Text
                 className={cn(
-                  'font-geist-semibold text-base leading-snug',
+                  'font-semibold text-base leading-snug',
                   isCompleted ? 'text-muted-foreground line-through' : 'text-foreground'
                 )}>
                 {task.name}
@@ -130,7 +130,7 @@ export function TaskDetailScreen() {
             <View className="flex-row items-center justify-between">
               <Text className="text-sm text-muted-foreground">Priority</Text>
               <Badge variant="outline" className={priorityStyle.badgeClass}>
-                <Text className={cn('font-geist-medium text-xs', priorityStyle.textClass)}>
+                <Text className={cn('font-medium text-xs', priorityStyle.textClass)}>
                   {task.priority}
                 </Text>
               </Badge>
@@ -140,7 +140,7 @@ export function TaskDetailScreen() {
               <Text className="text-sm text-muted-foreground">Due date</Text>
               <Text
                 className={cn(
-                  'font-geist-medium text-sm',
+                  'font-medium text-sm',
                   isOverdue ? 'text-destructive' : 'text-foreground'
                 )}>
                 {task.dueDate ?? 'No due date'}

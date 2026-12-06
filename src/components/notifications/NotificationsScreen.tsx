@@ -48,7 +48,7 @@ const NotificationRow = React.memo(function NotificationRow({ item }: { item: No
       <CardContent className="gap-1.5 py-3">
         <View className="flex-row items-center justify-between gap-2">
           <View className="flex-1 flex-row items-center gap-2">
-            <Text className="font-geist-semibold flex-shrink text-sm text-foreground" numberOfLines={1}>
+            <Text className="font-semibold flex-shrink text-sm text-foreground" numberOfLines={1}>
               {item.title}
             </Text>
             <Badge variant="secondary">
@@ -86,7 +86,7 @@ export function NotificationsScreen() {
             <View className="flex-1 flex-row items-center gap-2.5">
               <Icon as={BellOff} size={18} className="text-destructive" />
               <View className="flex-1">
-                <Text className="font-geist-medium text-xs text-foreground">
+                <Text className="font-medium text-xs text-foreground">
                   Notifications are disabled
                 </Text>
                 <Text variant="muted" className="text-[11px]">

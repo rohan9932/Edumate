@@ -20,7 +20,7 @@ export function TodaysClassesSection({
   return (
     <View className="gap-2">
       <View className="flex-row items-center justify-between">
-        <Text className="font-geist-semibold text-[17px]">
+        <Text className="font-semibold text-[17px]">
           Today&apos;s Classes
         </Text>
         <Button
@@ -47,7 +47,7 @@ export function TodaysClassesSection({
                 <View className="flex-row items-center gap-1.5">
                   {entry.courseCode ? (
                     <Text
-                      className="font-geist-medium text-xs text-muted-foreground"
+                      className="font-medium text-xs text-muted-foreground"
                       numberOfLines={1}
                     >
                       {entry.courseCode}
@@ -73,7 +73,7 @@ export function TodaysClassesSection({
                 <View className="shrink-0 items-end gap-0.5 pr-3">
                   {startTime ? (
                     <Text
-                      className="font-geist-medium text-right text-sm text-muted-foreground"
+                      className="font-medium text-right text-sm text-muted-foreground"
                       numberOfLines={1}
                     >
                       {startTime}

@@ -15,9 +15,9 @@ const CELL_STYLE: Record<HabitDayStatus, string> = {
 };
 
 const CELL_TEXT_STYLE: Record<HabitDayStatus, string> = {
-  done: 'text-primary-foreground font-geist-semibold',
+  done: 'text-primary-foreground font-semibold',
   missed: 'text-destructive',
-  due_today: 'text-foreground font-geist-semibold',
+  due_today: 'text-foreground font-semibold',
   not_scheduled: 'text-muted-foreground/70',
   future: 'text-muted-foreground/50',
 };

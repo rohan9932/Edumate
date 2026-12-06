@@ -94,7 +94,7 @@ function TaskForm({ task }: { task: TaskRecord | null }) {
                       )}>
                       <Text
                         className={cn(
-                          'font-geist-medium text-xs',
+                          'font-medium text-xs',
                           selected ? style.textClass : 'text-muted-foreground'
                         )}>
                         {option}

@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { BookOpen, Calendar, CheckSquare, Plus, type LucideIcon } from 'lucide-react-native';
+import { BookOpen, Calendar, ClipboardList, Plus, type LucideIcon } from 'lucide-react-native';
 import * as React from 'react';
 import { BackHandler, Pressable, View } from 'react-native';
 import Animated, {
@@ -17,7 +17,7 @@ import { Icon } from '@/components/ui/icon';
 import { Text } from '@/components/ui/text';
 
 const QUICK_ADD_ITEMS = [
-  { label: 'New Task', icon: CheckSquare, route: '/quick-add/task' },
+  { label: 'New Assignment', icon: ClipboardList, route: '/quick-add/assignment' },
   { label: 'New Topic', icon: BookOpen, route: '/quick-add/topic' },
   { label: 'New Exam', icon: Calendar, route: '/quick-add/exam' },
 ] as const;
@@ -49,7 +49,7 @@ function AnimatedQuickAddItem({ item, index, total, progress, onSelect }: QuickA
         accessibilityLabel={item.label}
         className="flex-row items-center gap-2.5 rounded-full border border-border bg-card px-4 py-2.5 shadow-md shadow-black/20 active:bg-accent">
         <Icon as={item.icon} size={16} className="text-foreground" />
-        <Text className="font-geist-medium text-sm text-foreground">{item.label}</Text>
+        <Text className="font-medium text-sm text-foreground">{item.label}</Text>
       </Pressable>
     </Animated.View>
   );

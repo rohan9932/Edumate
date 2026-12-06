@@ -59,7 +59,7 @@ export function QuickCoursePicker({
     return (
       <Card>
         <CardContent className="gap-3 py-4">
-          <Text className="font-geist-semibold text-sm text-foreground">
+          <Text className="font-semibold text-sm text-foreground">
             Create a course first
           </Text>
           <Text variant="muted" className="text-xs">
@@ -104,7 +104,7 @@ export function QuickCoursePicker({
                 )}>
                 <Text
                   className={cn(
-                    'font-geist-medium text-xs capitalize',
+                    'font-medium text-xs capitalize',
                     courseType === opt ? 'text-primary-foreground' : 'text-muted-foreground'
                   )}>
                   {opt}
@@ -142,7 +142,7 @@ export function QuickCoursePicker({
                 )}>
                 <Text
                   className={cn(
-                    'font-geist-medium text-xs',
+                    'font-medium text-xs',
                     selected ? 'text-primary-foreground' : 'text-foreground'
                   )}>
                   {course.code ? `${course.code} • ${course.name}` : course.name}

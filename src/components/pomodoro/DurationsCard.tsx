@@ -81,7 +81,7 @@ export function DurationsCard({
     <Card className="mt-7">
       <CardContent className="gap-3 py-4">
         <View className="flex-row items-center justify-between">
-          <Text className="font-geist-semibold text-sm tracking-wider text-muted-foreground">
+          <Text className="font-semibold text-sm tracking-wider text-muted-foreground">
             DURATIONS (MIN)
           </Text>
           {disabled ? (

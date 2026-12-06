@@ -20,7 +20,7 @@ export function ScreenShell({
 }: ScreenShellProps) {
   return (
     <SafeAreaView edges={edges} className="flex-1 bg-background">
-      <View className={cn('flex-1 bg-background', padded && 'px-4', className)}>{children}</View>
+      <View className={cn('flex-1 bg-background', padded && 'px-6', className)}>{children}</View>
     </SafeAreaView>
   );
 }
