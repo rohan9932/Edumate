@@ -1,11 +1,7 @@
 import { TextClassContext } from '@/components/ui/text';
 import { cn } from '@/lib/utils';
 import { cva, type VariantProps } from 'class-variance-authority';
-import * as React from 'react';
 import { Platform, Pressable } from 'react-native';
-import Animated, { useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated';
-
-const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
 
 const buttonVariants = cva(
   cn(
@@ -94,33 +90,12 @@ const buttonTextVariants = cva(
 
 type ButtonProps = React.ComponentProps<typeof Pressable> & React.RefAttributes<typeof Pressable> & VariantProps<typeof buttonVariants>;
 
-function Button({ className, variant, size, onPressIn, onPressOut, style, ...props }: ButtonProps) {
-  const [pressed, setPressed] = React.useState(false);
-  const scale = useSharedValue(1);
-
-  React.useEffect(() => {
-    const active = pressed && !props.disabled && variant !== 'link';
-    scale.value = withSpring(active ? 0.97 : 1, { damping: 18, stiffness: 320 });
-  }, [pressed, props.disabled, variant, scale]);
-
-  const animatedStyle = useAnimatedStyle(() => ({
-    transform: [{ scale: scale.value }],
-  }));
-
+function Button({ className, variant, size, ...props }: ButtonProps) {
   return (
     <TextClassContext.Provider value={buttonTextVariants({ variant, size })}>
-      <AnimatedPressable
+      <Pressable
         className={cn(props.disabled && 'opacity-50', buttonVariants({ variant, size }), className)}
         role="button"
-        style={[animatedStyle, style]}
-        onPressIn={(e) => {
-          setPressed(true);
-          onPressIn?.(e);
-        }}
-        onPressOut={(e) => {
-          setPressed(false);
-          onPressOut?.(e);
-        }}
         {...props}
       />
     </TextClassContext.Provider>

@@ -23,7 +23,7 @@ export function BackupScreen() {
       <ScrollView contentContainerStyle={{ paddingTop: 16, paddingBottom: 32 }}>
         <View className="gap-7">
           <View className="gap-3">
-            <Text className="font-geist-semibold text-sm tracking-wider text-muted-foreground">MANUAL BACKUP</Text>
+            <Text className="font-semibold text-sm tracking-wider text-muted-foreground">MANUAL BACKUP</Text>
             <Text className="text-sm">Recommended for moving your data to another phone.</Text>
             <Text variant="muted" className="text-xs">Last manual export: {backup.lastExportAt ? new Date(backup.lastExportAt).toLocaleDateString() : 'Never'}</Text>
             <View className="gap-2">
@@ -34,7 +34,7 @@ export function BackupScreen() {
             {backup.notice ? <Text className="text-sm" accessibilityRole="alert">{backup.notice}</Text> : null}
           </View>
           <View className="gap-3">
-            <Text className="font-geist-semibold text-sm tracking-wider text-muted-foreground">ANDROID AUTO BACKUP</Text>
+            <Text className="font-semibold text-sm tracking-wider text-muted-foreground">ANDROID AUTO BACKUP</Text>
             <Card><CardContent className="gap-2 py-4"><Text className="text-sm">Managed by Android when device backup is enabled, typically while idle and on Wi-Fi. Android stores up to 25 MB.</Text><Text variant="muted" className="text-xs">Check Phone Settings → Google → Backup.</Text></CardContent></Card>
           </View>
         </View>

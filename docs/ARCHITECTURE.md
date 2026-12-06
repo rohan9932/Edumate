@@ -55,6 +55,7 @@ Only the packages in Section 1 are pre-approved. **Every other package requires 
 | `@expo-google-fonts/geist` | Geist font family (bundle weights `400`, `500`, `600`, `700` only) | Rohan | `FND-01` |
 | `jest`, `jest-expo`, `@types/jest`, `eslint`, `eslint-config-expo` | Unit tests, ESLint, and architectural guard checks | Rohan | `FND-01` |
 | `expo-sharing`, `expo-document-picker` | Manual backup export/import | Master Prompt | `BKP-01` |
+| `expo-audio` | Foreground Pomodoro completion chime fallback | Rohan | `fixes` |
 
 ---
 

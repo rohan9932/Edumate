@@ -1,7 +1,14 @@
 import { useLiveQuery } from 'drizzle-orm/expo-sqlite';
 import * as React from 'react';
 
-import { createExam, createTopic, type ExamInput, type TopicInput } from '@/db/repositories/courseItems';
+import {
+  createAssignment,
+  createExam,
+  createTopic,
+  type AssignmentInput,
+  type ExamInput,
+  type TopicInput,
+} from '@/db/repositories/courseItems';
 import {
   activeSemesterQuery,
   coursesBySemesterQuery,
@@ -40,6 +47,12 @@ export function useQuickAdd() {
     requestReconcile();
   }, []);
 
+  const saveAssignment = React.useCallback((courseId: number, input: AssignmentInput) => {
+    createAssignment(courseId, input);
+    void triggerLightHaptic();
+    requestReconcile();
+  }, []);
+
   const createCourseForQuickAdd = React.useCallback(
     (
       courseInput: Omit<CreateCourseInput, 'semesterId'>,
@@ -67,6 +80,7 @@ export function useQuickAdd() {
     saveTask,
     saveTopic,
     saveExam,
+    saveAssignment,
     createCourseForQuickAdd,
   };
 }

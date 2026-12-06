@@ -41,14 +41,14 @@ export function RoutineGrid({
           <View
             style={{ height: HEADER_HEIGHT }}
             className="items-center justify-center border-b border-border">
-            <Text className="font-geist-medium text-[11px] text-muted-foreground">Day</Text>
+            <Text className="font-medium text-[11px] text-muted-foreground">Day</Text>
           </View>
           {activeDays.map((day) => (
             <View
               key={day}
               style={{ height: ROW_HEIGHT }}
               className="items-center justify-center border-b border-border last:border-b-0">
-              <Text className="font-geist-semibold text-xs text-foreground">
+              <Text className="font-semibold text-xs text-foreground">
                 {DAY_NAMES_SHORT[day]}
               </Text>
             </View>
@@ -67,7 +67,7 @@ export function RoutineGrid({
                   key={slot.index}
                   style={{ width: SLOT_WIDTH }}
                   className="items-center justify-center border-r border-border last:border-r-0">
-                  <Text className="font-geist-semibold text-xs text-foreground">
+                  <Text className="font-semibold text-xs text-foreground">
                     {formatClockTime12(slot.startTime)}
                   </Text>
                   <Text className="text-[10px] text-muted-foreground">{formatClockTime12(slot.endTime)}</Text>
@@ -131,7 +131,7 @@ export function RoutineGrid({
                           !readOnly && 'active:opacity-80'
                         )}>
                         <Text
-                          className="font-geist-semibold text-[11px] text-foreground"
+                          className="font-semibold text-[11px] text-foreground"
                           numberOfLines={1}>
                           {primaryLabel}
                         </Text>

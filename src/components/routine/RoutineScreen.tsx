@@ -80,7 +80,7 @@ export function RoutineScreen() {
           contentContainerStyle={{ paddingBottom: 32 }}>
           <Card className="mt-2">
             <CardContent className="gap-3 py-4">
-              <Text className="font-geist-semibold text-[17px] text-foreground">
+              <Text className="font-semibold text-[17px] text-foreground">
                 Set up your weekly routine
               </Text>
               <Text variant="muted" className="text-xs">
@@ -118,9 +118,10 @@ export function RoutineScreen() {
             <View className="mt-4 flex-row justify-end">
               <Button
                 size="sm"
+                className="shrink-0 px-3"
                 onPress={() => setEntryModal({ open: true, entry: null })}>
                 <Icon as={Plus} size={14} className="text-primary-foreground" />
-                <Text className="text-xs">Add Class</Text>
+                <Text numberOfLines={1} className="shrink-0 text-xs">Add Class</Text>
               </Button>
             </View>
           </ScrollView>

@@ -104,7 +104,7 @@ export function HabitDetailScreen() {
         <Card className="mt-2 mb-3">
           <CardContent className="gap-2 py-4">
             <View className="flex-row flex-wrap items-center justify-between gap-2">
-              <Text className="font-geist-semibold flex-1 text-xl text-foreground">
+              <Text className="font-semibold flex-1 text-xl text-foreground">
                 {habit.name}
               </Text>
               <Badge variant="secondary" className="gap-1">
@@ -149,7 +149,7 @@ export function HabitDetailScreen() {
           <Text
             className={cn(
               'text-sm',
-              isDueToday ? 'font-geist-medium text-foreground' : 'text-muted-foreground'
+              isDueToday ? 'font-medium text-foreground' : 'text-muted-foreground'
             )}>
             {isDueToday
               ? isDoneToday

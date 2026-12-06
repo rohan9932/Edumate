@@ -51,7 +51,7 @@ export function RoutineEntrySelectors({
                   )}>
                   <Text
                     className={cn(
-                      'font-geist-medium text-xs',
+                      'font-medium text-xs',
                       selected ? 'text-primary-foreground' : 'text-foreground'
                     )}>
                     {course.code ?? course.name}
@@ -78,7 +78,7 @@ export function RoutineEntrySelectors({
                 )}>
                 <Text
                   className={cn(
-                    'font-geist-medium text-xs',
+                    'font-medium text-xs',
                     selected ? 'text-primary-foreground' : 'text-muted-foreground'
                   )}>
                   {DAY_NAMES_SHORT[day]}
@@ -105,7 +105,7 @@ export function RoutineEntrySelectors({
                   )}>
                   <Text
                     className={cn(
-                      'font-geist-medium text-xs',
+                      'font-medium text-xs',
                       selected ? 'text-primary-foreground' : 'text-muted-foreground'
                     )}>
                     {formatClockTime12(slot.startTime)}
@@ -181,7 +181,7 @@ export function QuickCoursePrompt({
             )}>
             <Text
               className={cn(
-                'font-geist-medium text-xs capitalize',
+                'font-medium text-xs capitalize',
                 type === opt ? 'text-primary-foreground' : 'text-muted-foreground'
               )}>
               {opt}
@@ -223,7 +223,7 @@ export function StackedEntriesModal({
               onSelectEntry(entry);
             }}
             className="rounded-xl border border-border bg-background px-3.5 py-3 active:bg-accent">
-            <Text className="font-geist-semibold text-sm text-foreground">
+            <Text className="font-semibold text-sm text-foreground">
               {entry.courseCode ? `${entry.courseCode} • ${entry.courseName}` : entry.courseName}
             </Text>
             <Text variant="muted" className="text-xs">

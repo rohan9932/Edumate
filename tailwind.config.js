@@ -52,13 +52,6 @@ module.exports = {
       borderWidth: {
         hairline: hairlineWidth(),
       },
-      fontFamily: {
-        sans: ['Geist_400Regular'],
-        'geist-regular': ['Geist_400Regular'],
-        'geist-medium': ['Geist_500Medium'],
-        'geist-semibold': ['Geist_600SemiBold'],
-        'geist-bold': ['Geist_700Bold'],
-      },
     },
   },
   plugins: [require('tailwindcss-animate')],

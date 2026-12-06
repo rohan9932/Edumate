@@ -33,7 +33,7 @@ export default function TabsLayout() {
 
   return (
     <SafeAreaView edges={['top']} className="flex-1 bg-background">
-      <TopBar variant="main" title="Edumate" className="px-4" />
+      <TopBar variant="main" title="Edumate" className="px-6" />
       <TopTabs
         key={dbRevision}
         tabBarPosition="bottom"

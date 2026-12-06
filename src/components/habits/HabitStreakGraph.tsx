@@ -86,13 +86,13 @@ export const HabitStreakGraph = React.memo(function HabitStreakGraph({
     <View className="mb-3 gap-2 border-b border-border pb-3 pt-1">
       <View className="flex-row items-center justify-between">
         <View>
-          <Text className="font-geist-semibold text-sm text-foreground">{title}</Text>
+          <Text className="font-semibold text-sm text-foreground">{title}</Text>
           <Text variant="muted" className="text-[11px]">
             {subtitle}
           </Text>
         </View>
         <View className="items-end">
-          <Text className="font-geist-semibold text-sm text-foreground">{avgPct}% avg</Text>
+          <Text className="font-semibold text-sm text-foreground">{avgPct}% avg</Text>
           <Text variant="muted" className="text-[11px]">
             Today {trend.todayDone}/{trend.todayDue}
           </Text>

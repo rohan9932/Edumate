@@ -9,7 +9,7 @@ Use its components, spacing, border radius, typography, and variants unmodified.
 
 1. **CLI-managed UI primitives:** Add library components with `npx @react-native-reusables/cli@latest add <name>`. Never hand-rewrite a component the library provides.
 2. **Phone sizes:** Keep default phone sizes (`Button` default `h-10`, small `h-9`, icon `h-10 w-10`; body text `text-sm`). No oversized controls.
-3. **Typography:** Font family **Geist**, bundling **only** weights `400`, `500`, `600`, and `700` (with `700` bold used for `TopBar` titles and highlighted `BottomNav` labels).
+3. **Typography:** Use the device's **default system font** (`Roboto` / user-configured font on Android, `San Francisco` on iOS) with standard weights `400` (`font-normal`), `500` (`font-medium`), `600` (`font-semibold`), and `700` (`font-bold` used for `TopBar` titles and highlighted `BottomNav` labels).
    Section headings should be noticeable without dominating the screen: use semibold 17 px for main content headings, 14 px for uppercase section labels, and 12 px for nested compact labels. Keep ordinary field labels and item text at their existing sizes.
 4. **Icons:** `lucide-react-native` only.
 5. **Monochrome discipline:** Monochrome everywhere. Colour is allowed **only** in:
@@ -25,7 +25,7 @@ Use its components, spacing, border radius, typography, and variants unmodified.
    - **Tactile Press (`Button`, `FloatingAddButton`):** Subtle press-in scale (`0.97` / `0.94`) with spring release.
    - **Progress (`Progress`, `StatRing`):** Smooth spring bar and animated `strokeDashoffset` ring transitions.
    - **Modal Pop (`FormDialog`) & Skeleton (`PageSkeleton`):** Spring scale/fade entrance and clipped Reanimated shimmer.
-   - **Tab Switch (`BottomNav`):** Active tab icon scale (`1.06`) paired with bold Geist `700`.
+   - **Tab Switch (`BottomNav`):** Active tab icon scale (`1.06`) paired with bold `700`.
 9. **5 UI Layout & Depth Rules:**
    - **Concentric Border Radius:** Nested corners follow `inner = max(0, outer - padding)` (`concentricRadius()` in `src/lib/theme.ts`).
    - **4-Point Spacing:** Use 4 px multiples (`4, 8, 12, 16, 20, 24, 32`) for gaps, padding, and margins.
@@ -121,8 +121,8 @@ Installed via `@react-native-reusables/cli`:
 
 ### 3.2 Layout Components (`src/components/layout/`, Chunk `FND-02`)
 - `ScreenShell`: Safe-area wrapper with consistent horizontal padding and background token.
-- `TopBar`: Main screen variant (fixed above `TopTabs` pager; bold Geist `700` `"Edumate"` app title + Notifications icon + Settings icon) and Secondary screen variant (left `ChevronLeft` ghost icon button + bold Geist `700` screen title).
-- `BottomNav`: Custom 5-item bottom bar that highlights optimistically during `TopTabs` swipes using bold Geist `700` on the active tab, and highlights only the target tab when tapped directly (skipping intermediate tabs).
+- `TopBar`: Main screen variant (fixed above `TopTabs` pager; bold `700` `"Edumate"` app title + Notifications icon + Settings icon) and Secondary screen variant (left `ChevronLeft` ghost icon button + bold `700` screen title).
+- `BottomNav`: Custom 5-item bottom bar that highlights optimistically during `TopTabs` swipes using bold `700` on the active tab, and highlights only the target tab when tapped directly (skipping intermediate tabs).
 
 ### 3.3 Custom Shared Components (`src/components/common/`, Chunk `FND-04` & `RTN-01`)
 Built strictly from the CSS/theme tokens above:

@@ -73,7 +73,7 @@ export function FormDialog({ open, onClose, title, children, className }: FormDi
               )}>
               {title ? (
                 <View className="shrink-0 flex-row items-center justify-between border-b border-border px-4 py-3">
-                  <Text className="font-geist-semibold text-base text-foreground">{title}</Text>
+                  <Text className="font-semibold text-base text-foreground">{title}</Text>
                   <Button
                     variant="ghost"
                     size="icon"

@@ -43,7 +43,7 @@ function TabVisualContent({ icon: TabIcon, label, active, tokens }: TabVisualCon
         <TabIcon size={20} strokeWidth={active ? 2.4 : 1.6} color={color} />
       </View>
       <Text
-        style={{ fontFamily: active ? 'Geist_700Bold' : 'Geist_400Regular', color }}
+        style={{ fontWeight: active ? '700' : '400', color }}
         className="mt-1 text-[11px] leading-[14px]"
         numberOfLines={1}>
         {label}

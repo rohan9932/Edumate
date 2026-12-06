@@ -34,7 +34,7 @@ export function TasksScreen() {
       if (item.kind === 'header') {
         return (
           <View className="flex-row items-center justify-between bg-background pb-1 pt-7">
-            <Text className="font-geist-semibold text-sm tracking-wider text-muted-foreground">
+            <Text className="font-semibold text-sm tracking-wider text-muted-foreground">
               {item.label}
             </Text>
             {item.group === 'completed' ? (
@@ -45,7 +45,7 @@ export function TasksScreen() {
                 accessibilityLabel="Delete all completed tasks"
                 onPress={() => setDeleteCompletedOpen(true)}>
                 <Icon as={Trash2} size={14} className="text-destructive" />
-                <Text className="font-geist-medium text-xs text-destructive">Delete all</Text>
+                <Text className="font-medium text-xs text-destructive">Delete all</Text>
               </Button>
             ) : null}
           </View>

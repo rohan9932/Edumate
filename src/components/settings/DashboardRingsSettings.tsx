@@ -64,7 +64,7 @@ export function DashboardRingsSettings({
                   <Text
                     className={cn(
                       'text-xs',
-                      isSelected ? 'font-geist-semibold text-foreground' : 'text-foreground'
+                      isSelected ? 'font-semibold text-foreground' : 'text-foreground'
                     )}
                     numberOfLines={1}>
                     {option.label}

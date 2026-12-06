@@ -58,7 +58,7 @@ export const TaskRow = React.memo(function TaskRow({
           ) : null}
         </View>
         <Badge variant="outline" className={priorityStyle.badgeClass}>
-          <Text className={cn('font-geist-medium text-xs', priorityStyle.textClass)}>
+          <Text className={cn('font-medium text-xs', priorityStyle.textClass)}>
             {task.priority}
           </Text>
         </Badge>

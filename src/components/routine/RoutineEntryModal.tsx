@@ -145,7 +145,7 @@ function RoutineEntryFormBody({
                   )}>
                   <Text
                     className={cn(
-                      'font-geist-medium text-xs',
+                      'font-medium text-xs',
                       selected ? 'text-primary-foreground' : 'text-muted-foreground'
                     )}>
                     {span}

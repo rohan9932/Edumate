@@ -60,7 +60,7 @@ export function TopBar(props: TopBarProps) {
           'h-14 flex-row items-center justify-between border-b border-border bg-background',
           props.className
         )}>
-        <Text className="font-geist-bold text-lg text-foreground" numberOfLines={1}>
+        <Text className="font-bold text-lg text-foreground" numberOfLines={1}>
           {props.title}
         </Text>
         <View className="flex-row items-center gap-1">
@@ -100,7 +100,7 @@ export function TopBar(props: TopBarProps) {
           onPress={() => handleSecondaryBack(props.onBack)}>
           <Icon as={ChevronLeft} size={22} strokeWidth={1.75} className="text-foreground" />
         </Button>
-        <Text className="flex-1 font-geist-bold text-lg text-foreground" numberOfLines={1}>
+        <Text className="flex-1 font-bold text-lg text-foreground" numberOfLines={1}>
           {props.title}
         </Text>
       </View>

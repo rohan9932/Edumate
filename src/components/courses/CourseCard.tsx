@@ -43,7 +43,7 @@ export const CourseCard = React.memo(function CourseCard({
       <View className="flex-row items-start justify-between gap-2">
         <View className="flex-1 gap-1">
           <View className="flex-row flex-wrap items-center gap-2">
-            <Text className="font-geist-semibold flex-shrink text-sm text-foreground" numberOfLines={2}>
+            <Text className="font-semibold flex-shrink text-sm text-foreground" numberOfLines={2}>
               {titleText}
             </Text>
             <Badge

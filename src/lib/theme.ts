@@ -1,3 +1,5 @@
+import { Platform } from 'react-native';
+
 export type ThemePreference = 'light' | 'dark' | 'system';
 export type ResolvedTheme = 'light' | 'dark';
 export type TaskPriority = 'P1' | 'P2' | 'P3' | 'P4';
@@ -134,11 +136,13 @@ export const INPUT_PLACEHOLDER_COLORS: Record<ResolvedTheme, string> = {
   dark: 'hsl(0, 0%, 82%)',
 };
 
-const GEIST_NAV_FONTS = {
-  regular: { fontFamily: 'Geist_400Regular', fontWeight: '400' as const },
-  medium: { fontFamily: 'Geist_500Medium', fontWeight: '500' as const },
-  bold: { fontFamily: 'Geist_700Bold', fontWeight: '700' as const },
-  heavy: { fontFamily: 'Geist_700Bold', fontWeight: '700' as const },
+const SYSTEM_FONT_FAMILY = Platform.select({ ios: 'System', default: 'sans-serif' }) ?? 'sans-serif';
+
+const SYSTEM_NAV_FONTS = {
+  regular: { fontFamily: SYSTEM_FONT_FAMILY, fontWeight: '400' as const },
+  medium: { fontFamily: SYSTEM_FONT_FAMILY, fontWeight: '500' as const },
+  bold: { fontFamily: SYSTEM_FONT_FAMILY, fontWeight: '700' as const },
+  heavy: { fontFamily: SYSTEM_FONT_FAMILY, fontWeight: '700' as const },
 };
 
 /** React Navigation theme objects backed by Edumate monochrome tokens. */
@@ -153,7 +157,7 @@ export const NAV_THEME = {
       primary: THEME_TOKENS.light.primary,
       text: THEME_TOKENS.light.foreground,
     },
-    fonts: GEIST_NAV_FONTS,
+    fonts: SYSTEM_NAV_FONTS,
   },
   dark: {
     dark: true,
@@ -165,6 +169,6 @@ export const NAV_THEME = {
       primary: THEME_TOKENS.dark.primary,
       text: THEME_TOKENS.dark.foreground,
     },
-    fonts: GEIST_NAV_FONTS,
+    fonts: SYSTEM_NAV_FONTS,
   },
 };

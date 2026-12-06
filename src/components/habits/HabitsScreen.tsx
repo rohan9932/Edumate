@@ -61,7 +61,7 @@ export function HabitsScreen() {
     <ScreenShell edges={[]} className="relative">
       {items.length > 0 ? (
         <View className="pt-3 pb-2">
-          <Text className="font-geist-semibold text-[17px] text-foreground">Habits</Text>
+          <Text className="font-semibold text-[17px] text-foreground">Habits</Text>
         </View>
       ) : null}
 

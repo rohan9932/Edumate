@@ -23,6 +23,7 @@ import {
   type PomodoroSnapshot,
 } from '@/lib/pomodoro';
 import { triggerLightHaptic, triggerTimerEndVibration } from '@/services/haptics';
+import { playPomodoroCompletionSound, stopPomodoroCompletionSound } from '@/services/pomodoroSound';
 import {
   cancelLocalNotification,
   ensureNotificationPermission,
@@ -105,12 +106,15 @@ export function usePomodoro() {
       void cancelActivePomodoroAlert();
       if (expiredRecently) {
         triggerTimerEndVibration();
-        void triggerImmediateNotification({
-          title: endedPhase === 'focus' ? 'Focus Complete' : 'Break Complete',
-          body: 'Tap to start next phase.',
-          channelId: 'pomodoro',
-          data: { type: 'pomodoro' },
-        });
+        void playPomodoroCompletionSound();
+        void registerNotificationChannels().then(() =>
+          triggerImmediateNotification({
+            title: endedPhase === 'focus' ? 'Focus Complete' : 'Break Complete',
+            body: 'Tap to start next phase.',
+            channelId: 'pomodoro',
+            data: { type: 'pomodoro' },
+          })
+        );
       }
     }
   }, [snapshot.status, snapshot.phaseEndAt, snapshot.phase, nowMs]);
@@ -128,6 +132,7 @@ export function usePomodoro() {
     });
     setNowMs(currentNow);
     void triggerLightHaptic();
+    void stopPomodoroCompletionSound();
     await cancelActivePomodoroAlert();
     await schedulePhaseEndAlert(snapshot.phase, phaseEndAt);
   }, [snapshot, totalPhaseMs]);
@@ -154,6 +159,7 @@ export function usePomodoro() {
     });
     setNowMs(Date.now());
     void triggerLightHaptic();
+    void stopPomodoroCompletionSound();
     await cancelActivePomodoroAlert();
   }, []);
 
@@ -167,6 +173,7 @@ export function usePomodoro() {
     });
     setNowMs(Date.now());
     void triggerLightHaptic();
+    void stopPomodoroCompletionSound();
     await cancelActivePomodoroAlert();
   }, []);
 
@@ -189,6 +196,7 @@ export function usePomodoro() {
     });
     setNowMs(currentNow);
     void triggerLightHaptic();
+    void stopPomodoroCompletionSound();
     await cancelActivePomodoroAlert();
     await schedulePhaseEndAlert(next.phase, phaseEndAt);
   }, [snapshot]);
@@ -204,6 +212,7 @@ export function usePomodoro() {
       });
       setNowMs(Date.now());
       void triggerLightHaptic();
+      void stopPomodoroCompletionSound();
       await cancelActivePomodoroAlert();
     },
     [snapshot.status]

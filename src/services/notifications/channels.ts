@@ -12,7 +12,7 @@ export type NotificationChannelId =
   | 'habits'
   | 'daily_summary';
 
-const POMODORO_ANDROID_CHANNEL = 'pomodoro_alert_v3';
+const POMODORO_ANDROID_CHANNEL = 'pomodoro_alert_v4';
 const POMODORO_SOUND = 'pomodoro.wav';
 
 /** Maps the logical Pomodoro channel to a new Android channel with its bundled sound. */
