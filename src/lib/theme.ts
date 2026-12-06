@@ -31,24 +31,24 @@ export interface ThemeTokens {
 /** Mirrored from docs/DESIGN_SYSTEM.md CSS tokens for non-NativeWind consumers (SVG, Navigation). */
 export const THEME_TOKENS: Record<ResolvedTheme, ThemeTokens> = {
   light: {
-    background: 'hsl(0, 0%, 100%)',
-    foreground: 'hsl(0, 0%, 3.9%)',
+    background: 'hsl(0, 0%, 98%)',
+    foreground: 'hsl(240, 10%, 3.9%)',
     card: 'hsl(0, 0%, 100%)',
-    cardForeground: 'hsl(0, 0%, 3.9%)',
+    cardForeground: 'hsl(240, 10%, 3.9%)',
     popover: 'hsl(0, 0%, 100%)',
-    popoverForeground: 'hsl(0, 0%, 3.9%)',
-    primary: 'hsl(0, 0%, 9%)',
+    popoverForeground: 'hsl(240, 10%, 3.9%)',
+    primary: 'hsl(240, 5.9%, 10%)',
     primaryForeground: 'hsl(0, 0%, 98%)',
-    secondary: 'hsl(0, 0%, 96.1%)',
-    secondaryForeground: 'hsl(0, 0%, 9%)',
-    muted: 'hsl(0, 0%, 96.1%)',
-    mutedForeground: 'hsl(0, 0%, 45.1%)',
-    accent: 'hsl(0, 0%, 96.1%)',
-    accentForeground: 'hsl(0, 0%, 9%)',
+    secondary: 'hsl(240, 4.8%, 95.9%)',
+    secondaryForeground: 'hsl(240, 5.9%, 10%)',
+    muted: 'hsl(240, 4.8%, 95.9%)',
+    mutedForeground: 'hsl(240, 3.8%, 46.1%)',
+    accent: 'hsl(240, 4.8%, 95.9%)',
+    accentForeground: 'hsl(240, 5.9%, 10%)',
     destructive: 'hsl(0, 84.2%, 60.2%)',
-    border: 'hsl(0, 0%, 89.8%)',
-    input: 'hsl(0, 0%, 89.8%)',
-    ring: 'hsl(0, 0%, 63%)',
+    border: 'hsl(240, 5.9%, 90%)',
+    input: 'hsl(240, 5.9%, 90%)',
+    ring: 'hsl(240, 5%, 64.9%)',
     chart1: 'hsl(12, 76%, 61%)',
     chart2: 'hsl(173, 58%, 39%)',
     chart3: 'hsl(197, 37%, 24%)',
@@ -56,24 +56,24 @@ export const THEME_TOKENS: Record<ResolvedTheme, ThemeTokens> = {
     chart5: 'hsl(27, 87%, 67%)',
   },
   dark: {
-    background: 'hsl(0, 0%, 3.9%)',
+    background: 'hsl(240, 10%, 3.9%)',
     foreground: 'hsl(0, 0%, 98%)',
-    card: 'hsl(0, 0%, 3.9%)',
+    card: 'hsl(240, 5.9%, 10%)',
     cardForeground: 'hsl(0, 0%, 98%)',
-    popover: 'hsl(0, 0%, 3.9%)',
+    popover: 'hsl(240, 3.7%, 15.9%)',
     popoverForeground: 'hsl(0, 0%, 98%)',
     primary: 'hsl(0, 0%, 98%)',
-    primaryForeground: 'hsl(0, 0%, 9%)',
-    secondary: 'hsl(0, 0%, 14.9%)',
+    primaryForeground: 'hsl(240, 5.9%, 10%)',
+    secondary: 'hsl(240, 5.9%, 10%)',
     secondaryForeground: 'hsl(0, 0%, 98%)',
-    muted: 'hsl(0, 0%, 14.9%)',
-    mutedForeground: 'hsl(0, 0%, 63.9%)',
-    accent: 'hsl(0, 0%, 14.9%)',
+    muted: 'hsl(240, 3.7%, 15.9%)',
+    mutedForeground: 'hsl(240, 5%, 64.9%)',
+    accent: 'hsl(240, 3.7%, 15.9%)',
     accentForeground: 'hsl(0, 0%, 98%)',
     destructive: 'hsl(0, 70.9%, 59.4%)',
-    border: 'hsl(0, 0%, 14.9%)',
-    input: 'hsl(0, 0%, 14.9%)',
-    ring: 'hsl(300, 0%, 45%)',
+    border: 'hsl(240, 5.3%, 26.1%)',
+    input: 'hsl(240, 5.3%, 26.1%)',
+    ring: 'hsl(240, 5%, 64.9%)',
     chart1: 'hsl(220, 70%, 50%)',
     chart2: 'hsl(160, 60%, 45%)',
     chart3: 'hsl(30, 80%, 55%)',
@@ -105,7 +105,7 @@ export const PRIORITY_COLORS: Record<
   P4: {
     textClass: 'text-muted-foreground',
     badgeClass: 'border-border bg-muted',
-    dotColor: { light: 'hsl(0, 0%, 45.1%)', dark: 'hsl(0, 0%, 63.9%)' },
+    dotColor: { light: 'hsl(240, 3.8%, 46.1%)', dark: 'hsl(240, 5%, 64.9%)' },
   },
 };
 
@@ -117,6 +117,11 @@ export function resolveThemeMode(
     return preference;
   }
   return systemScheme === 'dark' ? 'dark' : 'light';
+}
+
+/** Concentric border radius rule: inner = max(0, outer - padding). */
+export function concentricRadius(outerRadius: number, padding: number): number {
+  return Math.max(0, outerRadius - padding);
 }
 
 export function getThemeTokens(theme: ResolvedTheme): ThemeTokens {

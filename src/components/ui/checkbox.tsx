@@ -2,7 +2,9 @@ import { Icon } from '@/components/ui/icon';
 import { cn } from '@/lib/utils';
 import * as CheckboxPrimitive from '@rn-primitives/checkbox';
 import { Check } from 'lucide-react-native';
+import * as React from 'react';
 import { Platform } from 'react-native';
+import Animated, { useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated';
 
 const DEFAULT_HIT_SLOP = 24;
 
@@ -17,6 +19,18 @@ function Checkbox({
     indicatorClassName?: string;
     iconClassName?: string;
   }) {
+  const iconScale = useSharedValue(props.checked ? 1 : 0.6);
+
+  React.useEffect(() => {
+    iconScale.value = props.checked
+      ? withSpring(1, { damping: 14, stiffness: 300 })
+      : 0.6;
+  }, [props.checked, iconScale]);
+
+  const iconStyle = useAnimatedStyle(() => ({
+    transform: [{ scale: iconScale.value }],
+  }));
+
   return (
     <CheckboxPrimitive.Root
       className={cn(
@@ -33,12 +47,14 @@ function Checkbox({
       {...props}>
       <CheckboxPrimitive.Indicator
         className={cn('bg-primary h-full w-full items-center justify-center', indicatorClassName)}>
-        <Icon
-          as={Check}
-          size={12}
-          strokeWidth={Platform.OS === 'web' ? 2.5 : 3.5}
-          className={cn('text-primary-foreground', iconClassName)}
-        />
+        <Animated.View style={iconStyle}>
+          <Icon
+            as={Check}
+            size={12}
+            strokeWidth={Platform.OS === 'web' ? 2.5 : 3.5}
+            className={cn('text-primary-foreground', iconClassName)}
+          />
+        </Animated.View>
       </CheckboxPrimitive.Indicator>
     </CheckboxPrimitive.Root>
   );

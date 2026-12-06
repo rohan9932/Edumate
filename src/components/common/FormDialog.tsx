@@ -1,6 +1,7 @@
 import { X } from 'lucide-react-native';
 import * as React from 'react';
 import { KeyboardAvoidingView, Modal, Pressable, ScrollView, View } from 'react-native';
+import Animated, { useAnimatedStyle, useSharedValue, withSpring, withTiming } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/ui/button';
@@ -25,11 +26,24 @@ interface FormDialogProps {
 export function FormDialog({ open, onClose, title, children, className }: FormDialogProps) {
   const insets = useSafeAreaInsets();
   const { lockSwipe } = useSwipeLock();
+  const popScale = useSharedValue(0.94);
+  const popOpacity = useSharedValue(0);
 
   React.useEffect(() => {
-    if (!open) return;
+    if (!open) {
+      popScale.value = 0.94;
+      popOpacity.value = 0;
+      return;
+    }
+    popScale.value = withSpring(1, { damping: 18, stiffness: 280 });
+    popOpacity.value = withTiming(1, { duration: 150 });
     return lockSwipe();
-  }, [open, lockSwipe]);
+  }, [open, lockSwipe, popScale, popOpacity]);
+
+  const cardAnimatedStyle = useAnimatedStyle(() => ({
+    transform: [{ scale: popScale.value }],
+    opacity: popOpacity.value,
+  }));
 
   return (
     <Modal
@@ -51,9 +65,10 @@ export function FormDialog({ open, onClose, title, children, className }: FormDi
               onPress={onClose}
               className="absolute inset-0"
             />
-            <View
+            <Animated.View
+              style={cardAnimatedStyle}
               className={cn(
-                'w-full max-w-md shrink overflow-hidden rounded-2xl border border-border bg-card shadow-xl',
+                'w-full max-w-md shrink overflow-hidden rounded-2xl border border-border bg-popover shadow-xl shadow-black/25',
                 className
               )}>
               {title ? (
@@ -77,7 +92,7 @@ export function FormDialog({ open, onClose, title, children, className }: FormDi
                 contentContainerClassName="p-4">
                 {children}
               </ScrollView>
-            </View>
+            </Animated.View>
           </View>
         </KeyboardAvoidingView>
       </View>
