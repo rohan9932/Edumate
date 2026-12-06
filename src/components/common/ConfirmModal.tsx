@@ -38,7 +38,7 @@ export function ConfirmModal({
     <Modal
       visible={open}
       transparent
-      animationType="fade"
+      animationType="none"
       statusBarTranslucent
       onRequestClose={onCancel}
     >

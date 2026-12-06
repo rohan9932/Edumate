@@ -30,12 +30,18 @@ export interface HabitDetailView {
   progressTrend: HabitCompletionTrend;
 }
 
+const detailCache = new Map<number, HabitDetailView>();
+
 /** Provides live detail data, 30-day rolling progress trend, and mutations for one habit. */
 export function useHabitDetail(habitId: number) {
-  const { data: habitRows } = useLiveQuery(allHabitsQuery());
-  const { data: scheduleRows } = useLiveQuery(allHabitSchedulesQuery());
-  const { data: logRows } = useLiveQuery(allHabitLogsQuery());
+  const { data: habitRows, updatedAt: habitsUpdatedAt } = useLiveQuery(allHabitsQuery());
+  const { data: scheduleRows, updatedAt: schedulesUpdatedAt } = useLiveQuery(allHabitSchedulesQuery());
+  const { data: logRows, updatedAt: logsUpdatedAt } = useLiveQuery(allHabitLogsQuery());
   const [todayDateStr, setTodayDateStr] = React.useState(() => getTodayDateString());
+  const isLoading =
+    habitsUpdatedAt === undefined ||
+    schedulesUpdatedAt === undefined ||
+    logsUpdatedAt === undefined;
 
   React.useEffect(() => {
     const sub = AppState.addEventListener('change', (state) => {
@@ -70,7 +76,7 @@ export function useHabitDetail(habitId: number) {
     const heatmap = buildCurrentMonthHeatmap(schedules, doneDates, todayDateStr);
     const progressTrend = buildHabitProgressTrend(schedules, doneDates, todayDateStr, 30, 7);
 
-    return {
+    const computed: HabitDetailView = {
       item: {
         habit,
         currentFrequencyDays,
@@ -82,7 +88,11 @@ export function useHabitDetail(habitId: number) {
       },
       progressTrend,
     };
+    detailCache.set(habitId, computed);
+    return computed;
   }, [habitId, habitRows, scheduleRows, logRows, todayDateStr]);
+
+  const resolvedDetail = detail ?? (isLoading ? (detailCache.get(habitId) ?? null) : null);
 
   const editHabit = React.useCallback(
     (input: UpdateHabitInput) => {
@@ -105,5 +115,5 @@ export function useHabitDetail(habitId: number) {
     requestReconcile();
   }, [habitId]);
 
-  return { detail, editHabit, toggleToday, removeHabit };
+  return { detail: resolvedDetail, isLoading, editHabit, toggleToday, removeHabit };
 }

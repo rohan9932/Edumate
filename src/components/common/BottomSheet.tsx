@@ -53,7 +53,7 @@ export function BottomSheet({
     <Modal
       visible={open}
       transparent
-      animationType="slide"
+      animationType="none"
       statusBarTranslucent
       onRequestClose={onClose}>
       <KeyboardAvoidingView
