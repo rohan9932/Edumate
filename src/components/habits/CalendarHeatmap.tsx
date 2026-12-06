@@ -1,8 +1,9 @@
 import * as React from 'react';
-import { ScrollView, View } from 'react-native';
+import { Pressable, ScrollView, View } from 'react-native';
 
 import { Text } from '@/components/ui/text';
 import { useSwipeLock } from '@/hooks/useSwipeLock';
+import { getTodayDateString } from '@/lib/dates';
 import type { HabitDayStatus, MonthHeatmapData } from '@/lib/habits';
 import { cn } from '@/lib/utils';
 
@@ -34,13 +35,18 @@ const BAR_STYLE: Record<HabitDayStatus, string> = {
 export function CalendarHeatmap({
   heatmap,
   variant = 'dates',
+  canToggleToday = false,
+  onToggleToday,
 }: {
   heatmap: MonthHeatmapData;
   variant?: 'bars' | 'dates';
+  canToggleToday?: boolean;
+  onToggleToday?: () => void;
 }) {
   const { lockSwipe } = useSwipeLock();
   const unlockRef = React.useRef<(() => void) | null>(null);
   const [barWidth, setBarWidth] = React.useState(0);
+  const todayDate = getTodayDateString();
 
   const dayCount = Math.max(1, heatmap.cells.length);
   const colWidth = barWidth > 0 ? barWidth / dayCount : 10;
@@ -99,24 +105,36 @@ export function CalendarHeatmap({
           }}
           style={{ gap: barGap }}
           className="w-full flex-row items-end pt-1">
-          {heatmap.cells.map((cell) => (
-            <View key={cell.date} className="flex-1 items-center gap-0.5">
-              <View className="h-6 w-full justify-end">
-                <View className={cn('w-full rounded-[2px]', BAR_STYLE[cell.status])} />
-              </View>
-              <Text
-                allowFontScaling={false}
-                style={{
-                  fontSize: dateFontSize,
-                  lineHeight: dateLineHeight,
-                  includeFontPadding: false,
-                  letterSpacing: -0.4,
-                }}
-                className="text-center text-muted-foreground">
-                {cell.dayOfMonth}
-              </Text>
-            </View>
-          ))}
+          {heatmap.cells.map((cell) => {
+            const isInteractiveToday = Boolean(
+              onToggleToday && canToggleToday && cell.date === todayDate
+            );
+            return (
+              <Pressable
+                key={cell.date}
+                disabled={!isInteractiveToday}
+                onPress={isInteractiveToday ? onToggleToday : undefined}
+                hitSlop={isInteractiveToday ? { top: 8, bottom: 8, left: 6, right: 6 } : undefined}
+                accessibilityRole={isInteractiveToday ? 'button' : undefined}
+                accessibilityLabel={isInteractiveToday ? `Toggle today (${cell.date})` : undefined}
+                className="flex-1 items-center gap-0.5">
+                <View className="h-6 w-full justify-end">
+                  <View className={cn('w-full rounded-[2px]', BAR_STYLE[cell.status])} />
+                </View>
+                <Text
+                  allowFontScaling={false}
+                  style={{
+                    fontSize: dateFontSize,
+                    lineHeight: dateLineHeight,
+                    includeFontPadding: false,
+                    letterSpacing: -0.4,
+                  }}
+                  className="text-center text-muted-foreground">
+                  {cell.dayOfMonth}
+                </Text>
+              </Pressable>
+            );
+          })}
         </View>
       ) : (
         <ScrollView
@@ -129,18 +147,30 @@ export function CalendarHeatmap({
           onScrollEndDrag={releaseLock}
           onMomentumScrollEnd={releaseLock}>
           <View className="flex-row gap-1.5 py-0.5">
-            {heatmap.cells.map((cell) => (
-              <View
-                key={cell.date}
-                className={cn(
-                  'h-7 w-7 items-center justify-center rounded-md border',
-                  CELL_STYLE[cell.status]
-                )}>
-                <Text className={cn('text-[11px]', CELL_TEXT_STYLE[cell.status])}>
-                  {cell.dayOfMonth}
-                </Text>
-              </View>
-            ))}
+            {heatmap.cells.map((cell) => {
+              const isInteractiveToday = Boolean(
+                onToggleToday && canToggleToday && cell.date === todayDate
+              );
+              return (
+                <Pressable
+                  key={cell.date}
+                  disabled={!isInteractiveToday}
+                  onPress={isInteractiveToday ? onToggleToday : undefined}
+                  accessibilityRole={isInteractiveToday ? 'button' : undefined}
+                  accessibilityLabel={
+                    isInteractiveToday ? `Mark ${cell.date} done or undone` : undefined
+                  }
+                  className={cn(
+                    'h-7 w-7 items-center justify-center rounded-md border',
+                    CELL_STYLE[cell.status],
+                    isInteractiveToday && 'active:opacity-75'
+                  )}>
+                  <Text className={cn('text-[11px]', CELL_TEXT_STYLE[cell.status])}>
+                    {cell.dayOfMonth}
+                  </Text>
+                </Pressable>
+              );
+            })}
           </View>
         </ScrollView>
       )}

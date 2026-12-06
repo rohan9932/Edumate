@@ -5,6 +5,7 @@ import { Pressable, ScrollView, View } from 'react-native';
 
 import { ConfirmModal } from '@/components/common/ConfirmModal';
 import { EmptyState } from '@/components/common/EmptyState';
+import { PageSkeleton } from '@/components/common/PageSkeleton';
 import { CalendarHeatmap } from '@/components/habits/CalendarHeatmap';
 import { HabitFormModal } from '@/components/habits/HabitFormModal';
 import { HabitStreakGraph } from '@/components/habits/HabitStreakGraph';
@@ -32,12 +33,21 @@ function goBackOrHabits() {
 export function HabitDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const habitId = Number(id);
-  const { detail, editHabit, toggleToday, removeHabit } = useHabitDetail(
+  const { detail, isLoading, editHabit, toggleToday, removeHabit } = useHabitDetail(
     Number.isFinite(habitId) ? habitId : -1
   );
 
   const [editOpen, setEditOpen] = React.useState(false);
   const [deleteOpen, setDeleteOpen] = React.useState(false);
+
+  if (isLoading && !detail) {
+    return (
+      <ScreenShell edges={['top', 'bottom']}>
+        <TopBar variant="secondary" title="Habit Details" onBack={goBackOrHabits} />
+        <PageSkeleton variant="course" />
+      </ScreenShell>
+    );
+  }
 
   if (!detail) {
     return (

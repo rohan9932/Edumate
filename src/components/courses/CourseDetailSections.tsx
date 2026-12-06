@@ -1,4 +1,4 @@
-import { Pencil, Plus, Trash2 } from 'lucide-react-native';
+import { Plus, Trash2 } from 'lucide-react-native';
 import { Pressable, View } from 'react-native';
 
 import { Badge } from '@/components/ui/badge';
@@ -40,16 +40,11 @@ function SectionHeader({ title, onAdd }: { title: string; onAdd: () => void }) {
   );
 }
 
-function ItemActions({ onEdit, onDelete }: { onEdit: () => void; onDelete: () => void }) {
+function DeleteButton({ onDelete }: { onDelete: () => void }) {
   return (
-    <View className="flex-row items-center gap-0.5">
-      <Button variant="ghost" size="icon" className="h-7 w-7" onPress={onEdit}>
-        <Icon as={Pencil} size={13} className="text-muted-foreground" />
-      </Button>
-      <Button variant="ghost" size="icon" className="h-7 w-7" onPress={onDelete}>
-        <Icon as={Trash2} size={13} className="text-destructive" />
-      </Button>
-    </View>
+    <Button variant="ghost" size="icon" className="h-7 w-7" onPress={onDelete}>
+      <Icon as={Trash2} size={13} className="text-destructive" />
+    </Button>
   );
 }
 
@@ -101,7 +96,10 @@ export function CourseDetailSections({
               key={topic.id}
               className="flex-row items-center gap-2.5 rounded-xl border border-border bg-card px-3 py-2.5">
               <Checkbox checked={topic.isDone} onCheckedChange={() => onToggleTopic(topic.id)} />
-              <View className="flex-1">
+              <Pressable
+                onPress={() => onEditTopic(topic)}
+                accessibilityRole="button"
+                className="flex-1 active:opacity-75">
                 <Text
                   className={cn(
                     'text-sm',
@@ -114,8 +112,8 @@ export function CourseDetailSections({
                     Due {topic.dueDate}
                   </Text>
                 ) : null}
-              </View>
-              <ItemActions onEdit={() => onEditTopic(topic)} onDelete={() => onDeleteTopic(topic)} />
+              </Pressable>
+              <DeleteButton onDelete={() => onDeleteTopic(topic)} />
             </View>
           ))}
         </View>
@@ -134,7 +132,10 @@ export function CourseDetailSections({
               <View
                 key={assignment.id}
                 className="flex-row items-center gap-2 rounded-xl border border-border bg-card px-3 py-2.5">
-                <View className="flex-1 gap-0.5">
+                <Pressable
+                  onPress={() => onEditAssignment(assignment)}
+                  accessibilityRole="button"
+                  className="flex-1 gap-0.5 active:opacity-75">
                   <Text
                     className={cn(
                       'font-medium text-sm',
@@ -152,7 +153,7 @@ export function CourseDetailSections({
                       {assignment.description}
                     </Text>
                   ) : null}
-                </View>
+                </Pressable>
                 <Pressable
                   onPress={() =>
                     onCycleAssignmentStatus(assignment.id, NEXT_STATUS[assignment.status])
@@ -163,10 +164,7 @@ export function CourseDetailSections({
                     <Text className="text-[11px]">{STATUS_LABEL[assignment.status]}</Text>
                   </Badge>
                 </Pressable>
-                <ItemActions
-                  onEdit={() => onEditAssignment(assignment)}
-                  onDelete={() => onDeleteAssignment(assignment)}
-                />
+                <DeleteButton onDelete={() => onDeleteAssignment(assignment)} />
               </View>
             );
           })}
@@ -184,13 +182,16 @@ export function CourseDetailSections({
             <View
               key={exam.id}
               className="flex-row items-center justify-between rounded-xl border border-border bg-card px-3 py-2.5">
-              <View className="flex-1">
+              <Pressable
+                onPress={() => onEditExam(exam)}
+                accessibilityRole="button"
+                className="flex-1 active:opacity-75">
                 <Text className="font-medium text-sm">{exam.title}</Text>
                 <Text variant="muted" className="text-xs">
                   {exam.date}
                 </Text>
-              </View>
-              <ItemActions onEdit={() => onEditExam(exam)} onDelete={() => onDeleteExam(exam)} />
+              </Pressable>
+              <DeleteButton onDelete={() => onDeleteExam(exam)} />
             </View>
           ))}
         </View>
