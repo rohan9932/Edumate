@@ -1,7 +1,6 @@
 import { router } from 'expo-router';
 import * as React from 'react';
 import { ScrollView, View } from 'react-native';
-import Animated, { Easing, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 
 import { ScreenShell } from '@/components/layout/ScreenShell';
 import { TopBar } from '@/components/layout/TopBar';
@@ -12,6 +11,7 @@ import { Button } from '@/components/ui/button';
 import { Text } from '@/components/ui/text';
 import type { SettingsUpdate } from '@/db/repositories/settings';
 import { useSettings } from '@/hooks/settings/useSettings';
+import { useThemePreference } from '@/hooks/useThemePreference';
 import type { ThemePreference } from '@/lib/theme';
 import { ensureNotificationPermission, getNotificationPermissionStatus, requestReconcile } from '@/services/notifications';
 
@@ -22,34 +22,8 @@ function goBackSafe() {
 
 export function SettingsScreen() {
   const { settings, update, error } = useSettings();
+  const { preference } = useThemePreference();
   const [permissionDenied, setPermissionDenied] = React.useState(false);
-  const [pendingTheme, setPendingTheme] = React.useState<ThemePreference | null>(null);
-  const contentOpacity = useSharedValue(1);
-
-  const animatedThemeStyle = useAnimatedStyle(() => ({
-    opacity: contentOpacity.value,
-  }));
-
-  React.useEffect(() => {
-    if (!pendingTheme || settings?.theme === pendingTheme) return;
-    contentOpacity.set(withTiming(0.85, { duration: 80, easing: Easing.out(Easing.quad) }));
-    const frame = requestAnimationFrame(() => {
-      React.startTransition(() => {
-        update({ theme: pendingTheme });
-      });
-    });
-    return () => cancelAnimationFrame(frame);
-  }, [pendingTheme, settings?.theme, contentOpacity, update]);
-
-  React.useEffect(() => {
-    if (pendingTheme && settings?.theme !== pendingTheme) return;
-    contentOpacity.set(withTiming(1, { duration: 180, easing: Easing.out(Easing.quad) }));
-  }, [settings?.theme, pendingTheme, contentOpacity]);
-
-  const handleThemeChange = (theme: ThemePreference) => {
-    if ((pendingTheme ?? settings?.theme) === theme) return;
-    setPendingTheme(theme);
-  };
   React.useEffect(() => {
     let active = true;
     void getNotificationPermissionStatus().then((result) => {
@@ -69,7 +43,6 @@ export function SettingsScreen() {
   return (
     <ScreenShell edges={['top', 'bottom']} padded={false}>
       <TopBar variant="secondary" title="Settings" onBack={goBackSafe} className="px-6" />
-      <Animated.View style={animatedThemeStyle} className="flex-1">
       <ScrollView
         contentContainerStyle={{ paddingHorizontal: 24, paddingTop: 16, paddingBottom: 32 }}
         keyboardShouldPersistTaps="handled">
@@ -80,13 +53,13 @@ export function SettingsScreen() {
             <Text className="text-sm">Theme</Text>
             <View className="flex-row gap-2">
               {(['system', 'light', 'dark'] as ThemePreference[]).map((theme) => {
-                const isSelected = (pendingTheme ?? settings.theme) === theme;
+                const isSelected = preference === theme;
                 return (
                   <Button
                     key={theme}
                     variant={isSelected ? 'default' : 'outline'}
                     className="flex-1"
-                    onPress={() => handleThemeChange(theme)}
+                    onPress={() => update({ theme })}
                     accessibilityState={{ selected: isSelected }}>
                     <Text>{theme.charAt(0).toUpperCase() + theme.slice(1)}</Text>
                   </Button>
@@ -110,7 +83,6 @@ export function SettingsScreen() {
           </View>
         </View> : null}
       </ScrollView>
-      </Animated.View>
     </ScreenShell>
   );
 }
