@@ -7,116 +7,53 @@ import { Input } from '@/components/ui/input';
 import { Text } from '@/components/ui/text';
 import type { CourseRecord, CourseType, CreateCourseInput } from '@/db/repositories/courses';
 import type { RoutineEntryWithCourse } from '@/db/repositories/routine';
-import { formatClockTime12 } from '@/lib/dates';
-import { DAY_NAMES_SHORT, type RoutineSlot } from '@/lib/routine';
 import { cn } from '@/lib/utils';
 
-/** Horizontal selector for picking a course, start slot, or active day in RoutineEntryModal. */
-export function RoutineEntrySelectors({
+/** Horizontal selector for picking a course in RoutineEntryModal. */
+export function RoutineCourseSelector({
   courses,
   courseId,
   onSelectCourse,
-  activeDays,
-  dayOfWeek,
-  onSelectDay,
-  slots,
-  startSlot,
-  onSelectSlot,
 }: {
   courses: CourseRecord[];
   courseId: number | null;
   onSelectCourse: (id: number) => void;
-  activeDays: number[];
-  dayOfWeek: number;
-  onSelectDay: (day: number) => void;
-  slots: RoutineSlot[];
-  startSlot: number;
-  onSelectSlot: (slotIndex: number) => void;
 }) {
   return (
-    <>
-      <View className="gap-1.5">
-        <Text variant="small">Course *</Text>
-        <ScrollView horizontal showsHorizontalScrollIndicator={false}>
-          <View className="flex-row gap-1.5">
-            {courses.map((course) => {
-              const selected = course.id === courseId;
-              return (
-                <Pressable
-                  key={course.id}
-                  onPress={() => onSelectCourse(course.id)}
-                  className={cn(
-                    'h-9 items-center justify-center rounded-md border px-3',
-                    selected ? 'border-foreground bg-primary' : 'border-border bg-background'
-                  )}>
-                  <Text
-                    className={cn(
-                      'font-medium text-xs',
-                      selected ? 'text-primary-foreground' : 'text-foreground'
-                    )}>
-                    {course.code ?? course.name}
-                  </Text>
-                </Pressable>
-              );
-            })}
-          </View>
-        </ScrollView>
-      </View>
-
-      <View className="gap-1.5">
-        <Text variant="small">Day</Text>
-        <View className="flex-row flex-wrap gap-1.5">
-          {activeDays.map((day) => {
-            const selected = day === dayOfWeek;
+    <View className="gap-1.5">
+      <Text variant="small">Course *</Text>
+      <ScrollView horizontal showsHorizontalScrollIndicator={false}>
+        <View className="flex-row gap-1.5">
+          {courses.map((course) => {
+            const selected = course.id === courseId;
+            const isLab = course.type === 'lab';
             return (
               <Pressable
-                key={day}
-                onPress={() => onSelectDay(day)}
+                key={course.id}
+                onPress={() => onSelectCourse(course.id)}
                 className={cn(
-                  'h-8 min-w-[44px] items-center justify-center rounded-md border px-2',
-                  selected ? 'border-foreground bg-primary' : 'border-border bg-background'
+                  'h-9 items-center justify-center rounded-md border px-3',
+                  isLab
+                    ? selected
+                      ? 'border-dashed border-primary-foreground/70 bg-primary'
+                      : 'border-dashed border-foreground/50 bg-background'
+                    : selected
+                      ? 'border-foreground bg-primary'
+                      : 'border-border border-l-4 border-l-foreground bg-secondary/60'
                 )}>
                 <Text
                   className={cn(
                     'font-medium text-xs',
-                    selected ? 'text-primary-foreground' : 'text-muted-foreground'
+                    selected ? 'text-primary-foreground' : 'text-foreground'
                   )}>
-                  {DAY_NAMES_SHORT[day]}
+                  {course.code?.trim() || course.name}
                 </Text>
               </Pressable>
             );
           })}
         </View>
-      </View>
-
-      <View className="gap-1.5">
-        <Text variant="small">Start slot</Text>
-        <ScrollView horizontal showsHorizontalScrollIndicator={false}>
-          <View className="flex-row gap-1.5">
-            {slots.map((slot) => {
-              const selected = slot.index === startSlot;
-              return (
-                <Pressable
-                  key={slot.index}
-                  onPress={() => onSelectSlot(slot.index)}
-                  className={cn(
-                    'h-8 items-center justify-center rounded-md border px-2.5',
-                    selected ? 'border-foreground bg-primary' : 'border-border bg-background'
-                  )}>
-                  <Text
-                    className={cn(
-                      'font-medium text-xs',
-                      selected ? 'text-primary-foreground' : 'text-muted-foreground'
-                    )}>
-                    {formatClockTime12(slot.startTime)}
-                  </Text>
-                </Pressable>
-              );
-            })}
-          </View>
-        </ScrollView>
-      </View>
-    </>
+      </ScrollView>
+    </View>
   );
 }
 

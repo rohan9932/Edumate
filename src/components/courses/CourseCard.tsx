@@ -2,7 +2,6 @@ import * as React from 'react';
 import { Pencil, Trash2 } from 'lucide-react-native';
 import { Pressable, View } from 'react-native';
 
-import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Icon } from '@/components/ui/icon';
 import { Text } from '@/components/ui/text';
@@ -20,7 +19,7 @@ function formatCredit(credit: number): string {
   return `${Number.isInteger(credit) ? credit.toFixed(1) : String(credit)} cr`;
 }
 
-/** Course card with non-colour Theory/Lab distinction (badge + left bar style). */
+/** Course card with non-colour Theory/Lab left-bar distinction. */
 export const CourseCard = React.memo(function CourseCard({
   course,
   onPress,
@@ -28,7 +27,8 @@ export const CourseCard = React.memo(function CourseCard({
   onDelete,
 }: CourseCardProps) {
   const isLab = course.type === 'lab';
-  const titleText = course.code ? `${course.code} • ${course.name}` : course.name;
+  const courseCode = course.code?.trim() ?? '';
+  const titleText = courseCode ? `${courseCode} • ${course.name}` : course.name;
   const metaParts = [course.teacherName.trim(), formatCredit(course.credit)].filter(Boolean);
 
   return (
@@ -42,16 +42,14 @@ export const CourseCard = React.memo(function CourseCard({
       )}>
       <View className="flex-row items-start justify-between gap-2">
         <View className="flex-1 gap-1">
-          <View className="flex-row flex-wrap items-center gap-2">
-            <Text className="font-semibold flex-shrink text-sm text-foreground" numberOfLines={2}>
-              {titleText}
+          {courseCode ? (
+            <Text className="font-medium text-xs text-muted-foreground" numberOfLines={1}>
+              {courseCode}
             </Text>
-            <Badge
-              variant={isLab ? 'outline' : 'secondary'}
-              className={cn(isLab && 'border-dashed border-foreground/50')}>
-              <Text className="text-[11px]">{isLab ? 'Lab' : 'Theory'}</Text>
-            </Badge>
-          </View>
+          ) : null}
+          <Text className="font-semibold text-sm text-foreground" numberOfLines={2}>
+            {course.name}
+          </Text>
           <Text variant="muted" className="text-xs" numberOfLines={1}>
             {metaParts.join(' • ')}
           </Text>
