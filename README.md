@@ -98,19 +98,6 @@ npm install
 npm run android
 ```
 
-### Build Standalone Release APK (Android)
-
-```bash
-# Sync native Android config (needed after app.json or asset changes)
-npm run android:prebuild
-
-# Build release APK for 64-bit Android devices (arm64-v8a)
-npm run android:release:arm64
-
-# Or install directly onto a connected device
-npx expo run:android --variant release
-```
-
 ### Verification
 
 ```bash
