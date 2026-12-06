@@ -31,24 +31,23 @@ export function SettingsScreen() {
   }));
 
   React.useEffect(() => {
-    if (!pendingTheme) return;
-    contentOpacity.set(withTiming(0.82, { duration: 90, easing: Easing.out(Easing.quad) }));
+    if (!pendingTheme || settings?.theme === pendingTheme) return;
+    contentOpacity.set(withTiming(0.85, { duration: 80, easing: Easing.out(Easing.quad) }));
     const frame = requestAnimationFrame(() => {
       React.startTransition(() => {
         update({ theme: pendingTheme });
-        setPendingTheme(null);
       });
     });
     return () => cancelAnimationFrame(frame);
-  }, [pendingTheme, contentOpacity, update]);
+  }, [pendingTheme, settings?.theme, contentOpacity, update]);
 
   React.useEffect(() => {
-    if (pendingTheme) return;
+    if (pendingTheme && settings?.theme !== pendingTheme) return;
     contentOpacity.set(withTiming(1, { duration: 180, easing: Easing.out(Easing.quad) }));
   }, [settings?.theme, pendingTheme, contentOpacity]);
 
   const handleThemeChange = (theme: ThemePreference) => {
-    if (settings?.theme === theme) return;
+    if ((pendingTheme ?? settings?.theme) === theme) return;
     setPendingTheme(theme);
   };
   React.useEffect(() => {
