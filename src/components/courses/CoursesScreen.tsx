@@ -93,9 +93,11 @@ export function CoursesScreen() {
     <Button
       variant="ghost"
       size="sm"
-      className="h-8 px-2"
+      className="h-8 shrink-0 px-2"
       onPress={() => router.push('/archived-semesters')}>
-      <Text className="text-xs text-muted-foreground">Archived semesters</Text>
+      <Text numberOfLines={1} className="shrink-0 text-xs text-muted-foreground">
+        Archived semesters
+      </Text>
       <Icon as={ChevronRight} size={13} className="text-muted-foreground" />
     </Button>
   );
@@ -112,9 +114,9 @@ export function CoursesScreen() {
               {courses.length} {courses.length === 1 ? 'course' : 'courses'}
             </Text>
           </View>
-          <Button variant="outline" size="sm" className="h-8 px-2.5" onPress={handleAddPress}>
+          <Button variant="outline" size="sm" className="h-8 shrink-0 px-3" onPress={handleAddPress}>
             <Icon as={Plus} size={14} className="text-foreground" />
-            <Text className="text-xs">Add Course</Text>
+            <Text numberOfLines={1} className="shrink-0 text-xs">Add Course</Text>
           </Button>
         </View>
       ) : null}
@@ -135,10 +137,12 @@ export function CoursesScreen() {
               <Button
                 variant="ghost"
                 size="sm"
-                className="h-8 px-2"
+                className="h-8 shrink-0 px-2"
                 onPress={() => setArchiveOpen(true)}>
                 <Icon as={Archive} size={13} className="text-muted-foreground" />
-                <Text className="text-xs text-muted-foreground">Archive semester</Text>
+                <Text numberOfLines={1} className="shrink-0 text-xs text-muted-foreground">
+                  Archive semester
+                </Text>
               </Button>
             ) : (
               <View />
@@ -188,10 +192,12 @@ export function CoursesScreen() {
             <Button
               variant="ghost"
               size="sm"
-              className="h-8 px-2"
+              className="h-8 shrink-0 px-2"
               onPress={() => setArchiveOpen(true)}>
               <Icon as={Archive} size={13} className="text-muted-foreground" />
-              <Text className="text-xs text-muted-foreground">Archive semester</Text>
+              <Text numberOfLines={1} className="shrink-0 text-xs text-muted-foreground">
+                Archive semester
+              </Text>
             </Button>
             {renderArchivedLink()}
           </View>

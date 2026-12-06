@@ -4,7 +4,7 @@ const POMODORO_SOUND_ASSET = require('../../assets/sounds/pomodoro.wav') as numb
 
 let player: AudioPlayer | null = null;
 
-/** Plays the bundled Pomodoro completion chime in-app as a foreground fallback. */
+/** Plays the bundled Pomodoro completion chime on loop until stopped by user action. */
 export async function playPomodoroCompletionSound(): Promise<void> {
   try {
     await setAudioModeAsync({ playsInSilentMode: false });
@@ -13,8 +13,21 @@ export async function playPomodoroCompletionSound(): Promise<void> {
     } else {
       await player.seekTo(0);
     }
+    player.loop = true;
     player.play();
   } catch {
     // Best-effort foreground audio playback; notification channel handles background alerts.
+  }
+}
+
+/** Stops the looping Pomodoro completion chime and rewinds it for the next phase. */
+export async function stopPomodoroCompletionSound(): Promise<void> {
+  if (!player) return;
+  try {
+    player.loop = false;
+    player.pause();
+    await player.seekTo(0);
+  } catch {
+    // Ignore audio teardown errors on unsupported/unmounted targets.
   }
 }

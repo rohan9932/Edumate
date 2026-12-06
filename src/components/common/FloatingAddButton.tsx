@@ -6,8 +6,6 @@ import Animated, { useAnimatedStyle, useSharedValue, withSpring } from 'react-na
 import { Icon } from '@/components/ui/icon';
 import { cn } from '@/lib/utils';
 
-const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
-
 interface FloatingAddButtonProps {
   onPress: () => void;
   icon?: LucideIcon;
@@ -36,18 +34,18 @@ export function FloatingAddButton({
   }));
 
   return (
-    <AnimatedPressable
+    <Pressable
       onPress={onPress}
       onPressIn={() => setPressed(true)}
       onPressOut={() => setPressed(false)}
-      style={animatedStyle}
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel}
-      className={cn(
-        'absolute bottom-4 right-4 h-12 w-12 items-center justify-center rounded-full bg-primary shadow-md shadow-black/20 active:bg-primary/90',
-        className
-      )}>
-      {children ?? <Icon as={icon} size={22} className="text-primary-foreground" />}
-    </AnimatedPressable>
+      className={cn('absolute bottom-4 right-4', className)}>
+      <Animated.View
+        style={animatedStyle}
+        className="h-12 w-12 items-center justify-center rounded-full bg-primary shadow-md shadow-black/20">
+        {children ?? <Icon as={icon} size={22} className="text-primary-foreground" />}
+      </Animated.View>
+    </Pressable>
   );
 }

@@ -118,9 +118,10 @@ export function RoutineScreen() {
             <View className="mt-4 flex-row justify-end">
               <Button
                 size="sm"
+                className="shrink-0 px-3"
                 onPress={() => setEntryModal({ open: true, entry: null })}>
                 <Icon as={Plus} size={14} className="text-primary-foreground" />
-                <Text className="text-xs">Add Class</Text>
+                <Text numberOfLines={1} className="shrink-0 text-xs">Add Class</Text>
               </Button>
             </View>
           </ScrollView>

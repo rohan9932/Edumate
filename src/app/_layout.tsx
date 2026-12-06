@@ -1,6 +1,7 @@
 import '../global.css';
 
 import { PortalHost } from '@rn-primitives/portal';
+import * as Notifications from 'expo-notifications';
 import { Stack, ThemeProvider } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
@@ -21,6 +22,7 @@ import {
   requestReconcile,
   startNotificationReconciler,
 } from '@/services/notifications';
+import { stopPomodoroCompletionSound } from '@/services/pomodoroSound';
 
 configureReanimatedLogger({
   level: ReanimatedLogLevel.warn,
@@ -63,6 +65,15 @@ function RootNavigator() {
     if (!dbReady || dbError) return;
     return startNotificationReconciler();
   }, [dbReady, dbError]);
+
+  React.useEffect(() => {
+    const sub = Notifications.addNotificationResponseReceivedListener((response) => {
+      if (response.notification.request.content.data?.type === 'pomodoro') {
+        void stopPomodoroCompletionSound();
+      }
+    });
+    return () => sub.remove();
+  }, []);
 
   if (!bootReady) {
     return null;
