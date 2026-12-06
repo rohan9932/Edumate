@@ -33,13 +33,9 @@ export function ThemePreferenceProvider({ children }: { children: React.ReactNod
 
   const resolvedTheme = resolveThemeMode(preference, systemScheme);
 
-  const setPreference = React.useCallback(
-    (next: ThemePreference) => {
-      setPreferenceState(next);
-      setColorScheme(next);
-    },
-    [setColorScheme]
-  );
+  const setPreference = React.useCallback((next: ThemePreference) => {
+    setPreferenceState(next);
+  }, []);
 
   React.useEffect(() => {
     if (!isReady) return;
