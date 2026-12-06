@@ -1,7 +1,6 @@
 import { X } from 'lucide-react-native';
 import * as React from 'react';
 import { KeyboardAvoidingView, Modal, Pressable, ScrollView, View } from 'react-native';
-import Animated, { useAnimatedStyle, useSharedValue, withSpring, withTiming } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/ui/button';
@@ -26,30 +25,17 @@ interface FormDialogProps {
 export function FormDialog({ open, onClose, title, children, className }: FormDialogProps) {
   const insets = useSafeAreaInsets();
   const { lockSwipe } = useSwipeLock();
-  const popScale = useSharedValue(0.94);
-  const popOpacity = useSharedValue(0);
 
   React.useEffect(() => {
-    if (!open) {
-      popScale.value = 0.94;
-      popOpacity.value = 0;
-      return;
-    }
-    popScale.value = withSpring(1, { damping: 18, stiffness: 280 });
-    popOpacity.value = withTiming(1, { duration: 150 });
+    if (!open) return;
     return lockSwipe();
-  }, [open, lockSwipe, popScale, popOpacity]);
-
-  const cardAnimatedStyle = useAnimatedStyle(() => ({
-    transform: [{ scale: popScale.value }],
-    opacity: popOpacity.value,
-  }));
+  }, [open, lockSwipe]);
 
   return (
     <Modal
       visible={open}
       transparent
-      animationType="fade"
+      animationType="none"
       statusBarTranslucent
       onRequestClose={onClose}>
       <View className="flex-1 bg-black/60">
@@ -65,8 +51,7 @@ export function FormDialog({ open, onClose, title, children, className }: FormDi
               onPress={onClose}
               className="absolute inset-0"
             />
-            <Animated.View
-              style={cardAnimatedStyle}
+            <View
               className={cn(
                 'w-full max-w-md shrink overflow-hidden rounded-2xl border border-border bg-popover shadow-xl shadow-black/25',
                 className
@@ -92,7 +77,7 @@ export function FormDialog({ open, onClose, title, children, className }: FormDi
                 contentContainerClassName="p-4">
                 {children}
               </ScrollView>
-            </Animated.View>
+            </View>
           </View>
         </KeyboardAvoidingView>
       </View>

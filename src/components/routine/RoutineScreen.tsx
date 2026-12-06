@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { Plus, SlidersHorizontal } from 'lucide-react-native';
+import { SlidersHorizontal } from 'lucide-react-native';
 import * as React from 'react';
 import { ScrollView, View } from 'react-native';
 
@@ -114,16 +114,6 @@ export function RoutineScreen() {
               onPressEntry={(entry) => setEntryModal({ open: true, entry })}
               onPressStackedCell={(list) => setStackedEntries(list)}
             />
-
-            <View className="mt-4 flex-row justify-end">
-              <Button
-                size="sm"
-                className="shrink-0 px-3"
-                onPress={() => setEntryModal({ open: true, entry: null })}>
-                <Icon as={Plus} size={14} className="text-primary-foreground" />
-                <Text numberOfLines={1} className="shrink-0 text-xs">Add Class</Text>
-              </Button>
-            </View>
           </ScrollView>
         </View>
       )}
@@ -165,6 +155,7 @@ export function RoutineScreen() {
           }
         }}
         onDelete={removeEntry}
+        onStackNew={(day, slot) => setEntryModal({ open: true, entry: null, day, slot })}
         onQuickCreateCourse={addQuickCourse}
       />
 

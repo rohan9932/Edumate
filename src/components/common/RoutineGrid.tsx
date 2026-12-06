@@ -10,6 +10,13 @@ const DAY_COL_WIDTH = 52;
 const SLOT_WIDTH = 94;
 const HEADER_HEIGHT = 44;
 const ROW_HEIGHT = 76;
+const STACKED_ROW_HEIGHT = 96;
+
+function dayHasStackedEntries(dayEntries: RoutineEntryWithCourse[]): boolean {
+  return dayEntries.some((entry) =>
+    dayEntries.some((other) => other.id !== entry.id && entriesOverlap(entry, other))
+  );
+}
 
 interface RoutineGridProps {
   slots: RoutineSlot[];
@@ -43,16 +50,20 @@ export function RoutineGrid({
             className="items-center justify-center border-b border-border">
             <Text className="font-medium text-[11px] text-muted-foreground">Day</Text>
           </View>
-          {activeDays.map((day) => (
-            <View
-              key={day}
-              style={{ height: ROW_HEIGHT }}
-              className="items-center justify-center border-b border-border last:border-b-0">
-              <Text className="font-semibold text-xs text-foreground">
-                {DAY_NAMES_SHORT[day]}
-              </Text>
-            </View>
-          ))}
+          {activeDays.map((day) => {
+            const dayEntries = entries.filter((entry) => entry.dayOfWeek === day);
+            const rowHeight = dayHasStackedEntries(dayEntries) ? STACKED_ROW_HEIGHT : ROW_HEIGHT;
+            return (
+              <View
+                key={day}
+                style={{ height: rowHeight }}
+                className="items-center justify-center border-b border-border last:border-b-0">
+                <Text className="font-semibold text-xs text-foreground">
+                  {DAY_NAMES_SHORT[day]}
+                </Text>
+              </View>
+            );
+          })}
         </View>
 
         {/* Horizontal-scrolling slot columns */}
@@ -78,10 +89,11 @@ export function RoutineGrid({
             {/* Day rows */}
             {activeDays.map((day) => {
               const dayEntries = entries.filter((entry) => entry.dayOfWeek === day);
+              const rowHeight = dayHasStackedEntries(dayEntries) ? STACKED_ROW_HEIGHT : ROW_HEIGHT;
               return (
                 <View
                   key={day}
-                  style={{ height: ROW_HEIGHT }}
+                  style={{ height: rowHeight }}
                   className="relative flex-row border-b border-border last:border-b-0">
                   {slots.map((slot) => (
                     <Pressable
@@ -90,7 +102,7 @@ export function RoutineGrid({
                       onPress={() => onPressEmptyCell?.(day, slot.index)}
                       accessibilityRole={readOnly ? undefined : 'button'}
                       accessibilityLabel={`${DAY_NAMES_SHORT[day]} ${formatClockTime12(slot.startTime)}`}
-                      style={{ width: SLOT_WIDTH, height: ROW_HEIGHT }}
+                      style={{ width: SLOT_WIDTH, height: rowHeight }}
                       className={cn(
                         'border-r border-border last:border-r-0',
                         !readOnly && 'active:bg-accent/40'
@@ -102,12 +114,12 @@ export function RoutineGrid({
                     const overlapping = dayEntries.filter((other) => entriesOverlap(entry, other));
                     const isStacked = overlapping.length > 1;
                     const isLab = entry.courseType === 'lab';
-                    const top = isStacked ? (entry.stackOrder === 1 ? ROW_HEIGHT / 2 + 1 : 2) : 3;
-                    const height = isStacked ? ROW_HEIGHT / 2 - 3 : ROW_HEIGHT - 6;
+                    const top = isStacked ? (entry.stackOrder === 1 ? rowHeight / 2 + 1 : 2) : 3;
+                    const height = isStacked ? rowHeight / 2 - 3 : rowHeight - 6;
                     const left = entry.startSlot * SLOT_WIDTH + 3;
                     const width = entry.spanSlots * SLOT_WIDTH - 6;
-                    const primaryLabel = entry.courseCode ?? entry.courseName;
-                    const secondaryLabel = entry.room || (entry.courseCode ? entry.courseName : '');
+                    const primaryLabel = entry.courseCode?.trim() || entry.courseName;
+                    const secondaryLabel = entry.room || (entry.courseCode?.trim() ? entry.courseName : '');
 
                     return (
                       <Pressable

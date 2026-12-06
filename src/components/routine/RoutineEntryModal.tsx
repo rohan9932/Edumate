@@ -1,19 +1,18 @@
 import * as React from 'react';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 
 import { ConfirmModal } from '@/components/common/ConfirmModal';
 import { FormDialog } from '@/components/common/FormDialog';
 import {
   QuickCoursePrompt,
-  RoutineEntrySelectors,
+  RoutineCourseSelector,
 } from '@/components/routine/RoutineEntryHelpers';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Text } from '@/components/ui/text';
 import type { CourseRecord, CreateCourseInput } from '@/db/repositories/courses';
 import type { RoutineEntryWithCourse, SaveRoutineEntryInput } from '@/db/repositories/routine';
-import { checkEntryPlacement, type RoutineSlot } from '@/lib/routine';
-import { cn } from '@/lib/utils';
+import { checkEntryPlacement, entriesOverlap, type RoutineSlot } from '@/lib/routine';
 
 interface RoutineEntryModalProps {
   open: boolean;
@@ -27,6 +26,7 @@ interface RoutineEntryModalProps {
   onClose: () => void;
   onSave: (input: Omit<SaveRoutineEntryInput, 'semesterId'>, editId?: number) => void;
   onDelete?: (id: number) => void;
+  onStackNew?: (day: number, slot: number) => void;
   onQuickCreateCourse: (input: Omit<CreateCourseInput, 'semesterId'>) => CourseRecord | null;
 }
 
@@ -41,18 +41,14 @@ function RoutineEntryFormBody({
   onClose,
   onSave,
   onDelete,
+  onStackNew,
   onQuickCreateCourse,
 }: Omit<RoutineEntryModalProps, 'open'>) {
   const [courseId, setCourseId] = React.useState<number | null>(
     initialEntry?.courseId ?? courses[0]?.id ?? null
   );
-  const [dayOfWeek, setDayOfWeek] = React.useState<number>(
-    initialEntry?.dayOfWeek ?? initialDay ?? activeDays[0] ?? 0
-  );
-  const [startSlot, setStartSlot] = React.useState<number>(
-    initialEntry?.startSlot ?? initialSlot ?? 0
-  );
-  const [spanSlots, setSpanSlots] = React.useState<number>(initialEntry?.spanSlots ?? 1);
+  const dayOfWeek = initialEntry?.dayOfWeek ?? initialDay ?? activeDays[0] ?? 0;
+  const startSlot = initialEntry?.startSlot ?? initialSlot ?? 0;
   const [room, setRoom] = React.useState(initialEntry?.room ?? '');
   const [error, setError] = React.useState<string | null>(null);
   const [pendingStack, setPendingStack] = React.useState<{
@@ -73,10 +69,18 @@ function RoutineEntryFormBody({
   }
 
   const handleSave = () => {
-    if (!courseId) {
+    const selectedCourse = courses.find((c) => c.id === courseId);
+    if (!courseId || !selectedCourse) {
       setError('Select a course.');
       return;
     }
+    const spanSlots =
+      initialEntry && initialEntry.courseId === courseId
+        ? initialEntry.spanSlots
+        : selectedCourse.type === 'lab'
+          ? 3
+          : 1;
+
     const placement = checkEntryPlacement(
       { id: initialEntry?.id, dayOfWeek, startSlot, spanSlots },
       existingEntries,
@@ -108,75 +112,45 @@ function RoutineEntryFormBody({
 
   return (
     <View className="gap-3.5">
-      <RoutineEntrySelectors
+      <RoutineCourseSelector
         courses={courses}
         courseId={courseId}
         onSelectCourse={(id) => {
           setCourseId(id);
           if (error) setError(null);
         }}
-        activeDays={activeDays}
-        dayOfWeek={dayOfWeek}
-        onSelectDay={setDayOfWeek}
-        slots={slots}
-        startSlot={startSlot}
-        onSelectSlot={(slotIndex) => {
-          setStartSlot(slotIndex);
-          if (error) setError(null);
-        }}
       />
 
-      <View className="flex-row gap-2.5">
-        <View className="flex-1 gap-1.5">
-          <Text variant="small">Consecutive slots</Text>
-          <View className="flex-row gap-1.5">
-            {[1, 2, 3, 4].map((span) => {
-              const selected = span === spanSlots;
-              return (
-                <Pressable
-                  key={span}
-                  onPress={() => {
-                    setSpanSlots(span);
-                    if (error) setError(null);
-                  }}
-                  className={cn(
-                    'h-9 flex-1 items-center justify-center rounded-md border',
-                    selected ? 'border-foreground bg-primary' : 'border-border bg-background'
-                  )}>
-                  <Text
-                    className={cn(
-                      'font-medium text-xs',
-                      selected ? 'text-primary-foreground' : 'text-muted-foreground'
-                    )}>
-                    {span}
-                  </Text>
-                </Pressable>
-              );
-            })}
-          </View>
-        </View>
-
-        <View className="flex-1 gap-1.5">
-          <Text variant="small">Room</Text>
-          <Input value={room} onChangeText={setRoom} placeholder="e.g., R-302" />
-        </View>
+      <View className="gap-1.5">
+        <Text variant="small">Room</Text>
+        <Input value={room} onChangeText={setRoom} placeholder="e.g., R-302" />
       </View>
 
       {error ? <Text className="text-xs text-destructive">{error}</Text> : null}
 
       <View className="flex-row items-center justify-between pt-1">
-        {initialEntry && onDelete ? (
-          <Button
-            variant="ghost"
-            onPress={() => {
-              onDelete(initialEntry.id);
-              onClose();
-            }}>
-            <Text className="text-destructive">Delete</Text>
-          </Button>
-        ) : (
-          <View />
-        )}
+        <View className="flex-row items-center gap-1">
+          {initialEntry && onDelete ? (
+            <Button
+              variant="ghost"
+              onPress={() => {
+                onDelete(initialEntry.id);
+                onClose();
+              }}>
+              <Text className="text-destructive">Delete</Text>
+            </Button>
+          ) : null}
+          {initialEntry &&
+          onStackNew &&
+          existingEntries.filter((e) => entriesOverlap(e, initialEntry)).length < 2 ? (
+            <Button
+              variant="outline"
+              size="sm"
+              onPress={() => onStackNew(initialEntry.dayOfWeek, initialEntry.startSlot)}>
+              <Text className="text-xs">Stack another</Text>
+            </Button>
+          ) : null}
+        </View>
         <View className="flex-row gap-2">
           <Button variant="ghost" onPress={onClose}>
             <Text>Cancel</Text>
@@ -229,6 +203,7 @@ export function RoutineEntryModal(props: RoutineEntryModalProps) {
           onClose={props.onClose}
           onSave={props.onSave}
           onDelete={props.onDelete}
+          onStackNew={props.onStackNew}
           onQuickCreateCourse={props.onQuickCreateCourse}
         />
       ) : null}
