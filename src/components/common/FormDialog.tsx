@@ -53,11 +53,11 @@ export function FormDialog({ open, onClose, title, children, className }: FormDi
             />
             <View
               className={cn(
-                'w-full max-w-md shrink overflow-hidden rounded-2xl border border-border bg-popover shadow-xl shadow-black/25',
+                'w-full max-w-md shrink overflow-hidden rounded-2xl border border-border/80 bg-popover shadow-none',
                 className
               )}>
               {title ? (
-                <View className="shrink-0 flex-row items-center justify-between border-b border-border px-4 py-3">
+                <View className="shrink-0 flex-row items-center justify-between border-b border-border/60 px-4 py-3">
                   <Text className="font-semibold text-base text-foreground">{title}</Text>
                   <Button
                     variant="ghost"

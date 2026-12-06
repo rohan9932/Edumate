@@ -22,8 +22,8 @@ function Textarea({
   return (
     <TextInput
       className={cn(
-        'text-foreground border-input bg-background dark:border-foreground/30 dark:bg-secondary/50 flex min-h-20 w-full flex-row rounded-md border px-3 py-2 text-base shadow-sm shadow-black/5 md:text-sm',
-        isFocused && 'border-primary dark:border-foreground',
+        'text-foreground border-border/80 bg-secondary/40 dark:border-foreground/25 dark:bg-secondary/50 flex min-h-20 w-full flex-row rounded-xl border px-3.5 py-2.5 text-base shadow-none md:text-sm',
+        isFocused && 'border-foreground bg-background dark:border-foreground',
         Platform.select({
           web: 'placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive field-sizing-content resize-y outline-none transition-[color,box-shadow] focus-visible:ring-[3px] disabled:cursor-not-allowed',
         }),
