@@ -1,4 +1,4 @@
-import { getThemeTokens, PRIORITY_COLORS, resolveThemeMode, THEME_TOKENS } from '../theme';
+import { concentricRadius, getThemeTokens, PRIORITY_COLORS, resolveThemeMode, THEME_TOKENS } from '../theme';
 
 describe('theme helpers', () => {
   it('resolves explicit and system theme preferences', () => {
@@ -13,5 +13,11 @@ describe('theme helpers', () => {
     expect(getThemeTokens('light')).toEqual(THEME_TOKENS.light);
     expect(getThemeTokens('dark')).toEqual(THEME_TOKENS.dark);
     expect(Object.keys(PRIORITY_COLORS)).toEqual(['P1', 'P2', 'P3', 'P4']);
+  });
+
+  it('computes concentric inner border radius clamped at zero', () => {
+    expect(concentricRadius(24, 16)).toBe(8);
+    expect(concentricRadius(16, 8)).toBe(8);
+    expect(concentricRadius(12, 16)).toBe(0);
   });
 });

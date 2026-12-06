@@ -20,6 +20,18 @@ Use its components, spacing, border radius, typography, and variants unmodified.
 6. **Theory vs Lab:** Distinguished **without colour** (text badge `"Theory"` / `"Lab"` and distinct bar/border style).
 7. **No hard-coded colours:** Never use hex/rgb literals in components. Every screen must be verified in both **Light** and **Dark** themes.
 8. **Motion & scrolling:** Native momentum scrolling (Lenis-like feel without installing Lenis). Keep JS thread free; run animations with Reanimated on the UI thread; never drive scroll position from JS. Haptics are light, routed through `src/services/haptics.ts`, and respect the Settings toggle.
+   Core UI-thread micro-interactions:
+   - **Toggle (`Switch`) & Checkbox:** Spring thumb translation and check-icon scale pop.
+   - **Tactile Press (`Button`, `FloatingAddButton`):** Subtle press-in scale (`0.97` / `0.94`) with spring release.
+   - **Progress (`Progress`, `StatRing`):** Smooth spring bar and animated `strokeDashoffset` ring transitions.
+   - **Modal Pop (`FormDialog`) & Skeleton (`PageSkeleton`):** Spring scale/fade entrance and clipped Reanimated shimmer.
+   - **Tab Switch (`BottomNav`):** Active tab icon scale (`1.06`) paired with bold Geist `700`.
+9. **5 UI Layout & Depth Rules:**
+   - **Concentric Border Radius:** Nested corners follow `inner = max(0, outer - padding)` (`concentricRadius()` in `src/lib/theme.ts`).
+   - **4-Point Spacing:** Use 4 px multiples (`4, 8, 12, 16, 20, 24, 32`) for gaps, padding, and margins.
+   - **Three-Layer Depth:** Combine hairline border + surface contrast + subtle shadow on cards, buttons, and overlays.
+   - **Surface Elevation ("Lighter = closer"):** 4-tier hierarchy — Base (`background`, `#09090B` dark / `#FAFAFA` light) → Primary (`card` / `secondary`, `#18181B` dark / `#FFFFFF` light) → Elevated (`popover` / `muted`, `#27272A` dark) → Overlay border (`border` / `input`, `#3F3F46` dark).
+   - **60:30:10 Color Rule:** 60% dominant `background`, 30% secondary `card`/`muted` structure, 10% `primary`/`foreground`/`chart-*` accents and actions.
 
 ---
 
@@ -34,25 +46,25 @@ Copy these tokens **verbatim** into `src/global.css` and mirror them in `src/lib
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 0 0% 3.9%;
+    --background: 0 0% 98%;
+    --foreground: 240 10% 3.9%;
     --card: 0 0% 100%;
-    --card-foreground: 0 0% 3.9%;
+    --card-foreground: 240 10% 3.9%;
     --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 3.9%;
-    --primary: 0 0% 9%;
+    --popover-foreground: 240 10% 3.9%;
+    --primary: 240 5.9% 10%;
     --primary-foreground: 0 0% 98%;
-    --secondary: 0 0% 96.1%;
-    --secondary-foreground: 0 0% 9%;
-    --muted: 0 0% 96.1%;
-    --muted-foreground: 0 0% 45.1%;
-    --accent: 0 0% 96.1%;
-    --accent-foreground: 0 0% 9%;
+    --secondary: 240 4.8% 95.9%;
+    --secondary-foreground: 240 5.9% 10%;
+    --muted: 240 4.8% 95.9%;
+    --muted-foreground: 240 3.8% 46.1%;
+    --accent: 240 4.8% 95.9%;
+    --accent-foreground: 240 5.9% 10%;
     --destructive: 0 84.2% 60.2%;
-    --border: 0 0% 89.8%;
-    --input: 0 0% 89.8%;
-    --ring: 0 0% 63%;
-    --radius: 0.625rem;
+    --border: 240 5.9% 90%;
+    --input: 240 5.9% 90%;
+    --ring: 240 5% 64.9%;
+    --radius: 0.75rem;
     --chart-1: 12 76% 61%;
     --chart-2: 173 58% 39%;
     --chart-3: 197 37% 24%;
@@ -61,24 +73,24 @@ Copy these tokens **verbatim** into `src/global.css` and mirror them in `src/lib
   }
 
   .dark:root {
-    --background: 0 0% 3.9%;
+    --background: 240 10% 3.9%;
     --foreground: 0 0% 98%;
-    --card: 0 0% 3.9%;
+    --card: 240 5.9% 10%;
     --card-foreground: 0 0% 98%;
-    --popover: 0 0% 3.9%;
+    --popover: 240 3.7% 15.9%;
     --popover-foreground: 0 0% 98%;
     --primary: 0 0% 98%;
-    --primary-foreground: 0 0% 9%;
-    --secondary: 0 0% 14.9%;
+    --primary-foreground: 240 5.9% 10%;
+    --secondary: 240 5.9% 10%;
     --secondary-foreground: 0 0% 98%;
-    --muted: 0 0% 14.9%;
-    --muted-foreground: 0 0% 63.9%;
-    --accent: 0 0% 14.9%;
+    --muted: 240 3.7% 15.9%;
+    --muted-foreground: 240 5% 64.9%;
+    --accent: 240 3.7% 15.9%;
     --accent-foreground: 0 0% 98%;
     --destructive: 0 70.9% 59.4%;
-    --border: 0 0% 14.9%;
-    --input: 0 0% 14.9%;
-    --ring: 300 0% 45%;
+    --border: 240 5.3% 26.1%;
+    --input: 240 5.3% 26.1%;
+    --ring: 240 5% 64.9%;
     --chart-1: 220 70% 50%;
     --chart-2: 160 60% 45%;
     --chart-3: 30 80% 55%;
