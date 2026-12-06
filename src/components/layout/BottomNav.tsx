@@ -39,10 +39,12 @@ function TabVisualContent({ icon: TabIcon, label, active, tokens }: TabVisualCon
   const color = active ? tokens.foreground : tokens.mutedForeground;
   return (
     <>
-      <TabIcon size={20} strokeWidth={active ? 2.4 : 1.6} color={color} />
+      <View style={active ? { transform: [{ scale: 1.06 }] } : undefined}>
+        <TabIcon size={20} strokeWidth={active ? 2.4 : 1.6} color={color} />
+      </View>
       <Text
         style={{ fontWeight: active ? '700' : '400', color }}
-        className="mt-0.5 text-[11px] leading-[14px]"
+        className="mt-1 text-[11px] leading-[14px]"
         numberOfLines={1}>
         {label}
       </Text>

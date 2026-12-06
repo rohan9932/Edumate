@@ -1,9 +1,13 @@
+import * as React from 'react';
 import { View } from 'react-native';
+import Animated, { Easing, useAnimatedProps, useSharedValue, withTiming } from 'react-native-reanimated';
 import Svg, { Circle } from 'react-native-svg';
 
 import { Text } from '@/components/ui/text';
 import { useThemePreference } from '@/hooks/useThemePreference';
 import { computeRingMetrics } from '@/lib/ringMath';
+
+const AnimatedCircle = Animated.createAnimatedComponent(Circle);
 
 export type ChartColorKey = 'chart1' | 'chart2' | 'chart3' | 'chart4' | 'chart5';
 
@@ -16,7 +20,7 @@ interface StatRingProps {
   strokeWidth?: number;
 }
 
-/** Circular SVG progress ring backed by theme chart-* tokens; renders 0/0 cleanly. */
+/** Circular SVG progress ring backed by theme chart-* tokens; animates progress on the UI thread. */
 export function StatRing({
   title,
   done,
@@ -33,6 +37,18 @@ export function StatRing({
     strokeWidth
   );
   const center = size / 2;
+  const animatedOffset = useSharedValue(circumference);
+
+  React.useEffect(() => {
+    animatedOffset.value = withTiming(strokeDashoffset, {
+      duration: 450,
+      easing: Easing.out(Easing.cubic),
+    });
+  }, [strokeDashoffset, animatedOffset]);
+
+  const animatedProps = useAnimatedProps(() => ({
+    strokeDashoffset: animatedOffset.value,
+  }));
 
   return (
     <View
@@ -50,14 +66,14 @@ export function StatRing({
             fill="none"
           />
           {ratio > 0 ? (
-            <Circle
+            <AnimatedCircle
               cx={center}
               cy={center}
               r={radius}
               stroke={tokens[colorKey]}
               strokeWidth={strokeWidth}
               strokeDasharray={`${circumference} ${circumference}`}
-              strokeDashoffset={strokeDashoffset}
+              animatedProps={animatedProps}
               strokeLinecap="round"
               fill="none"
               transform={`rotate(-90 ${center} ${center})`}

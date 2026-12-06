@@ -1,7 +1,11 @@
 import { TextClassContext } from '@/components/ui/text';
 import { cn } from '@/lib/utils';
 import { cva, type VariantProps } from 'class-variance-authority';
+import * as React from 'react';
 import { Platform, Pressable } from 'react-native';
+import Animated, { useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated';
+
+const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
 
 const buttonVariants = cva(
   cn(
@@ -41,7 +45,7 @@ const buttonVariants = cva(
       },
       size: {
         default: cn('h-10 px-4 py-2 sm:h-9', Platform.select({ web: 'has-[>svg]:px-3' })),
-        sm: cn('h-9 gap-1.5 rounded-md px-3 sm:h-8', Platform.select({ web: 'has-[>svg]:px-2.5' })),
+        sm: cn('h-9 gap-2 rounded-md px-3 sm:h-8', Platform.select({ web: 'has-[>svg]:px-2.5' })),
         lg: cn('h-11 rounded-md px-6 sm:h-10', Platform.select({ web: 'has-[>svg]:px-4' })),
         icon: 'h-10 w-10 sm:h-9 sm:w-9',
       },
@@ -90,12 +94,33 @@ const buttonTextVariants = cva(
 
 type ButtonProps = React.ComponentProps<typeof Pressable> & React.RefAttributes<typeof Pressable> & VariantProps<typeof buttonVariants>;
 
-function Button({ className, variant, size, ...props }: ButtonProps) {
+function Button({ className, variant, size, onPressIn, onPressOut, style, ...props }: ButtonProps) {
+  const [pressed, setPressed] = React.useState(false);
+  const scale = useSharedValue(1);
+
+  React.useEffect(() => {
+    const active = pressed && !props.disabled && variant !== 'link';
+    scale.value = withSpring(active ? 0.97 : 1, { damping: 18, stiffness: 320 });
+  }, [pressed, props.disabled, variant, scale]);
+
+  const animatedStyle = useAnimatedStyle(() => ({
+    transform: [{ scale: scale.value }],
+  }));
+
   return (
     <TextClassContext.Provider value={buttonTextVariants({ variant, size })}>
-      <Pressable
+      <AnimatedPressable
         className={cn(props.disabled && 'opacity-50', buttonVariants({ variant, size }), className)}
         role="button"
+        style={[animatedStyle, style]}
+        onPressIn={(e) => {
+          setPressed(true);
+          onPressIn?.(e);
+        }}
+        onPressOut={(e) => {
+          setPressed(false);
+          onPressOut?.(e);
+        }}
         {...props}
       />
     </TextClassContext.Provider>

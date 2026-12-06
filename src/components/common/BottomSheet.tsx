@@ -67,7 +67,7 @@ export function BottomSheet({
         <View
           style={{ paddingBottom: Math.max(insets.bottom, 16) }}
           className={cn(
-            'rounded-t-2xl border-t border-border bg-card px-4 pt-3',
+            'rounded-t-2xl border-t border-border bg-popover px-4 pt-3 shadow-xl shadow-black/20',
             className
           )}>
           <View className="mb-2 items-center">
