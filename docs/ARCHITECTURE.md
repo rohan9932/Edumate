@@ -57,7 +57,7 @@ Only the packages in Section 1 are pre-approved. **Every other package requires 
 | `expo-sharing`, `expo-document-picker` | Manual backup export/import | Master Prompt | `BKP-01` |
 | `expo-audio` | Foreground Pomodoro completion chime fallback | Rohan | `fixes` |
 | `expo-auth-session`, `expo-web-browser`, `expo-crypto`, `expo-secure-store` | Optional Google OAuth 2.0 PKCE + secure token storage for Google Calendar sync | Rohan | Post-`REL-01` |
-| `react-native-view-shot` | Offscreen bitmap capture for smooth snapshot cross-dissolve theme switching | Rohan | Post-`REL-01` |
+| `@shopify/react-native-skia` | In-memory view snapshot (`makeImageFromView`) and circular reveal overlay for theme switching | Rohan | Post-`REL-01` |
 
 ---
 

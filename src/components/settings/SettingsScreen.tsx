@@ -23,7 +23,12 @@ function goBackSafe() {
 
 export function SettingsScreen() {
   const { settings, update, error } = useSettings();
-  const { preference, prepareSnapshot } = useThemePreference();
+  const { selectedPreference, prepareRevealSnapshot } = useThemePreference();
+
+  React.useEffect(() => {
+    const timer = setTimeout(() => prepareRevealSnapshot(), 1000);
+    return () => clearTimeout(timer);
+  }, [prepareRevealSnapshot]);
   const [permissionDenied, setPermissionDenied] = React.useState(false);
   React.useEffect(() => {
     let active = true;
@@ -46,6 +51,8 @@ export function SettingsScreen() {
       <TopBar variant="secondary" title="Settings" onBack={goBackSafe} className="px-6" />
       <ScrollView
         contentContainerStyle={{ paddingHorizontal: 24, paddingTop: 16, paddingBottom: 32 }}
+        onScrollEndDrag={() => prepareRevealSnapshot()}
+        onMomentumScrollEnd={() => prepareRevealSnapshot()}
         keyboardShouldPersistTaps="handled">
         {error ? <Text className="text-destructive">Unable to load settings.</Text> : null}
         {settings ? <View className="gap-8">
@@ -54,14 +61,15 @@ export function SettingsScreen() {
             <Text className="text-sm">Theme</Text>
             <View className="flex-row gap-2">
               {(['system', 'light', 'dark'] as ThemePreference[]).map((theme) => {
-                const isSelected = preference === theme;
+                const isSelected = selectedPreference === theme;
                 return (
                   <Button
                     key={theme}
                     variant={isSelected ? 'default' : 'outline'}
                     className="flex-1"
-                    onPressIn={() => prepareSnapshot()}
-                    onPress={() => update({ theme })}
+                    onPress={(e) =>
+                      update({ theme }, { x: e.nativeEvent.pageX, y: e.nativeEvent.pageY })
+                    }
                     accessibilityState={{ selected: isSelected }}>
                     <Text>{theme.charAt(0).toUpperCase() + theme.slice(1)}</Text>
                   </Button>

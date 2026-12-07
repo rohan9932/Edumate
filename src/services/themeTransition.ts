@@ -1,27 +1,14 @@
-import { File } from 'expo-file-system';
+import { makeImageFromView, type SkImage } from '@shopify/react-native-skia';
 import type * as React from 'react';
-import { Image, type View } from 'react-native';
-import { captureRef } from 'react-native-view-shot';
+import type { View } from 'react-native';
 
 import { updateSettings } from '@/db/repositories/settings';
 import type { ThemePreference } from '@/lib/theme';
 
-export const FADE_DURATION_MS = 220;
-export const HARD_TIMEOUT_MS = 1000;
+export const REVEAL_DURATION_MS = 600;
+export const HARD_TIMEOUT_MS = 1800;
 
 const DIAG_ENABLED = process.env.EXPO_PUBLIC_THEME_DIAG === '1';
-
-export function deleteTempSnapshot(uri: string | null): void {
-  if (!uri) return;
-  try {
-    const file = new File(uri);
-    if (file.exists) {
-      file.delete();
-    }
-  } catch {
-    // Ignore temp file cleanup errors
-  }
-}
 
 export function logThemeDiag(
   runId: number,
@@ -34,21 +21,25 @@ export function logThemeDiag(
   console.log(`[ThemeDiag #${runId}] +${elapsed}ms ${stage}${extra ? ` (${extra})` : ''}`);
 }
 
-export async function captureAndPrefetchSnapshot(
-  rootRef: React.RefObject<React.ComponentRef<typeof View> | null>,
-  runId: number,
-  startMs: number
-): Promise<string> {
-  logThemeDiag(runId, startMs, 'snapshot start');
-  const uri = await captureRef(rootRef as Parameters<typeof captureRef>[0], {
-    format: 'jpg',
-    quality: 0.85,
-    result: 'tmpfile',
-  });
-  logThemeDiag(runId, startMs, 'snapshot ready');
-  await Image.prefetch(uri);
-  logThemeDiag(runId, startMs, 'prefetch done');
-  return uri;
+export function disposeSkImage(image: SkImage | null | undefined): void {
+  if (!image) return;
+  try {
+    image.dispose();
+  } catch {
+    // Ignore already-disposed image
+  }
+}
+
+export async function captureViewInMemory(
+  rootRef: React.RefObject<React.ComponentRef<typeof View> | null>
+): Promise<{ image: SkImage | null; captureMs: number }> {
+  const captureStart = performance.now();
+  if (!rootRef.current) {
+    return { image: null, captureMs: 0 };
+  }
+  const image = await makeImageFromView(rootRef as unknown as React.RefObject<React.Component>);
+  const captureMs = Math.round(performance.now() - captureStart);
+  return { image, captureMs };
 }
 
 export function persistThemeLater(next: ThemePreference, runId: number, t0: number): void {
@@ -60,7 +51,11 @@ export function persistThemeLater(next: ThemePreference, runId: number, t0: numb
       logThemeDiag(runId, t0, 'SQLite write end', `${Math.round(performance.now() - writeStart)}ms`);
     } catch {
       setTimeout(() => {
-        try { updateSettings({ theme: next }); } catch (err) { console.warn('[ThemeDiag] SQLite retry failed:', err); }
+        try {
+          updateSettings({ theme: next });
+        } catch (err) {
+          console.warn('[ThemeDiag] SQLite retry failed:', err);
+        }
       }, 150);
     }
   }, 0);
