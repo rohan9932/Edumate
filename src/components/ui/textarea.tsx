@@ -1,8 +1,6 @@
-import { useColorScheme } from 'nativewind';
 import * as React from 'react';
 import { Platform, TextInput } from 'react-native';
 
-import { INPUT_PLACEHOLDER_COLORS } from '@/lib/theme';
 import { cn } from '@/lib/utils';
 
 function Textarea({
@@ -15,9 +13,7 @@ function Textarea({
   onBlur,
   ...props
 }: React.ComponentProps<typeof TextInput> & React.RefAttributes<TextInput>) {
-  const { colorScheme } = useColorScheme();
   const [isFocused, setIsFocused] = React.useState(false);
-  const resolvedTheme = colorScheme === 'dark' ? 'dark' : 'light';
 
   return (
     <TextInput
@@ -30,8 +26,8 @@ function Textarea({
         props.editable === false && 'opacity-50',
         className
       )}
-      placeholderClassName={cn('text-muted-foreground', placeholderClassName)}
-      placeholderTextColor={placeholderTextColor ?? INPUT_PLACEHOLDER_COLORS[resolvedTheme]}
+      placeholderClassName={cn('text-muted-foreground dark:text-foreground/75', placeholderClassName)}
+      placeholderTextColor={placeholderTextColor}
       multiline={multiline}
       numberOfLines={numberOfLines}
       textAlignVertical="top"

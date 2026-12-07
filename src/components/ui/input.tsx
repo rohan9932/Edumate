@@ -1,8 +1,6 @@
-import { useColorScheme } from 'nativewind';
 import * as React from 'react';
 import { Platform, TextInput } from 'react-native';
 
-import { INPUT_PLACEHOLDER_COLORS } from '@/lib/theme';
 import { cn } from '@/lib/utils';
 
 function Input({
@@ -12,9 +10,7 @@ function Input({
   onBlur,
   ...props
 }: React.ComponentProps<typeof TextInput> & React.RefAttributes<TextInput>) {
-  const { colorScheme } = useColorScheme();
   const [isFocused, setIsFocused] = React.useState(false);
-  const resolvedTheme = colorScheme === 'dark' ? 'dark' : 'light';
 
   return (
     <TextInput
@@ -32,11 +28,11 @@ function Input({
             'focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px]',
             'aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive'
           ),
-          native: 'placeholder:text-muted-foreground',
+          native: 'placeholder:text-muted-foreground dark:placeholder:text-foreground/75',
         }),
         className
       )}
-      placeholderTextColor={placeholderTextColor ?? INPUT_PLACEHOLDER_COLORS[resolvedTheme]}
+      placeholderTextColor={placeholderTextColor}
       onFocus={(event) => {
         setIsFocused(true);
         onFocus?.(event);
