@@ -1,7 +1,6 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const {
-  withAndroidManifest,
   withDangerousMod,
   withMainActivity,
   withMainApplication,
@@ -9,9 +8,7 @@ const {
 
 const THEME_MODULE_KT = `package com.edumate.app
 
-import android.content.ComponentName
 import android.content.Context
-import android.content.pm.PackageManager
 import com.facebook.react.bridge.ReactApplicationContext
 import com.facebook.react.bridge.ReactContextBaseJavaModule
 import com.facebook.react.bridge.ReactMethod
@@ -23,35 +20,11 @@ class ThemeAppearanceModule(reactContext: ReactApplicationContext) :
 
   @ReactMethod
   fun setThemeAppearance(preference: String, resolvedTheme: String) {
-    val context = reactApplicationContext
-    context
+    reactApplicationContext
       .getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
       .edit()
       .putString(KEY_PREFERENCE, preference)
       .apply()
-
-    val useDarkIcon = resolvedTheme == "dark"
-    val pm = context.packageManager
-    val lightComponent = ComponentName(context.packageName, "\${context.packageName}.MainActivityLight")
-    val darkComponent = ComponentName(context.packageName, "\${context.packageName}.MainActivityDark")
-
-    val targetLightState = if (useDarkIcon) {
-      PackageManager.COMPONENT_ENABLED_STATE_DISABLED
-    } else {
-      PackageManager.COMPONENT_ENABLED_STATE_ENABLED
-    }
-    val targetDarkState = if (useDarkIcon) {
-      PackageManager.COMPONENT_ENABLED_STATE_ENABLED
-    } else {
-      PackageManager.COMPONENT_ENABLED_STATE_DISABLED
-    }
-
-    if (pm.getComponentEnabledSetting(lightComponent) != targetLightState) {
-      pm.setComponentEnabledSetting(lightComponent, targetLightState, PackageManager.DONT_KILL_APP)
-    }
-    if (pm.getComponentEnabledSetting(darkComponent) != targetDarkState) {
-      pm.setComponentEnabledSetting(darkComponent, targetDarkState, PackageManager.DONT_KILL_APP)
-    }
   }
 
   companion object {
@@ -77,20 +50,13 @@ class ThemeAppearancePackage : ReactPackage {
 }
 `;
 
-function withThemeAppearanceAssets(config) {
+function withThemeAppearanceModules(config) {
   return withDangerousMod(config, [
     'android',
     async (modConfig) => {
       const root = modConfig.modRequest.projectRoot;
       const pkg = modConfig.android?.package || 'com.edumate.app';
       const pkgPath = pkg.split('.').join(path.sep);
-
-      const drawableDir = path.join(root, 'android', 'app', 'src', 'main', 'res', 'drawable-nodpi');
-      fs.mkdirSync(drawableDir, { recursive: true });
-      const darkIconSrc = path.join(root, 'edumate-icon', 'icon-dark.png');
-      if (fs.existsSync(darkIconSrc)) {
-        fs.copyFileSync(darkIconSrc, path.join(drawableDir, 'ic_launcher_dark.png'));
-      }
 
       const javaDir = path.join(root, 'android', 'app', 'src', 'main', 'java', pkgPath);
       fs.mkdirSync(javaDir, { recursive: true });
@@ -100,56 +66,6 @@ function withThemeAppearanceAssets(config) {
       return modConfig;
     },
   ]);
-}
-
-function withThemeAppearanceManifest(config) {
-  return withAndroidManifest(config, (modConfig) => {
-    const app = modConfig.modResults.manifest.application?.[0];
-    if (!app) return modConfig;
-
-    const activities = app.activity ?? [];
-    const mainActivity = activities.find((act) => act.$?.['android:name'] === '.MainActivity');
-    if (mainActivity && Array.isArray(mainActivity['intent-filter'])) {
-      mainActivity['intent-filter'] = mainActivity['intent-filter'].filter((filter) => {
-        const hasLauncher = (filter.category ?? []).some(
-          (c) => c.$?.['android:name'] === 'android.intent.category.LAUNCHER'
-        );
-        return !hasLauncher;
-      });
-    }
-
-    const existingAliases = (app['activity-alias'] ?? []).filter(
-      (alias) =>
-        alias.$?.['android:name'] !== '.MainActivityLight' &&
-        alias.$?.['android:name'] !== '.MainActivityDark'
-    );
-
-    const makeLauncherAlias = (name, enabled, icon) => ({
-      $: {
-        'android:name': name,
-        'android:enabled': enabled ? 'true' : 'false',
-        'android:exported': 'true',
-        'android:targetActivity': '.MainActivity',
-        'android:icon': icon,
-        'android:roundIcon': icon === '@mipmap/ic_launcher' ? '@mipmap/ic_launcher_round' : icon,
-        'android:label': '@string/app_name',
-      },
-      'intent-filter': [
-        {
-          action: [{ $: { 'android:name': 'android.intent.action.MAIN' } }],
-          category: [{ $: { 'android:name': 'android.intent.category.LAUNCHER' } }],
-        },
-      ],
-    });
-
-    app['activity-alias'] = [
-      ...existingAliases,
-      makeLauncherAlias('.MainActivityLight', true, '@mipmap/ic_launcher'),
-      makeLauncherAlias('.MainActivityDark', false, '@drawable/ic_launcher_dark'),
-    ];
-
-    return modConfig;
-  });
 }
 
 function withThemeAppearanceMainActivity(config) {
@@ -200,8 +116,7 @@ function withThemeAppearanceMainApplication(config) {
 }
 
 module.exports = function withThemeAppearance(config) {
-  config = withThemeAppearanceAssets(config);
-  config = withThemeAppearanceManifest(config);
+  config = withThemeAppearanceModules(config);
   config = withThemeAppearanceMainActivity(config);
   config = withThemeAppearanceMainApplication(config);
   return config;

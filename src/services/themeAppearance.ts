@@ -8,7 +8,7 @@ interface ThemeAppearanceNativeModule {
 
 const nativeModule = NativeModules.ThemeAppearance as ThemeAppearanceNativeModule | undefined;
 
-/** Persists theme preference for cold-start splash night mode and toggles Light/Dark Android launcher icon. */
+/** Persists theme preference for cold-start Android splash screen night mode. */
 export function syncNativeThemeAppearance(
   preference: ThemePreference,
   resolvedTheme: ResolvedTheme
