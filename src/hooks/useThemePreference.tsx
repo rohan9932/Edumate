@@ -48,25 +48,25 @@ export function ThemePreferenceProvider({ children }: { children: React.ReactNod
       fadeOpacity.stopAnimation();
 
       Animated.timing(fadeOpacity, {
-        toValue: 0.92,
-        duration: 110,
+        toValue: 1,
+        duration: 90,
         useNativeDriver: true,
       }).start(({ finished }) => {
         if (!finished || seq !== transitionSeqRef.current) return;
 
         colorScheme.set(next);
         void SystemUI.setBackgroundColorAsync(nextBg);
-        React.startTransition(() => {
-          setPreferenceState(next);
-        });
+        setPreferenceState(next);
 
         requestAnimationFrame(() => {
-          if (seq !== transitionSeqRef.current) return;
-          Animated.timing(fadeOpacity, {
-            toValue: 0,
-            duration: 170,
-            useNativeDriver: true,
-          }).start();
+          requestAnimationFrame(() => {
+            if (seq !== transitionSeqRef.current) return;
+            Animated.timing(fadeOpacity, {
+              toValue: 0,
+              duration: 160,
+              useNativeDriver: true,
+            }).start();
+          });
         });
       });
     },

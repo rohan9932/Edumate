@@ -12,11 +12,9 @@ const THEME_MODULE_KT = `package com.edumate.app
 import android.content.ComponentName
 import android.content.Context
 import android.content.pm.PackageManager
-import androidx.appcompat.app.AppCompatDelegate
 import com.facebook.react.bridge.ReactApplicationContext
 import com.facebook.react.bridge.ReactContextBaseJavaModule
 import com.facebook.react.bridge.ReactMethod
-import com.facebook.react.bridge.UiThreadUtil
 
 class ThemeAppearanceModule(reactContext: ReactApplicationContext) :
   ReactContextBaseJavaModule(reactContext) {
@@ -31,18 +29,6 @@ class ThemeAppearanceModule(reactContext: ReactApplicationContext) :
       .edit()
       .putString(KEY_PREFERENCE, preference)
       .apply()
-
-    val nightMode = when (preference) {
-      "light" -> AppCompatDelegate.MODE_NIGHT_NO
-      "dark" -> AppCompatDelegate.MODE_NIGHT_YES
-      else -> AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM
-    }
-
-    UiThreadUtil.runOnUiThread {
-      if (AppCompatDelegate.getDefaultNightMode() != nightMode) {
-        AppCompatDelegate.setDefaultNightMode(nightMode)
-      }
-    }
 
     val useDarkIcon = resolvedTheme == "dark"
     val pm = context.packageManager
