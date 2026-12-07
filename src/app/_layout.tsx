@@ -33,15 +33,16 @@ configureReanimatedLogger({
 SplashScreen.preventAutoHideAsync();
 
 function RootNavigator() {
-  const { navTheme, resolvedTheme } = useThemePreference();
+  const { navTheme, resolvedTheme, themeLoaded } = useThemePreference();
   const { isReady: dbReady, error: dbError } = useDbStatus();
 
-  const bootReady = dbReady || Boolean(dbError);
+  const bootReady = (dbReady && themeLoaded) || Boolean(dbError);
   const permissionsRequestedRef = React.useRef(false);
 
   React.useEffect(() => {
-    SystemUI.setBackgroundColorAsync(resolvedTheme === 'dark' ? '#0a0a0a' : '#ffffff');
-  }, [resolvedTheme]);
+    if (!themeLoaded) return;
+    void SystemUI.setBackgroundColorAsync(resolvedTheme === 'dark' ? '#09090B' : '#FAFAFA');
+  }, [themeLoaded, resolvedTheme]);
 
   React.useEffect(() => {
     if (bootReady) {

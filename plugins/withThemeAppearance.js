@@ -104,10 +104,31 @@ function withThemeAppearanceMainActivity(config) {
 function withThemeAppearanceMainApplication(config) {
   return withMainApplication(config, (modConfig) => {
     let contents = modConfig.modResults.contents;
+    if (!contents.includes('import androidx.appcompat.app.AppCompatDelegate')) {
+      contents = contents.replace(
+        'import android.app.Application',
+        'import android.app.Application\nimport android.content.Context\nimport androidx.appcompat.app.AppCompatDelegate'
+      );
+    }
     if (!contents.includes('add(ThemeAppearancePackage())')) {
       contents = contents.replace(
         '// add(MyReactNativePackage())',
         '// add(MyReactNativePackage())\n          add(ThemeAppearancePackage())'
+      );
+    }
+    const appNightModeSnippet = `    val savedTheme = getSharedPreferences(ThemeAppearanceModule.PREFS_NAME, Context.MODE_PRIVATE)
+      .getString(ThemeAppearanceModule.KEY_PREFERENCE, "system")
+    AppCompatDelegate.setDefaultNightMode(
+      when (savedTheme) {
+        "light" -> AppCompatDelegate.MODE_NIGHT_NO
+        "dark" -> AppCompatDelegate.MODE_NIGHT_YES
+        else -> AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM
+      }
+    )`;
+    if (!contents.includes('ThemeAppearanceModule.PREFS_NAME')) {
+      contents = contents.replace(
+        'super.onCreate()',
+        `super.onCreate()\n${appNightModeSnippet}`
       );
     }
     modConfig.modResults.contents = contents;

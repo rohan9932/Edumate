@@ -1,7 +1,15 @@
 import * as SystemUI from 'expo-system-ui';
 import { colorScheme } from 'nativewind';
 import * as React from 'react';
-import { Animated, Appearance, StyleSheet, useColorScheme as useSystemColorScheme, View } from 'react-native';
+import {
+  Animated,
+  Appearance,
+  Easing,
+  InteractionManager,
+  StyleSheet,
+  useColorScheme as useSystemColorScheme,
+  View,
+} from 'react-native';
 
 import { useDbStatus } from '@/db/DbProvider';
 import { getSettings } from '@/db/repositories/settings';
@@ -19,6 +27,7 @@ import {
 interface ThemeContextValue {
   preference: ThemePreference;
   resolvedTheme: ResolvedTheme;
+  themeLoaded: boolean;
   tokens: ThemeTokens;
   navTheme: (typeof NAV_THEME)['light'];
   setPreference: (next: ThemePreference) => void;
@@ -30,6 +39,7 @@ const ThemePreferenceContext = React.createContext<ThemeContextValue | null>(nul
 export function ThemePreferenceProvider({ children }: { children: React.ReactNode }) {
   const { isReady } = useDbStatus();
   const [preference, setPreferenceState] = React.useState<ThemePreference>('system');
+  const [themeLoaded, setThemeLoaded] = React.useState(false);
   const systemScheme = useSystemColorScheme();
 
   const [fadeOpacity] = React.useState(() => new Animated.Value(0));
@@ -49,7 +59,8 @@ export function ThemePreferenceProvider({ children }: { children: React.ReactNod
 
       Animated.timing(fadeOpacity, {
         toValue: 1,
-        duration: 90,
+        duration: 130,
+        easing: Easing.out(Easing.cubic),
         useNativeDriver: true,
       }).start(({ finished }) => {
         if (!finished || seq !== transitionSeqRef.current) return;
@@ -58,12 +69,13 @@ export function ThemePreferenceProvider({ children }: { children: React.ReactNod
         void SystemUI.setBackgroundColorAsync(nextBg);
         setPreferenceState(next);
 
-        requestAnimationFrame(() => {
+        InteractionManager.runAfterInteractions(() => {
           requestAnimationFrame(() => {
             if (seq !== transitionSeqRef.current) return;
             Animated.timing(fadeOpacity, {
               toValue: 0,
-              duration: 160,
+              duration: 240,
+              easing: Easing.inOut(Easing.cubic),
               useNativeDriver: true,
             }).start();
           });
@@ -77,29 +89,36 @@ export function ThemePreferenceProvider({ children }: { children: React.ReactNod
     if (!isReady) return;
     let active = true;
     void Promise.resolve().then(() => {
+      if (!active) return;
       const stored = getSettings();
-      if (active && stored) {
+      if (stored) {
+        const nextResolved = resolveThemeMode(stored.theme, Appearance.getColorScheme());
         colorScheme.set(stored.theme);
+        void SystemUI.setBackgroundColorAsync(nextResolved === 'dark' ? '#09090B' : '#FAFAFA');
         setPreferenceState(stored.theme);
       }
+      setThemeLoaded(true);
     });
-    return () => { active = false; };
+    return () => {
+      active = false;
+    };
   }, [isReady]);
 
   React.useEffect(() => {
-    if (!isReady) return;
+    if (!isReady || !themeLoaded) return;
     syncNativeThemeAppearance(preference, resolvedTheme);
-  }, [isReady, preference, resolvedTheme]);
+  }, [isReady, themeLoaded, preference, resolvedTheme]);
 
   const value = React.useMemo<ThemeContextValue>(
     () => ({
       preference,
       resolvedTheme,
+      themeLoaded,
       tokens: getThemeTokens(resolvedTheme),
       navTheme: NAV_THEME[resolvedTheme],
       setPreference,
     }),
-    [preference, resolvedTheme, setPreference]
+    [preference, resolvedTheme, themeLoaded, setPreference]
   );
 
   return (
