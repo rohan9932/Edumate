@@ -1,5 +1,6 @@
 import * as React from "react";
 import { ScrollView, View } from "react-native";
+import { PageSkeleton } from "@/components/common/PageSkeleton";
 import { DailyTasksSection } from "@/components/dashboard/DailyTasksSection";
 import { RingsSection } from "@/components/dashboard/RingsSection";
 import { TodaysClassesSection } from "@/components/dashboard/TodaysClassesSection";
@@ -12,6 +13,9 @@ import { useDashboard } from "@/hooks/dashboard/useDashboard";
 
 function DashboardContent({ onRetry }: { onRetry: () => void }) {
   const dashboard = useDashboard();
+  if (dashboard.isLoading) {
+    return <PageSkeleton variant="dashboard" />;
+  }
   return (
     <ScrollView contentContainerStyle={{ paddingBottom: 32 }}>
       {dashboard.error ? (

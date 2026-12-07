@@ -1,4 +1,3 @@
-import { useLiveQuery } from 'drizzle-orm/expo-sqlite';
 import * as React from 'react';
 import { AppState } from 'react-native';
 
@@ -6,6 +5,7 @@ import {
   activeNotificationsQuery,
   type NotificationRecord,
 } from '@/db/repositories/notifications';
+import { useCachedLiveQuery } from '@/hooks/useCachedLiveQuery';
 import {
   checkExactAlarmPermission,
   ensureNotificationPermission,
@@ -18,7 +18,10 @@ import {
 
 /** Provides live notification history (fireAt <= now, not cancelled) and permission state. */
 export function useNotifications() {
-  const { data: activeRows } = useLiveQuery(activeNotificationsQuery());
+  const { data: activeRows, isLoading } = useCachedLiveQuery<NotificationRecord[]>(
+    'notifications:active',
+    activeNotificationsQuery()
+  );
   const [nowMs, setNowMs] = React.useState(() => Date.now());
   const [permission, setPermission] = React.useState<NotificationPermissionResult>({
     granted: true,
@@ -65,6 +68,7 @@ export function useNotifications() {
 
   return {
     history,
+    isLoading,
     permission,
     exactAlarm,
     requestPermission,

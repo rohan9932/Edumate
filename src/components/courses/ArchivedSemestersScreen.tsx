@@ -5,6 +5,7 @@ import { Pressable, ScrollView, View } from 'react-native';
 
 import { ConfirmModal } from '@/components/common/ConfirmModal';
 import { EmptyState } from '@/components/common/EmptyState';
+import { PageSkeleton } from '@/components/common/PageSkeleton';
 import { ScreenShell } from '@/components/layout/ScreenShell';
 import { TopBar } from '@/components/layout/TopBar';
 import { Button } from '@/components/ui/button';
@@ -24,7 +25,7 @@ function goBackOrCourses() {
 
 /** Read-only list of archived semesters, ordered newest first, with Revive and Delete all actions. */
 export function ArchivedSemestersScreen() {
-  const { archived, activeSemester, revive, deleteAllArchived } = useArchivedSemesters();
+  const { archived, activeSemester, isLoading, revive, deleteAllArchived } = useArchivedSemesters();
   const [reviveTarget, setReviveTarget] = React.useState<SemesterRecord | null>(null);
   const [deleteAllOpen, setDeleteAllOpen] = React.useState(false);
 
@@ -56,7 +57,9 @@ export function ArchivedSemestersScreen() {
         rightSlot={rightSlot}
       />
 
-      {archived.length === 0 ? (
+      {isLoading && archived.length === 0 ? (
+        <PageSkeleton variant="list" />
+      ) : archived.length === 0 ? (
         <View className="flex-1 justify-center">
           <EmptyState
             icon={Archive}

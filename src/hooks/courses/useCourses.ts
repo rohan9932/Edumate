@@ -1,4 +1,3 @@
-import { useLiveQuery } from 'drizzle-orm/expo-sqlite';
 import * as React from 'react';
 
 import {
@@ -14,12 +13,14 @@ import {
   type SemesterRecord,
   type UpdateCourseInput,
 } from '@/db/repositories/courses';
+import { useCachedLiveQuery } from '@/hooks/useCachedLiveQuery';
 import { requestCalendarSync } from '@/services/googleCalendar';
 import { triggerLightHaptic } from '@/services/haptics';
 import { requestReconcile } from '@/services/notifications';
 
 export interface UseCoursesResult {
   activeSemester: SemesterRecord | null;
+  isLoading: boolean;
   courses: CourseRecord[];
   theoryCourses: CourseRecord[];
   labCourses: CourseRecord[];
@@ -32,11 +33,17 @@ export interface UseCoursesResult {
 
 /** Provides live active semester, Theory/Lab grouped courses, and semester/course mutations. */
 export function useCourses(): UseCoursesResult {
-  const { data: semesterRows } = useLiveQuery(activeSemesterQuery());
+  const { data: semesterRows, isLoading: semesterLoading } =
+    useCachedLiveQuery<SemesterRecord[]>('semester:active', activeSemesterQuery());
   const activeSemester = semesterRows[0] ?? null;
   const semesterId = activeSemester?.id ?? -1;
 
-  const { data: courseRows } = useLiveQuery(coursesBySemesterQuery(semesterId), [semesterId]);
+  const { data: courseRows, isLoading: coursesLoading } = useCachedLiveQuery<CourseRecord[]>(
+    semesterId > 0 ? `courses:semester:${semesterId}` : null,
+    coursesBySemesterQuery(semesterId),
+    [semesterId]
+  );
+  const isLoading = semesterLoading || coursesLoading;
 
   const theoryCourses = React.useMemo(
     () => courseRows.filter((course) => course.type === 'theory'),
@@ -90,6 +97,7 @@ export function useCourses(): UseCoursesResult {
 
   return {
     activeSemester,
+    isLoading,
     courses: courseRows,
     theoryCourses,
     labCourses,

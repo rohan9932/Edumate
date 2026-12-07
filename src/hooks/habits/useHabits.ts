@@ -1,4 +1,3 @@
-import { useLiveQuery } from 'drizzle-orm/expo-sqlite';
 import * as React from 'react';
 import { AppState } from 'react-native';
 
@@ -11,9 +10,12 @@ import {
   toggleHabitToday,
   updateHabit,
   type CreateHabitInput,
+  type HabitLogRecord,
   type HabitRecord,
+  type HabitScheduleRecord,
   type UpdateHabitInput,
 } from '@/db/repositories/habits';
+import { useCachedLiveQuery } from '@/hooks/useCachedLiveQuery';
 import { getTodayDateString } from '@/lib/dates';
 import {
   buildCurrentMonthHeatmap,
@@ -41,9 +43,16 @@ export interface HabitItemView {
 
 /** Provides live habits with versioned schedules, streaks, current-month heatmaps, and CRUD. */
 export function useHabits() {
-  const { data: habitRows } = useLiveQuery(allHabitsQuery());
-  const { data: scheduleRows } = useLiveQuery(allHabitSchedulesQuery());
-  const { data: logRows } = useLiveQuery(allHabitLogsQuery());
+  const { data: habitRows, isLoading: habitsLoading } = useCachedLiveQuery<HabitRecord[]>('habits:all', allHabitsQuery());
+  const { data: scheduleRows, isLoading: schedulesLoading } = useCachedLiveQuery<HabitScheduleRecord[]>(
+    'habitSchedules:all',
+    allHabitSchedulesQuery()
+  );
+  const { data: logRows, isLoading: logsLoading } = useCachedLiveQuery<HabitLogRecord[]>(
+    'habitLogs:all',
+    allHabitLogsQuery()
+  );
+  const isLoading = habitsLoading || schedulesLoading || logsLoading;
   const [todayDateStr, setTodayDateStr] = React.useState(() => getTodayDateString());
 
   React.useEffect(() => {
@@ -140,6 +149,7 @@ export function useHabits() {
   return {
     items,
     completionTrend,
+    isLoading,
     todayDateStr,
     addHabit,
     editHabit,

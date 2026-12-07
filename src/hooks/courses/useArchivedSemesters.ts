@@ -1,4 +1,3 @@
-import { useLiveQuery } from 'drizzle-orm/expo-sqlite';
 import * as React from 'react';
 
 import {
@@ -17,12 +16,16 @@ import {
   deleteArchivedSemesters,
   reviveSemester,
   semesterByIdQuery,
+  type CourseRecord,
   type SemesterRecord,
 } from '@/db/repositories/courses';
 import {
   routineEntriesWithCoursesQuery,
   routineSettingsBySemesterQuery,
+  type RoutineEntryWithCourse,
+  type RoutineSettingsRecord,
 } from '@/db/repositories/routine';
+import { useCachedLiveQuery } from '@/hooks/useCachedLiveQuery';
 import { buildRoutineSlots, DEFAULT_ACTIVE_DAYS, parseActiveDays } from '@/lib/routine';
 import { triggerLightHaptic } from '@/services/haptics';
 import { requestReconcile } from '@/services/notifications';
@@ -40,9 +43,13 @@ export interface ArchivedCourseItems {
 
 /** Lists all archived semesters (newest first) with course counts, plus revive and delete-all actions. */
 export function useArchivedSemesters() {
-  const { data: semesters } = useLiveQuery(archivedSemestersQuery());
-  const { data: activeRows } = useLiveQuery(activeSemesterQuery());
-  const { data: courses } = useLiveQuery(allCoursesQuery());
+  const { data: semesters, isLoading: semestersLoading } =
+    useCachedLiveQuery<SemesterRecord[]>('semesters:archived', archivedSemestersQuery());
+  const { data: activeRows, isLoading: activeLoading } =
+    useCachedLiveQuery<SemesterRecord[]>('semester:active', activeSemesterQuery());
+  const { data: courses, isLoading: coursesLoading } =
+    useCachedLiveQuery<CourseRecord[]>('courses:all', allCoursesQuery());
+  const isLoading = semestersLoading || activeLoading || coursesLoading;
 
   const activeSemester = activeRows[0] ?? null;
 
@@ -71,6 +78,7 @@ export function useArchivedSemesters() {
   return {
     archived,
     activeSemester,
+    isLoading,
     revive,
     deleteAllArchived,
   };
@@ -80,15 +88,34 @@ export function useArchivedSemesters() {
 export function useArchivedSemesterDetail(semesterId: number) {
   const validId = Number.isInteger(semesterId) && semesterId > 0 ? semesterId : -1;
 
-  const { data: semesterRows } = useLiveQuery(semesterByIdQuery(validId), [validId]);
-  const { data: courses } = useLiveQuery(coursesBySemesterQuery(validId), [validId]);
-  const { data: topics } = useLiveQuery(allTopicsQuery());
-  const { data: assignments } = useLiveQuery(allAssignmentsQuery());
-  const { data: exams } = useLiveQuery(allExamsQuery());
-  const { data: settingsRows } = useLiveQuery(routineSettingsBySemesterQuery(validId), [validId]);
-  const { data: routineEntries } = useLiveQuery(routineEntriesWithCoursesQuery(validId), [
-    validId,
-  ]);
+  const { data: semesterRows, isLoading: semLoading } = useCachedLiveQuery<SemesterRecord[]>(
+    validId > 0 ? `semester:${validId}` : null,
+    semesterByIdQuery(validId),
+    [validId]
+  );
+  const { data: courses, isLoading: coursesLoading } = useCachedLiveQuery<CourseRecord[]>(
+    validId > 0 ? `courses:semester:${validId}` : null,
+    coursesBySemesterQuery(validId),
+    [validId]
+  );
+  const { data: topics, isLoading: topicsLoading } =
+    useCachedLiveQuery<TopicRecord[]>('topics:all', allTopicsQuery());
+  const { data: assignments, isLoading: assignmentsLoading } =
+    useCachedLiveQuery<AssignmentRecord[]>('assignments:all', allAssignmentsQuery());
+  const { data: exams, isLoading: examsLoading } =
+    useCachedLiveQuery<ExamRecord[]>('exams:all', allExamsQuery());
+  const { data: settingsRows, isLoading: settingsLoading } = useCachedLiveQuery<RoutineSettingsRecord[]>(
+    validId > 0 ? `routineSettings:${validId}` : null,
+    routineSettingsBySemesterQuery(validId),
+    [validId]
+  );
+  const { data: routineEntries, isLoading: entriesLoading } = useCachedLiveQuery<RoutineEntryWithCourse[]>(
+    validId > 0 ? `routineEntries:${validId}` : null,
+    routineEntriesWithCoursesQuery(validId),
+    [validId]
+  );
+  const isLoading =
+    semLoading || coursesLoading || topicsLoading || assignmentsLoading || examsLoading || settingsLoading || entriesLoading;
 
   const semester = semesterRows[0] ?? null;
   const routineSettings = settingsRows[0] ?? null;
@@ -146,6 +173,7 @@ export function useArchivedSemesterDetail(semesterId: number) {
 
   return {
     semester,
+    isLoading,
     theoryCourses,
     labCourses,
     itemsByCourseId,

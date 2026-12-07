@@ -7,6 +7,7 @@ import { View } from 'react-native';
 import { ConfirmModal } from '@/components/common/ConfirmModal';
 import { EmptyState } from '@/components/common/EmptyState';
 import { FloatingAddButton } from '@/components/common/FloatingAddButton';
+import { PageSkeleton } from '@/components/common/PageSkeleton';
 import { HabitCard } from '@/components/habits/HabitCard';
 import { HabitFormModal, type HabitFormValues } from '@/components/habits/HabitFormModal';
 import { HabitStreakGraph } from '@/components/habits/HabitStreakGraph';
@@ -16,7 +17,7 @@ import { useHabits, type HabitItemView } from '@/hooks/habits/useHabits';
 
 /** Main Habits tab screen with FlashList of HabitCards, today-only marking, and HabitFormModal. */
 export function HabitsScreen() {
-  const { items, completionTrend, editHabit, toggleToday, removeHabit } = useHabits();
+  const { items, completionTrend, isLoading, editHabit, toggleToday, removeHabit } = useHabits();
   const [formOpen, setFormOpen] = React.useState(false);
   const [editingItem, setEditingItem] = React.useState<HabitItemView | null>(null);
   const [deleteTarget, setDeleteTarget] = React.useState<HabitItemView | null>(null);
@@ -65,7 +66,9 @@ export function HabitsScreen() {
         </View>
       ) : null}
 
-      {items.length === 0 ? (
+      {isLoading && items.length === 0 ? (
+        <PageSkeleton variant="list" />
+      ) : items.length === 0 ? (
         <View className="flex-1 justify-center">
           <EmptyState
             icon={Flame}
