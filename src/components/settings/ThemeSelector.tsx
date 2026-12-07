@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { Appearance, Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 import Animated, {
   Easing,
   interpolateColor,
@@ -11,10 +11,9 @@ import Animated, {
 } from 'react-native-reanimated';
 
 import { SettingsHeading } from '@/components/settings/SettingsRows';
-import { resolveThemeMode, type ResolvedTheme, type ThemePreference } from '@/lib/theme';
+import type { ResolvedTheme, ThemePreference } from '@/lib/theme';
 
 const THEME_OPTIONS: ThemePreference[] = ['system', 'light', 'dark'];
-const ANIM_CONFIG = { duration: 200, easing: Easing.out(Easing.quad) };
 
 interface ThemeOptionButtonProps {
   index: number;
@@ -59,9 +58,7 @@ const ThemeOptionButton = React.memo(function ThemeOptionButton({
   });
 
   const handlePress = React.useCallback(() => {
-    const nextResolved = resolveThemeMode(theme, Appearance.getColorScheme());
     activeIndex.set(index);
-    darkProgress.set(withTiming(nextResolved === 'dark' ? 1 : 0, ANIM_CONFIG));
     pressScale.set(
       withSequence(
         withTiming(0.96, { duration: 70, easing: Easing.out(Easing.quad) }),
@@ -69,7 +66,7 @@ const ThemeOptionButton = React.memo(function ThemeOptionButton({
       )
     );
     onSelect(theme);
-  }, [activeIndex, darkProgress, index, onSelect, pressScale, theme]);
+  }, [activeIndex, index, onSelect, pressScale, theme]);
 
   return (
     <Pressable onPress={handlePress} style={styles.pressable} accessibilityRole="button">
@@ -98,7 +95,7 @@ export const ThemeSelector = React.memo(function ThemeSelector({
   React.useEffect(() => {
     const idx = Math.max(0, THEME_OPTIONS.indexOf(selectedPreference));
     if (activeIndex.value !== idx) activeIndex.set(idx);
-    darkProgress.set(withTiming(resolvedTheme === 'dark' ? 1 : 0, ANIM_CONFIG));
+    darkProgress.set(resolvedTheme === 'dark' ? 1 : 0);
   }, [activeIndex, darkProgress, resolvedTheme, selectedPreference]);
 
   return (
