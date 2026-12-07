@@ -51,8 +51,6 @@ export function SettingsScreen() {
       <TopBar variant="secondary" title="Settings" onBack={goBackSafe} className="px-6" />
       <ScrollView
         contentContainerStyle={{ paddingHorizontal: 24, paddingTop: 16, paddingBottom: 32 }}
-        onScrollEndDrag={() => prepareRevealSnapshot()}
-        onMomentumScrollEnd={() => prepareRevealSnapshot()}
         keyboardShouldPersistTaps="handled">
         {error ? <Text className="text-destructive">Unable to load settings.</Text> : null}
         {settings ? <View className="gap-8">
