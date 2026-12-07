@@ -110,11 +110,11 @@ export default function RootLayout() {
     <GestureHandlerRootView style={{ flex: 1 }}>
       <SafeAreaProvider>
         <DbProvider>
-          <ThemePreferenceProvider>
-            <SwipeLockProvider>
+          <SwipeLockProvider>
+            <ThemePreferenceProvider>
               <RootNavigator />
-            </SwipeLockProvider>
-          </ThemePreferenceProvider>
+            </ThemePreferenceProvider>
+          </SwipeLockProvider>
         </DbProvider>
       </SafeAreaProvider>
     </GestureHandlerRootView>

@@ -23,7 +23,7 @@ function goBackSafe() {
 
 export function SettingsScreen() {
   const { settings, update, error } = useSettings();
-  const { preference, prepareSnapshot } = useThemePreference();
+  const { selectedPreference } = useThemePreference();
   const [permissionDenied, setPermissionDenied] = React.useState(false);
   React.useEffect(() => {
     let active = true;
@@ -54,14 +54,15 @@ export function SettingsScreen() {
             <Text className="text-sm">Theme</Text>
             <View className="flex-row gap-2">
               {(['system', 'light', 'dark'] as ThemePreference[]).map((theme) => {
-                const isSelected = preference === theme;
+                const isSelected = selectedPreference === theme;
                 return (
                   <Button
                     key={theme}
                     variant={isSelected ? 'default' : 'outline'}
                     className="flex-1"
-                    onPressIn={() => prepareSnapshot()}
-                    onPress={() => update({ theme })}
+                    onPress={(e) =>
+                      update({ theme }, { x: e.nativeEvent.pageX, y: e.nativeEvent.pageY })
+                    }
                     accessibilityState={{ selected: isSelected }}>
                     <Text>{theme.charAt(0).toUpperCase() + theme.slice(1)}</Text>
                   </Button>
