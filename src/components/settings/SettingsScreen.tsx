@@ -1,6 +1,4 @@
 import { router, useNavigation } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
-import { vars } from 'nativewind';
 import * as React from 'react';
 import { ScrollView, View } from 'react-native';
 
@@ -16,8 +14,8 @@ import { Button } from '@/components/ui/button';
 import { Text } from '@/components/ui/text';
 import type { SettingsUpdate } from '@/db/repositories/settings';
 import { useSettings } from '@/hooks/settings/useSettings';
-import { useSettingsTheme } from '@/hooks/useThemePreference';
-import { THEME_CSS_VARS, type ThemePreference } from '@/lib/theme';
+import { useThemePreference } from '@/hooks/useThemePreference';
+import type { ThemePreference } from '@/lib/theme';
 import { ensureNotificationPermission, getNotificationPermissionStatus, requestReconcile } from '@/services/notifications';
 
 function goBackSafe() {
@@ -27,14 +25,9 @@ function goBackSafe() {
 
 export function SettingsScreen() {
   const { settings, isLoading, update, error } = useSettings();
-  const { selectedPreference, localResolvedTheme, flushPendingTheme } = useSettingsTheme();
+  const { preference, resolvedTheme } = useThemePreference();
   const navigation = useNavigation();
   const [contentReady, setContentReady] = React.useState(false);
-
-  const localThemeVars = React.useMemo(
-    () => vars(THEME_CSS_VARS[localResolvedTheme]),
-    [localResolvedTheme]
-  );
 
   React.useEffect(() => {
     let done = false;
@@ -52,8 +45,6 @@ export function SettingsScreen() {
       unsub?.();
     };
   }, [navigation]);
-
-  React.useEffect(() => () => flushPendingTheme(), [flushPendingTheme]);
 
   const [permissionDenied, setPermissionDenied] = React.useState(false);
   React.useEffect(() => {
@@ -93,47 +84,44 @@ export function SettingsScreen() {
   }, [update]);
 
   return (
-    <View style={[{ flex: 1 }, localThemeVars]}>
-      <StatusBar style={localResolvedTheme === 'dark' ? 'light' : 'dark'} />
-      <ScreenShell edges={['top', 'bottom']} padded={false}>
-        <TopBar variant="secondary" title="Settings" onBack={goBackSafe} className="px-6" />
-        {!contentReady || (isLoading && !settings) ? (
-          <PageSkeleton variant="settings" />
-        ) : (
-          <ScrollView
-            contentContainerStyle={{ paddingHorizontal: 24, paddingTop: 16, paddingBottom: 32 }}
-            keyboardShouldPersistTaps="handled">
-            {error ? <Text className="text-destructive">Unable to load settings.</Text> : null}
-            {settings ? (
-              <View className="gap-8">
-                <ThemeSelector
-                  selectedPreference={selectedPreference}
-                  resolvedTheme={localResolvedTheme}
-                  onSelect={handleThemeSelect}
+    <ScreenShell edges={['top', 'bottom']} padded={false}>
+      <TopBar variant="secondary" title="Settings" onBack={goBackSafe} className="px-6" />
+      {!contentReady || (isLoading && !settings) ? (
+        <PageSkeleton variant="settings" />
+      ) : (
+        <ScrollView
+          contentContainerStyle={{ paddingHorizontal: 24, paddingTop: 16, paddingBottom: 32 }}
+          keyboardShouldPersistTaps="handled">
+          {error ? <Text className="text-destructive">Unable to load settings.</Text> : null}
+          {settings ? (
+            <View className="gap-8">
+              <ThemeSelector
+                selectedPreference={preference}
+                resolvedTheme={resolvedTheme}
+                onSelect={handleThemeSelect}
+              />
+              <View className="gap-2">
+                <SettingsHeading>FEEDBACK</SettingsHeading>
+                <SwitchRow
+                  label="Vibration (Haptics)"
+                  checked={settings.hapticsEnabled}
+                  onChange={handleHapticsChange}
                 />
-                <View className="gap-2">
-                  <SettingsHeading>FEEDBACK</SettingsHeading>
-                  <SwitchRow
-                    label="Vibration (Haptics)"
-                    checked={settings.hapticsEnabled}
-                    onChange={handleHapticsChange}
-                  />
-                </View>
-                <DashboardRingsSettings value={settings.dashboardRings} onChange={handleRingsChange} />
-                <NotificationSettings settings={settings} update={update} onToggle={toggleNotification} />
-                {permissionDenied ? (
-                  <Text className="text-sm text-destructive">Notification permission has not been granted.</Text>
-                ) : null}
-                <View className="gap-3">
-                  <SettingsHeading>DATA</SettingsHeading>
-                  <Button variant="outline" onPress={handleBackupPress}><Text>Backup</Text></Button>
-                </View>
-                <GoogleCalendarSettings settings={settings} />
               </View>
-            ) : null}
-          </ScrollView>
-        )}
-      </ScreenShell>
-    </View>
+              <DashboardRingsSettings value={settings.dashboardRings} onChange={handleRingsChange} />
+              <NotificationSettings settings={settings} update={update} onToggle={toggleNotification} />
+              {permissionDenied ? (
+                <Text className="text-sm text-destructive">Notification permission has not been granted.</Text>
+              ) : null}
+              <View className="gap-3">
+                <SettingsHeading>DATA</SettingsHeading>
+                <Button variant="outline" onPress={handleBackupPress}><Text>Backup</Text></Button>
+              </View>
+              <GoogleCalendarSettings settings={settings} />
+            </View>
+          ) : null}
+        </ScrollView>
+      )}
+    </ScreenShell>
   );
 }
