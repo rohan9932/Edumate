@@ -2,16 +2,18 @@ import * as React from 'react';
 import { Pressable, View } from 'react-native';
 
 import { ConfirmModal } from '@/components/common/ConfirmModal';
-import { DateTimePicker } from '@/components/common/DateTimePicker';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Text } from '@/components/ui/text';
 import type { RoutineEntryWithCourse, RoutineSettingsRecord } from '@/db/repositories/routine';
 import {
+  computeFixedWindowSlotCount,
   DAY_NAMES_SHORT,
   DEFAULT_ACTIVE_DAYS,
+  DEFAULT_LAB_SPAN_SLOTS,
   findOutOfBoundsEntryIds,
   parseActiveDays,
+  ROUTINE_START_TIME,
 } from '@/lib/routine';
 import { cn } from '@/lib/utils';
 
@@ -25,13 +27,14 @@ interface RoutineSetupFormProps {
     semesterName?: string;
     slotCount: number;
     slotDurationMin: number;
+    labSpanSlots: number;
     startTime: string;
     activeDays: number[];
     pruneEntryIds?: number[];
   }) => void;
 }
 
-/** Form for initial routine setup (with semester name if missing) or editing slot settings. */
+/** Form for fixed 8:00 AM–6:00 PM routine setup (slot duration, lab slot span, and active days). */
 export function RoutineSetupForm({
   hasSemester,
   initialSettings,
@@ -41,14 +44,11 @@ export function RoutineSetupForm({
   onSave,
 }: RoutineSetupFormProps) {
   const [semesterName, setSemesterName] = React.useState('');
-  const [slotCountText, setSlotCountText] = React.useState(
-    String(initialSettings?.slotCount ?? 8)
-  );
   const [durationText, setDurationText] = React.useState(
     String(initialSettings?.slotDurationMin ?? 50)
   );
-  const [startTime, setStartTime] = React.useState<string | null>(
-    initialSettings?.startTime ?? '08:00'
+  const [labSpanText, setLabSpanText] = React.useState(
+    String(initialSettings?.labSpanSlots ?? DEFAULT_LAB_SPAN_SLOTS)
   );
   const [activeDays, setActiveDays] = React.useState<number[]>(() =>
     initialSettings ? parseActiveDays(initialSettings.activeDays) : [...DEFAULT_ACTIVE_DAYS]
@@ -57,10 +57,17 @@ export function RoutineSetupForm({
   const [pendingPrune, setPendingPrune] = React.useState<{
     slotCount: number;
     slotDurationMin: number;
+    labSpanSlots: number;
     startTime: string;
     activeDays: number[];
     pruneEntryIds: number[];
   } | null>(null);
+
+  const parsedDuration = Number.parseInt(durationText.trim(), 10);
+  const previewSlots =
+    Number.isInteger(parsedDuration) && parsedDuration >= 30 && parsedDuration <= 240
+      ? computeFixedWindowSlotCount(parsedDuration)
+      : null;
 
   const toggleDay = (day: number) => {
     setActiveDays((prev) =>
@@ -75,18 +82,14 @@ export function RoutineSetupForm({
       setError('Semester name is required.');
       return;
     }
-    const slotCount = Number.parseInt(slotCountText.trim(), 10);
-    if (!Number.isInteger(slotCount) || slotCount < 1 || slotCount > 20) {
-      setError('Slots must be a whole number between 1 and 20.');
-      return;
-    }
     const slotDurationMin = Number.parseInt(durationText.trim(), 10);
-    if (!Number.isInteger(slotDurationMin) || slotDurationMin < 10 || slotDurationMin > 240) {
-      setError('Slot duration must be between 10 and 240 minutes.');
+    if (!Number.isInteger(slotDurationMin) || slotDurationMin < 30 || slotDurationMin > 240) {
+      setError('Class slot duration must be between 30 and 240 minutes.');
       return;
     }
-    if (!startTime) {
-      setError('First slot start time is required.');
+    const labSpanSlots = Number.parseInt(labSpanText.trim(), 10);
+    if (!Number.isInteger(labSpanSlots) || labSpanSlots < 1 || labSpanSlots > 6) {
+      setError('Lab slots must be a whole number between 1 and 6.');
       return;
     }
     if (activeDays.length === 0) {
@@ -94,6 +97,7 @@ export function RoutineSetupForm({
       return;
     }
 
+    const slotCount = computeFixedWindowSlotCount(slotDurationMin);
     const pruneEntryIds = initialSettings
       ? findOutOfBoundsEntryIds(existingEntries, slotCount, activeDays)
       : [];
@@ -102,7 +106,8 @@ export function RoutineSetupForm({
       setPendingPrune({
         slotCount,
         slotDurationMin,
-        startTime,
+        labSpanSlots,
+        startTime: ROUTINE_START_TIME,
         activeDays,
         pruneEntryIds,
       });
@@ -113,7 +118,8 @@ export function RoutineSetupForm({
       semesterName: hasSemester ? undefined : cleanSem,
       slotCount,
       slotDurationMin,
-      startTime,
+      labSpanSlots,
+      startTime: ROUTINE_START_TIME,
       activeDays,
     });
   };
@@ -136,18 +142,6 @@ export function RoutineSetupForm({
 
       <View className="flex-row gap-2.5">
         <View className="flex-1 gap-1.5">
-          <Text variant="small">Number of slots *</Text>
-          <Input
-            value={slotCountText}
-            onChangeText={(text) => {
-              setSlotCountText(text);
-              if (error) setError(null);
-            }}
-            keyboardType="number-pad"
-            placeholder="8"
-          />
-        </View>
-        <View className="flex-1 gap-1.5">
           <Text variant="small">Minutes per slot *</Text>
           <Input
             value={durationText}
@@ -159,18 +153,25 @@ export function RoutineSetupForm({
             placeholder="50"
           />
         </View>
+        <View className="flex-1 gap-1.5">
+          <Text variant="small">Lab slots (theory) *</Text>
+          <Input
+            value={labSpanText}
+            onChangeText={(text) => {
+              setLabSpanText(text);
+              if (error) setError(null);
+            }}
+            keyboardType="number-pad"
+            placeholder="3"
+          />
+        </View>
       </View>
 
-      <DateTimePicker
-        mode="time"
-        label="First slot start time *"
-        placeholder="8:00 AM"
-        value={startTime}
-        onChange={(next) => {
-          setStartTime(next);
-          if (error) setError(null);
-        }}
-      />
+      <Text variant="muted" className="text-xs">
+        {previewSlots
+          ? `Fixed 8:00 AM – 6:00 PM • ${previewSlots} slots (${parsedDuration} min each)`
+          : 'Fixed schedule window: 8:00 AM – 6:00 PM'}
+      </Text>
 
       <View className="gap-1.5">
         <Text variant="small">Active days</Text>
@@ -204,11 +205,11 @@ export function RoutineSetupForm({
 
       <View className="flex-row justify-end gap-2 pt-1">
         {onCancel ? (
-          <Button variant="ghost" onPress={onCancel}>
+          <Button variant="ghost" size="sm" onPress={onCancel}>
             <Text>Cancel</Text>
           </Button>
         ) : null}
-        <Button onPress={handleSubmit}>
+        <Button size="sm" onPress={handleSubmit}>
           <Text>{submitLabel}</Text>
         </Button>
       </View>

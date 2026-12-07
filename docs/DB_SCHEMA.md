@@ -197,9 +197,10 @@ erDiagram
 | --- | --- | --- | --- |
 | `id` | `INTEGER` | PK, autoincrement | |
 | `semester_id` | `INTEGER` | `NOT NULL UNIQUE`, FK → `semesters.id` `ON DELETE CASCADE` | One per semester |
-| `slot_count` | `INTEGER` | `NOT NULL` | e.g., `12` |
+| `slot_count` | `INTEGER` | `NOT NULL` | Auto-computed for 08:00–18:00 (`floor(600 / slot_duration_min)`), e.g., `12` |
 | `slot_duration_min` | `INTEGER` | `NOT NULL` | e.g., `50` |
-| `start_time` | `TEXT` | `NOT NULL DEFAULT '08:00'` | `HH:MM` (`PD-02`) |
+| `lab_span_slots` | `INTEGER` | `NOT NULL DEFAULT 3` | Theory-equivalent slots automatically taken by lab classes |
+| `start_time` | `TEXT` | `NOT NULL DEFAULT '08:00'` | Fixed `08:00` (`HH:MM`, 8:00 AM–6:00 PM window) |
 | `active_days` | `TEXT` | `NOT NULL DEFAULT '[0,1,2,3,4]'` | JSON array of weekday indices `0=Sun..6=Sat` (`PD-02`) |
 | `updated_at` | `INTEGER` | `NOT NULL` | Epoch ms |
 

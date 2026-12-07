@@ -17,6 +17,7 @@ export interface SaveRoutineSettingsInput {
   semesterId: number;
   slotCount: number;
   slotDurationMin: number;
+  labSpanSlots?: number;
   startTime: string;
   activeDays: number[];
   pruneEntryIds?: number[];
@@ -86,6 +87,7 @@ export function saveRoutineSettings(input: SaveRoutineSettingsInput): void {
         .set({
           slotCount: input.slotCount,
           slotDurationMin: input.slotDurationMin,
+          labSpanSlots: input.labSpanSlots ?? existing.labSpanSlots,
           startTime: input.startTime,
           activeDays: activeDaysJson,
           updatedAt: now,
@@ -100,6 +102,7 @@ export function saveRoutineSettings(input: SaveRoutineSettingsInput): void {
         semesterId: input.semesterId,
         slotCount: input.slotCount,
         slotDurationMin: input.slotDurationMin,
+        labSpanSlots: input.labSpanSlots ?? 3,
         startTime: input.startTime,
         activeDays: activeDaysJson,
         updatedAt: now,

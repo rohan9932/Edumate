@@ -2,7 +2,7 @@
 export const BACKUP_TABLES = {
   semesters: { id: 'i', name: 's', is_archived: 'b', created_at: 'i', archived_at: 'i?' },
   courses: { id: 'i', semester_id: 'i', name: 's', code: 's?', teacher_name: 's', overview: 's', credit: 'f', type: 's', created_at: 'i' },
-  routine_settings: { id: 'i', semester_id: 'i', slot_count: 'i', slot_duration_min: 'i', start_time: 's', active_days: 's', updated_at: 'i' },
+  routine_settings: { id: 'i', semester_id: 'i', slot_count: 'i', slot_duration_min: 'i', lab_span_slots: 'i', start_time: 's', active_days: 's', updated_at: 'i' },
   routine_entries: { id: 'i', semester_id: 'i', course_id: 'i', day_of_week: 'i', start_slot: 'i', span_slots: 'i', room: 's', stack_order: 'i' },
   topics: { id: 'i', course_id: 'i', title: 's', due_date: 's?', is_done: 'b', created_at: 'i' },
   assignments: { id: 'i', course_id: 'i', title: 's', description: 's?', status: 's', due_date: 's?', created_at: 'i' },

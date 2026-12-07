@@ -14,6 +14,7 @@ const DATES = new Set(['due_date', 'date', 'effective_from']);
 const RANGES: Record<string, readonly [number, number]> = {
   'routine_settings.slot_count': [1, 20],
   'routine_settings.slot_duration_min': [10, 240],
+  'routine_settings.lab_span_slots': [1, 10],
   'routine_entries.day_of_week': [0, 6],
   'routine_entries.start_slot': [0, 19],
   'routine_entries.span_slots': [1, 20],

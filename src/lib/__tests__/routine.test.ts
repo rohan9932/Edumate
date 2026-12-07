@@ -1,9 +1,11 @@
 import {
   buildRoutineSlots,
   checkEntryPlacement,
+  computeFixedWindowSlotCount,
   entriesOverlap,
   findOutOfBoundsEntryIds,
   parseActiveDays,
+  resolveCourseSpanSlots,
 } from '@/lib/routine';
 
 describe('routine helpers', () => {
@@ -73,5 +75,15 @@ describe('routine helpers', () => {
       [0, 1, 2, 3]
     );
     expect(pruned).toEqual([11, 12]);
+  });
+
+  it('computes fixed 8am-6pm slot count and automatic lab span up to remaining slots', () => {
+    expect(computeFixedWindowSlotCount(50)).toBe(12);
+    expect(computeFixedWindowSlotCount(60)).toBe(10);
+    expect(computeFixedWindowSlotCount(30)).toBe(20);
+    expect(resolveCourseSpanSlots('theory', 3, 0, 12)).toBe(1);
+    expect(resolveCourseSpanSlots('lab', 3, 2, 12)).toBe(3);
+    expect(resolveCourseSpanSlots('lab', 3, 10, 12)).toBe(2);
+    expect(resolveCourseSpanSlots('lab', 3, 11, 12)).toBe(1);
   });
 });
