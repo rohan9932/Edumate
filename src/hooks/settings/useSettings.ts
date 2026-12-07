@@ -7,7 +7,7 @@ import {
   type SettingsUpdate,
 } from '@/db/repositories/settings';
 import { useCachedLiveQuery } from '@/hooks/useCachedLiveQuery';
-import { useSettingsTheme } from '@/hooks/useThemePreference';
+import { useThemeActions } from '@/hooks/useThemePreference';
 import { triggerLightHaptic } from '@/services/haptics';
 import { requestReconcile } from '@/services/notifications';
 
@@ -16,7 +16,7 @@ export function useSettings() {
     'settings:singleton',
     settingsQuery()
   );
-  const { setPreference } = useSettingsTheme();
+  const { setPreference } = useThemeActions();
 
   const update = React.useCallback((values: SettingsUpdate) => {
     if (values.theme) {

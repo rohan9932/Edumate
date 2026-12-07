@@ -106,7 +106,11 @@ export function SettingsScreen() {
             {error ? <Text className="text-destructive">Unable to load settings.</Text> : null}
             {settings ? (
               <View className="gap-8">
-                <ThemeSelector selectedPreference={selectedPreference} onSelect={handleThemeSelect} />
+                <ThemeSelector
+                  selectedPreference={selectedPreference}
+                  resolvedTheme={localResolvedTheme}
+                  onSelect={handleThemeSelect}
+                />
                 <View className="gap-2">
                   <SettingsHeading>FEEDBACK</SettingsHeading>
                   <SwitchRow

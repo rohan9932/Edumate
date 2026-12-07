@@ -3,7 +3,7 @@ import * as React from 'react';
 
 import { useDbStatus } from '@/db/DbProvider';
 import { settingsQuery } from '@/db/repositories/settings';
-import { useSettingsTheme } from '@/hooks/useThemePreference';
+import { useThemeActions } from '@/hooks/useThemePreference';
 import type { BackupFile } from '@/lib/backup';
 import { exportBackup, restoreBackup } from '@/services/backup';
 import { pickBackupFile } from '@/services/backupFiles';
@@ -14,7 +14,7 @@ function message(error: unknown): string {
 
 export function useBackup() {
   const { data } = useLiveQuery(settingsQuery());
-  const { setPreference } = useSettingsTheme();
+  const { setPreference } = useThemeActions();
   const { refreshDb } = useDbStatus();
   const [pending, setPending] = React.useState<BackupFile | null>(null);
   const [busy, setBusy] = React.useState(false);
