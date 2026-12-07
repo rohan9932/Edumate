@@ -1,4 +1,11 @@
-import { concentricRadius, getThemeTokens, PRIORITY_COLORS, resolveThemeMode, THEME_TOKENS } from '../theme';
+import {
+  concentricRadius,
+  getThemeTokens,
+  PRIORITY_COLORS,
+  resolveThemeMode,
+  THEME_CSS_VARS,
+  THEME_TOKENS,
+} from '../theme';
 
 describe('theme helpers', () => {
   it('resolves explicit and system theme preferences', () => {
@@ -19,5 +26,14 @@ describe('theme helpers', () => {
     expect(concentricRadius(24, 16)).toBe(8);
     expect(concentricRadius(16, 8)).toBe(8);
     expect(concentricRadius(12, 16)).toBe(0);
+  });
+
+  it('defines matching scoped CSS variable channels for light and dark', () => {
+    const lightKeys = Object.keys(THEME_CSS_VARS.light).sort();
+    const darkKeys = Object.keys(THEME_CSS_VARS.dark).sort();
+    expect(lightKeys).toEqual(darkKeys);
+    expect(lightKeys).toContain('--background');
+    expect(lightKeys).toContain('--foreground');
+    expect(THEME_CSS_VARS.light['--background']).not.toEqual(THEME_CSS_VARS.dark['--background']);
   });
 });

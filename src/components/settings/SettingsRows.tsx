@@ -5,20 +5,20 @@ import { Input } from '@/components/ui/input';
 import { Switch } from '@/components/ui/switch';
 import { Text } from '@/components/ui/text';
 
-export function SettingsHeading({ children }: { children: string }) {
+export const SettingsHeading = React.memo(function SettingsHeading({ children }: { children: string }) {
   return <Text className="font-semibold text-sm tracking-wider text-muted-foreground">{children}</Text>;
-}
+});
 
-export function SwitchRow({ label, checked, onChange }: { label: string; checked: boolean; onChange: (value: boolean) => void }) {
+export const SwitchRow = React.memo(function SwitchRow({ label, checked, onChange }: { label: string; checked: boolean; onChange: (value: boolean) => void }) {
   return (
     <View className="flex-row items-center justify-between gap-3 py-2">
       <Text className="flex-1 text-sm">{label}</Text>
       <Switch checked={checked} onCheckedChange={onChange} accessibilityLabel={label} />
     </View>
   );
-}
+});
 
-export function NumberRow({ label, value, onChange }: { label: string; value: number; onChange: (value: number) => void }) {
+export const NumberRow = React.memo(function NumberRow({ label, value, onChange }: { label: string; value: number; onChange: (value: number) => void }) {
   const [text, setText] = React.useState(String(value));
   const [error, setError] = React.useState(false);
   const save = () => {
@@ -41,4 +41,4 @@ export function NumberRow({ label, value, onChange }: { label: string; value: nu
       {error ? <Text className="text-xs text-destructive">Enter a whole number of 0 or more.</Text> : null}
     </View>
   );
-}
+});

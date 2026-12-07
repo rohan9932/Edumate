@@ -1,10 +1,11 @@
 import { Check } from 'lucide-react-native';
+import * as React from 'react';
 import { Pressable, View } from 'react-native';
 
 import { SettingsHeading } from '@/components/settings/SettingsRows';
 import { Icon } from '@/components/ui/icon';
 import { Text } from '@/components/ui/text';
-import { useThemePreference } from '@/hooks/useThemePreference';
+import { useSettingsTheme } from '@/hooks/useThemePreference';
 import {
   DASHBOARD_RING_OPTIONS,
   parseDashboardRings,
@@ -13,14 +14,14 @@ import {
 } from '@/lib/dashboard';
 import { cn } from '@/lib/utils';
 
-export function DashboardRingsSettings({
+export const DashboardRingsSettings = React.memo(function DashboardRingsSettings({
   value,
   onChange,
 }: {
   value: string;
   onChange: (nextValue: string) => void;
 }) {
-  const { tokens } = useThemePreference();
+  const { localTokens: tokens } = useSettingsTheme();
   const selected = parseDashboardRings(value);
   const atMax = selected.length >= 4;
 
@@ -81,4 +82,4 @@ export function DashboardRingsSettings({
       </View>
     </View>
   );
-}
+});

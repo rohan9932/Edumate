@@ -22,7 +22,7 @@ function formatSyncTimestamp(epochMs: number | null): string {
   }
 }
 
-export function GoogleCalendarSettings({ settings }: { settings: SettingsRecord }) {
+export const GoogleCalendarSettings = React.memo(function GoogleCalendarSettings({ settings }: { settings: SettingsRecord }) {
   const {
     isConfigured,
     isConnecting,
@@ -111,4 +111,4 @@ export function GoogleCalendarSettings({ settings }: { settings: SettingsRecord 
       />
     </View>
   );
-}
+});

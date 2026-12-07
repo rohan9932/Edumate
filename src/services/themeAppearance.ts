@@ -14,9 +14,11 @@ export function syncNativeThemeAppearance(
   resolvedTheme: ResolvedTheme
 ): void {
   if (Platform.OS !== 'android') return;
-  try {
-    nativeModule?.setThemeAppearance?.(preference, resolvedTheme);
-  } catch {
-    // Ignore on environments without the native module (e.g., Expo Go / Jest)
-  }
+  setTimeout(() => {
+    try {
+      nativeModule?.setThemeAppearance?.(preference, resolvedTheme);
+    } catch {
+      // Ignore on environments without the native module (e.g., Expo Go / Jest)
+    }
+  }, 0);
 }

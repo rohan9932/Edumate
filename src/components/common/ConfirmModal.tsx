@@ -34,6 +34,8 @@ export function ConfirmModal({
     return lockSwipe();
   }, [open, lockSwipe]);
 
+  if (!open) return null;
+
   return (
     <Modal
       visible={open}

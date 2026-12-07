@@ -1,250 +1,173 @@
-import type { SkImage } from '@shopify/react-native-skia';
 import * as SystemUI from 'expo-system-ui';
 import { colorScheme } from 'nativewind';
 import * as React from 'react';
-import {
-  AccessibilityInfo,
-  Appearance,
-  AppState,
-  Dimensions,
-  StyleSheet,
-  useColorScheme as useSystemColorScheme,
-  View,
-} from 'react-native';
-import { cancelAnimation, Easing, runOnJS, useSharedValue, withTiming } from 'react-native-reanimated';
+import { Appearance, StyleSheet, useColorScheme as useSystemColorScheme, View } from 'react-native';
+import Animated, { cancelAnimation, Easing, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 
-import { ThemeRevealOverlay, type ThemeRevealState } from '@/components/common/ThemeRevealOverlay';
 import { useDbStatus } from '@/db/DbProvider';
 import { getSettings } from '@/db/repositories/settings';
-import { useSwipeLock } from '@/hooks/useSwipeLock';
-import {
-  getThemeTokens,
-  NAV_THEME,
-  resolveThemeMode,
-  type ResolvedTheme,
-  type ThemePreference,
-  type ThemeTokens,
-} from '@/lib/theme';
+import { getThemeTokens, NAV_THEME, resolveThemeMode, type ResolvedTheme, type ThemePreference, type ThemeTokens } from '@/lib/theme';
 import { syncNativeThemeAppearance } from '@/services/themeAppearance';
-import {
-  captureViewInMemory,
-  disposeSkImage,
-  HARD_TIMEOUT_MS,
-  logThemeDiag,
-  persistThemeLater,
-  REVEAL_DURATION_MS,
-} from '@/services/themeTransition';
+import { FADE_DURATION_MS, logThemeDiag, persistThemeLater } from '@/services/themeTransition';
 
-export interface ThemeOrigin {
-  x: number;
-  y: number;
-}
-
-interface ThemeContextValue {
+interface GlobalThemeContextValue {
   preference: ThemePreference;
-  selectedPreference: ThemePreference;
   resolvedTheme: ResolvedTheme;
   themeLoaded: boolean;
   tokens: ThemeTokens;
   navTheme: (typeof NAV_THEME)['light'];
-  prepareRevealSnapshot: () => void;
-  setPreference: (next: ThemePreference, origin?: ThemeOrigin) => void;
 }
 
-const ThemePreferenceContext = React.createContext<ThemeContextValue | null>(null);
+interface SettingsThemeContextValue {
+  selectedPreference: ThemePreference;
+  localResolvedTheme: ResolvedTheme;
+  localTokens: ThemeTokens;
+}
 
-/** Manages Light / Dark / System theme preference (PD-09) with 0ms-overhead Skia circular reveal. */
+interface ThemeActionsContextValue {
+  setPreference: (next: ThemePreference) => void;
+  flushPendingTheme: () => void;
+}
+
+export type ThemeContextValue = GlobalThemeContextValue & ThemeActionsContextValue;
+
+const GlobalThemeContext = React.createContext<GlobalThemeContextValue | null>(null);
+const SettingsThemeContext = React.createContext<SettingsThemeContextValue | null>(null);
+const ThemeActionsContext = React.createContext<ThemeActionsContextValue | null>(null);
+const bgFor = (theme: ResolvedTheme) => (theme === 'dark' ? '#09090B' : '#FAFAFA');
+
+/** Manages Light / Dark / System theme (PD-09) with isolated Settings vars and 200ms solid crossfade. */
 export function ThemePreferenceProvider({ children }: { children: React.ReactNode }) {
   const { isReady } = useDbStatus();
-  const { isSwipeLocked } = useSwipeLock();
   const [preference, setPreferenceState] = React.useState<ThemePreference>('system');
+  const [localPreference, setLocalPreferenceState] = React.useState<ThemePreference>('system');
   const [selectedPreference, setSelectedPreference] = React.useState<ThemePreference>('system');
   const [themeLoaded, setThemeLoaded] = React.useState(false);
-  const [revealState, setRevealState] = React.useState<ThemeRevealState | null>(null);
   const systemScheme = useSystemColorScheme();
   const resolvedTheme = resolveThemeMode(preference, systemScheme);
+  const localResolvedTheme = resolveThemeMode(localPreference, systemScheme);
 
-  const rootRef = React.useRef<React.ComponentRef<typeof View>>(null);
-  const revealRadius = useSharedValue(0);
-  const haloRadius = useSharedValue(0);
-  const haloOpacity = useSharedValue(0);
-  const busyRef = React.useRef(false);
+  const fadeOpacity = useSharedValue(0);
+  const fadeBg = useSharedValue(bgFor(resolvedTheme));
   const seqRef = React.useRef(0);
-  const activeImageRef = React.useRef<SkImage | null>(null);
-  const prewarmImageRef = React.useRef<SkImage | null>(null);
-  const prewarmThemeRef = React.useRef<ResolvedTheme | null>(null);
-  const prewarmSeqRef = React.useRef(0);
-  const hardTimeoutRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
-  const pendingRevealRef = React.useRef<{ runId: number; t0: number; maxRadius: number } | null>(null);
-  const appStateRef = React.useRef(AppState.currentState);
-  const reduceMotionRef = React.useRef(false);
-  const preferenceRef = React.useRef<ThemePreference>('system');
-  const resolvedThemeRef = React.useRef<ResolvedTheme>(resolvedTheme);
-  const isModalOpenRef = React.useRef(isSwipeLocked);
-  const applyStartRef = React.useRef(0);
+  const bgCommitTimerRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
+  const pendingCommitRef = React.useRef<{ runId: number; t0: number } | null>(null);
+  const pendingGlobalDiagRef = React.useRef<{ runId: number; t0: number } | null>(null);
+  const pendingGlobalThemeRef = React.useRef<{ preference: ThemePreference; runId: number } | null>(null);
+  const localPreferenceRef = React.useRef<ThemePreference>('system');
+  const localResolvedRef = React.useRef<ResolvedTheme>(localResolvedTheme);
+  const globalResolvedRef = React.useRef<ResolvedTheme>(resolvedTheme);
   const ignoreAppearanceUntilRef = React.useRef(0);
 
-  React.useEffect(() => { isModalOpenRef.current = isSwipeLocked; }, [isSwipeLocked]);
-
-  const clearPrewarm = React.useCallback(() => {
-    prewarmSeqRef.current += 1;
-    const stale = prewarmImageRef.current;
-    prewarmImageRef.current = null;
-    prewarmThemeRef.current = null;
-    disposeSkImage(stale);
+  const clearScheduledGlobalCommit = React.useCallback(() => {
+    if (bgCommitTimerRef.current) { clearTimeout(bgCommitTimerRef.current); bgCommitTimerRef.current = null; }
   }, []);
 
-  const cleanupOverlayNow = React.useCallback(() => {
-    if (hardTimeoutRef.current) { clearTimeout(hardTimeoutRef.current); hardTimeoutRef.current = null; }
-    pendingRevealRef.current = null;
-    cancelAnimation(revealRadius); cancelAnimation(haloRadius); cancelAnimation(haloOpacity);
-    revealRadius.set(0); haloRadius.set(0); haloOpacity.set(0);
-    const prevImage = activeImageRef.current;
-    activeImageRef.current = null;
-    setRevealState(null);
-    disposeSkImage(prevImage);
-    busyRef.current = false;
-  }, [haloOpacity, haloRadius, revealRadius]);
-
-  const prepareRevealSnapshot = React.useCallback(() => {
-    if (busyRef.current || reduceMotionRef.current || isModalOpenRef.current) return;
-    clearPrewarm();
-    const prewarmId = ++prewarmSeqRef.current;
-    const capturedTheme = resolvedThemeRef.current;
-    void captureViewInMemory(rootRef)
-      .then(({ image, captureMs }) => {
-        if (prewarmSeqRef.current !== prewarmId || busyRef.current || !image) {
-          disposeSkImage(image);
-          return;
-        }
-        prewarmImageRef.current = image;
-        prewarmThemeRef.current = capturedTheme;
-        if (process.env.EXPO_PUBLIC_THEME_DIAG === '1') {
-          console.log(`[ThemeDiag] prewarm ready (${captureMs}ms, theme=${capturedTheme})`);
-        }
-      })
-      .catch(() => {});
-  }, [clearPrewarm]);
+  const applyGlobalTheme = React.useCallback((next: ThemePreference, skipColorScheme = false) => {
+    ignoreAppearanceUntilRef.current = Date.now() + 500;
+    if (!skipColorScheme) colorScheme.set(next);
+    React.startTransition(() => setPreferenceState(next));
+  }, []);
 
   const applyThemeImmediate = React.useCallback(
     (next: ThemePreference, osScheme?: 'light' | 'dark' | null) => {
       const nextResolved = resolveThemeMode(next, osScheme ?? Appearance.getColorScheme());
-      const nextBg = nextResolved === 'dark' ? '#09090B' : '#FAFAFA';
-      preferenceRef.current = next;
-      resolvedThemeRef.current = nextResolved;
-      ignoreAppearanceUntilRef.current = Date.now() + 500;
-      colorScheme.set(next);
-      void SystemUI.setBackgroundColorAsync(nextBg);
-      setPreferenceState(next);
+      clearScheduledGlobalCommit();
+      pendingGlobalThemeRef.current = null;
+      localPreferenceRef.current = next;
+      localResolvedRef.current = nextResolved;
+      void SystemUI.setBackgroundColorAsync(bgFor(nextResolved));
+      setLocalPreferenceState(next);
       setSelectedPreference(next);
+      applyGlobalTheme(next);
     },
-    []
+    [applyGlobalTheme, clearScheduledGlobalCommit]
   );
 
+  const scheduleBackgroundGlobalCommit = React.useCallback(
+    (next: ThemePreference, runId: number, t0: number) => {
+      clearScheduledGlobalCommit();
+      bgCommitTimerRef.current = setTimeout(() => {
+        bgCommitTimerRef.current = null;
+        if (seqRef.current !== runId || pendingGlobalThemeRef.current?.runId !== runId) return;
+        pendingGlobalThemeRef.current = null;
+        pendingGlobalDiagRef.current = { runId, t0 };
+        applyGlobalTheme(next);
+      }, FADE_DURATION_MS + 20);
+    },
+    [applyGlobalTheme, clearScheduledGlobalCommit]
+  );
+
+  const flushPendingTheme = React.useCallback(() => {
+    clearScheduledGlobalCommit();
+    cancelAnimation(fadeOpacity);
+    fadeOpacity.set(0);
+    const pending = pendingGlobalThemeRef.current;
+    if (!pending) return;
+    pendingGlobalThemeRef.current = null;
+    applyGlobalTheme(pending.preference);
+  }, [applyGlobalTheme, clearScheduledGlobalCommit, fadeOpacity]);
+
   const setPreference = React.useCallback(
-    (next: ThemePreference, origin?: ThemeOrigin) => {
-      if (next === preferenceRef.current) return;
-      if (busyRef.current) cleanupOverlayNow();
+    (next: ThemePreference) => {
+      if (next === localPreferenceRef.current) return;
+      clearScheduledGlobalCommit();
 
       const runId = ++seqRef.current;
       const t0 = performance.now();
-      const fromResolved = resolvedThemeRef.current;
+      const fromResolved = localResolvedRef.current;
       const targetResolved = resolveThemeMode(next, Appearance.getColorScheme());
       logThemeDiag(runId, t0, 'onPress', `${fromResolved}->${targetResolved} (${next})`);
 
+      localPreferenceRef.current = next;
+      localResolvedRef.current = targetResolved;
       setSelectedPreference(next);
+      pendingCommitRef.current = { runId, t0 };
 
-      const readyImage =
-        !reduceMotionRef.current &&
-        !isModalOpenRef.current &&
-        prewarmThemeRef.current === fromResolved
-          ? prewarmImageRef.current
-          : null;
-
-      prewarmImageRef.current = null;
-      prewarmThemeRef.current = null;
-      prewarmSeqRef.current += 1;
-
-      if (!readyImage) {
-        applyStartRef.current = performance.now();
-        logThemeDiag(runId, t0, 'applyTheme start', 'instant-no-prewarm');
-        applyThemeImmediate(next);
-        logThemeDiag(runId, t0, 'applyTheme end', `${Math.round(performance.now() - applyStartRef.current)}ms`);
+      if (fromResolved === targetResolved) {
+        pendingGlobalThemeRef.current = null;
+        pendingGlobalDiagRef.current = { runId, t0 };
+        applyGlobalTheme(next, true);
         persistThemeLater(next, runId, t0);
-        setTimeout(() => { if (!busyRef.current) prepareRevealSnapshot(); }, 350);
         return;
       }
 
-      const { width, height } = Dimensions.get('window');
-      const cx = origin ? origin.x : width / 2;
-      const cy = origin ? origin.y : height / 2;
-      const maxRadius = Math.hypot(Math.max(cx, width - cx), Math.max(cy, height - cy));
+      void SystemUI.setBackgroundColorAsync(bgFor(targetResolved));
+      fadeBg.set(bgFor(fromResolved));
+      fadeOpacity.set(0.35);
+      fadeOpacity.set(withTiming(0, { duration: FADE_DURATION_MS, easing: Easing.out(Easing.quad) }));
 
-      busyRef.current = true;
-      activeImageRef.current = readyImage;
-      revealRadius.set(0);
-      haloRadius.set(0);
-      haloOpacity.set(1);
-      haloRadius.set(withTiming(64, { duration: 240, easing: Easing.out(Easing.cubic) }));
-      haloOpacity.set(withTiming(0, { duration: 280, easing: Easing.out(Easing.quad) }));
-      pendingRevealRef.current = { runId, t0, maxRadius };
-      hardTimeoutRef.current = setTimeout(() => {
-        if (seqRef.current === runId && busyRef.current) {
-          logThemeDiag(runId, t0, 'hard-timeout');
-          cleanupOverlayNow();
-        }
-      }, HARD_TIMEOUT_MS);
-
-      setRevealState({ image: readyImage, cx, cy, maxRadius, width, height });
-      requestAnimationFrame(() => {
-        if (seqRef.current !== runId || !busyRef.current) return;
-        applyStartRef.current = performance.now();
-        logThemeDiag(runId, t0, 'overlay mounted + applyTheme start');
-        applyThemeImmediate(next);
-        logThemeDiag(runId, t0, 'applyTheme end', `${Math.round(performance.now() - applyStartRef.current)}ms`);
-      });
+      pendingGlobalThemeRef.current = { preference: next, runId };
+      setLocalPreferenceState(next);
+      persistThemeLater(next, runId, t0);
+      scheduleBackgroundGlobalCommit(next, runId, t0);
     },
-    [applyThemeImmediate, cleanupOverlayNow, haloOpacity, haloRadius, prepareRevealSnapshot, revealRadius]
+    [applyGlobalTheme, clearScheduledGlobalCommit, fadeBg, fadeOpacity, scheduleBackgroundGlobalCommit]
   );
 
   React.useLayoutEffect(() => {
-    resolvedThemeRef.current = resolvedTheme;
-    const pending = pendingRevealRef.current;
+    localResolvedRef.current = localResolvedTheme;
+    const pending = pendingCommitRef.current;
     if (!pending) return;
-    const { runId, t0, maxRadius } = pending;
-    pendingRevealRef.current = null;
+    pendingCommitRef.current = null;
+    logThemeDiag(pending.runId, pending.t0, 'settingsCommitted');
+  }, [localResolvedTheme, localPreference, selectedPreference]);
 
-    const commitMs = applyStartRef.current > 0 ? Math.round(performance.now() - applyStartRef.current) : 0;
-    logThemeDiag(runId, t0, 'committed', `apply->commit=${commitMs}ms`);
-
-    const revealStartAt = performance.now();
-    logThemeDiag(runId, t0, 'reveal start', `maxRadius=${Math.round(maxRadius)}`);
-    const onRevealEnd = () => {
-      if (seqRef.current !== runId) return;
-      logThemeDiag(runId, t0, 'reveal end', `revealDuration=${Math.round(performance.now() - revealStartAt)}ms`);
-      cleanupOverlayNow();
-      persistThemeLater(preferenceRef.current, runId, t0);
-      setTimeout(() => { if (!busyRef.current) prepareRevealSnapshot(); }, 500);
-    };
-    revealRadius.set(
-      withTiming(maxRadius, { duration: REVEAL_DURATION_MS, easing: Easing.bezier(0.22, 1, 0.36, 1) }, (finished) => {
-        'worklet';
-        if (finished) runOnJS(onRevealEnd)();
-      })
-    );
-  }, [resolvedTheme, preference, cleanupOverlayNow, prepareRevealSnapshot, revealRadius]);
+  React.useLayoutEffect(() => {
+    globalResolvedRef.current = resolvedTheme;
+    const pending = pendingGlobalDiagRef.current;
+    if (!pending) return;
+    pendingGlobalDiagRef.current = null;
+    logThemeDiag(pending.runId, pending.t0, 'globalCommitted');
+  }, [resolvedTheme, preference]);
 
   React.useEffect(() => {
-    void AccessibilityInfo.isReduceMotionEnabled().then((e) => { reduceMotionRef.current = e; }).catch(() => {});
-    const motionSub = AccessibilityInfo.addEventListener('reduceMotionChanged', (e) => { reduceMotionRef.current = e; });
-    const appSub = AppState.addEventListener('change', (s) => { appStateRef.current = s; });
-    const appearanceSub = Appearance.addChangeListener(({ colorScheme: nextOs }) => {
-      if (preferenceRef.current !== 'system' || Date.now() < ignoreAppearanceUntilRef.current) return;
-      if (appStateRef.current === 'active') setPreference('system');
-      else applyThemeImmediate('system', nextOs);
+    const sub = Appearance.addChangeListener(({ colorScheme: nextOs }) => {
+      if (localPreferenceRef.current !== 'system' || Date.now() < ignoreAppearanceUntilRef.current) return;
+      applyThemeImmediate('system', nextOs);
     });
-    return () => { motionSub.remove(); appSub.remove(); appearanceSub.remove(); clearPrewarm(); cleanupOverlayNow(); };
-  }, [applyThemeImmediate, cleanupOverlayNow, clearPrewarm, setPreference]);
+    return () => { sub.remove(); clearScheduledGlobalCommit(); cancelAnimation(fadeOpacity); };
+  }, [applyThemeImmediate, clearScheduledGlobalCommit, fadeOpacity]);
 
   React.useEffect(() => {
     if (!isReady) return;
@@ -262,34 +185,62 @@ export function ThemePreferenceProvider({ children }: { children: React.ReactNod
     if (isReady && themeLoaded) syncNativeThemeAppearance(preference, resolvedTheme);
   }, [isReady, themeLoaded, preference, resolvedTheme]);
 
-  const value = React.useMemo<ThemeContextValue>(
-    () => ({ preference, selectedPreference, resolvedTheme, themeLoaded, tokens: getThemeTokens(resolvedTheme), navTheme: NAV_THEME[resolvedTheme], prepareRevealSnapshot, setPreference }),
-    [preference, selectedPreference, resolvedTheme, themeLoaded, prepareRevealSnapshot, setPreference]
+  const globalValue = React.useMemo<GlobalThemeContextValue>(
+    () => ({ preference, resolvedTheme, themeLoaded, tokens: getThemeTokens(resolvedTheme), navTheme: NAV_THEME[resolvedTheme] }),
+    [preference, resolvedTheme, themeLoaded]
   );
-
-  const rootBg = resolvedTheme === 'dark' ? '#09090B' : '#FAFAFA';
+  const settingsValue = React.useMemo<SettingsThemeContextValue>(
+    () => ({ selectedPreference, localResolvedTheme, localTokens: getThemeTokens(localResolvedTheme) }),
+    [selectedPreference, localResolvedTheme]
+  );
+  const actionsValue = React.useMemo<ThemeActionsContextValue>(
+    () => ({ setPreference, flushPendingTheme }),
+    [setPreference, flushPendingTheme]
+  );
+  const fadeStyle = useAnimatedStyle(() => ({
+    opacity: fadeOpacity.value,
+    backgroundColor: fadeBg.value,
+  }));
+  const rootBg = bgFor(resolvedTheme);
 
   return (
-    <ThemePreferenceContext.Provider value={value}>
-      <View style={[styles.root, { backgroundColor: rootBg }]}>
-        <View ref={rootRef} collapsable={false} style={[styles.root, { backgroundColor: rootBg }]}>
-          {children}
-        </View>
-        <ThemeRevealOverlay
-          reveal={revealState}
-          radius={revealRadius}
-          haloRadius={haloRadius}
-          haloOpacity={haloOpacity}
-        />
-      </View>
-    </ThemePreferenceContext.Provider>
+    <ThemeActionsContext.Provider value={actionsValue}>
+      <GlobalThemeContext.Provider value={globalValue}>
+        <SettingsThemeContext.Provider value={settingsValue}>
+          <View style={[styles.root, { backgroundColor: rootBg }]}>
+            {children}
+            <Animated.View
+              pointerEvents="none"
+              style={[styles.fadeOverlay, fadeStyle]}
+            />
+          </View>
+        </SettingsThemeContext.Provider>
+      </GlobalThemeContext.Provider>
+    </ThemeActionsContext.Provider>
   );
 }
 
-const styles = StyleSheet.create({ root: { flex: 1 } });
+const styles = StyleSheet.create({
+  root: { flex: 1 },
+  fadeOverlay: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, zIndex: 99999 },
+});
+
+export function useThemeActions(): ThemeActionsContextValue {
+  const ctx = React.useContext(ThemeActionsContext);
+  if (!ctx) throw new Error('useThemeActions must be used inside ThemePreferenceProvider.');
+  return ctx;
+}
+
+export function useSettingsTheme(): SettingsThemeContextValue & ThemeActionsContextValue {
+  const settingsCtx = React.useContext(SettingsThemeContext);
+  const actionsCtx = React.useContext(ThemeActionsContext);
+  if (!settingsCtx || !actionsCtx) throw new Error('useSettingsTheme must be used inside ThemePreferenceProvider.');
+  return React.useMemo(() => ({ ...settingsCtx, ...actionsCtx }), [settingsCtx, actionsCtx]);
+}
 
 export function useThemePreference(): ThemeContextValue {
-  const ctx = React.useContext(ThemePreferenceContext);
-  if (!ctx) throw new Error('useThemePreference must be used inside ThemePreferenceProvider.');
-  return ctx;
+  const globalCtx = React.useContext(GlobalThemeContext);
+  const actionsCtx = React.useContext(ThemeActionsContext);
+  if (!globalCtx || !actionsCtx) throw new Error('useThemePreference must be used inside ThemePreferenceProvider.');
+  return React.useMemo(() => ({ ...globalCtx, ...actionsCtx }), [globalCtx, actionsCtx]);
 }
