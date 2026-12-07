@@ -17,8 +17,12 @@ export function useSettings() {
   const { setPreference } = useThemePreference();
 
   const update = React.useCallback((values: SettingsUpdate) => {
-    if (values.theme) setPreference(values.theme);
-    const persist = () => {
+    if (values.theme) {
+      setPreference(values.theme);
+      void triggerLightHaptic();
+      return;
+    }
+    void Promise.resolve().then(() => {
       updateSettings(values);
       if (
         Object.keys(values).some(
@@ -27,12 +31,7 @@ export function useSettings() {
       ) {
         requestReconcile();
       }
-    };
-    if (values.theme) {
-      setTimeout(persist, 220);
-    } else {
-      void Promise.resolve().then(persist);
-    }
+    });
     void triggerLightHaptic();
   }, [setPreference]);
 

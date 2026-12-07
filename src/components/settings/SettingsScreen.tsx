@@ -13,6 +13,7 @@ import { Text } from '@/components/ui/text';
 import type { SettingsUpdate } from '@/db/repositories/settings';
 import { useSettings } from '@/hooks/settings/useSettings';
 import type { ThemePreference } from '@/lib/theme';
+import { useThemePreference } from '@/hooks/useThemePreference';
 import { ensureNotificationPermission, getNotificationPermissionStatus, requestReconcile } from '@/services/notifications';
 
 function goBackSafe() {
@@ -22,7 +23,7 @@ function goBackSafe() {
 
 export function SettingsScreen() {
   const { settings, update, error } = useSettings();
-  const [selectedTheme, setSelectedTheme] = React.useState<ThemePreference | null>(null);
+  const { preference } = useThemePreference();
   const [permissionDenied, setPermissionDenied] = React.useState(false);
   React.useEffect(() => {
     let active = true;
@@ -53,16 +54,13 @@ export function SettingsScreen() {
             <Text className="text-sm">Theme</Text>
             <View className="flex-row gap-2">
               {(['system', 'light', 'dark'] as ThemePreference[]).map((theme) => {
-                const isSelected = (selectedTheme ?? settings.theme) === theme;
+                const isSelected = preference === theme;
                 return (
                   <Button
                     key={theme}
                     variant={isSelected ? 'default' : 'outline'}
                     className="flex-1"
-                    onPress={() => {
-                      setSelectedTheme(theme);
-                      update({ theme });
-                    }}
+                    onPress={() => update({ theme })}
                     accessibilityState={{ selected: isSelected }}>
                     <Text>{theme.charAt(0).toUpperCase() + theme.slice(1)}</Text>
                   </Button>
