@@ -15,10 +15,17 @@ export interface ThemeRevealState {
 interface ThemeRevealOverlayProps {
   reveal: ThemeRevealState | null;
   radius: SharedValue<number>;
+  haloRadius: SharedValue<number>;
+  haloOpacity: SharedValue<number>;
 }
 
-/** Full-window Skia overlay punching an expanding circular hole to reveal the new theme underneath. */
-export function ThemeRevealOverlay({ reveal, radius }: ThemeRevealOverlayProps) {
+/** Full-window Skia overlay with instant tap halo and expanding circular reveal. */
+export function ThemeRevealOverlay({
+  reveal,
+  radius,
+  haloRadius,
+  haloOpacity,
+}: ThemeRevealOverlayProps) {
   if (!reveal) return null;
   return (
     <Canvas pointerEvents="none" style={styles.overlay}>
@@ -33,6 +40,13 @@ export function ThemeRevealOverlay({ reveal, radius }: ThemeRevealOverlayProps) 
         />
         <Circle cx={reveal.cx} cy={reveal.cy} r={radius} blendMode="clear" />
       </Group>
+      <Circle
+        cx={reveal.cx}
+        cy={reveal.cy}
+        r={haloRadius}
+        color="rgba(161, 161, 170, 0.25)"
+        opacity={haloOpacity}
+      />
     </Canvas>
   );
 }

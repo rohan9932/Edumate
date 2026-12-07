@@ -66,6 +66,8 @@ export function ThemePreferenceProvider({ children }: { children: React.ReactNod
 
   const rootRef = React.useRef<React.ComponentRef<typeof View>>(null);
   const revealRadius = useSharedValue(0);
+  const haloRadius = useSharedValue(0);
+  const haloOpacity = useSharedValue(0);
   const busyRef = React.useRef(false);
   const seqRef = React.useRef(0);
   const activeImageRef = React.useRef<SkImage | null>(null);
@@ -82,9 +84,7 @@ export function ThemePreferenceProvider({ children }: { children: React.ReactNod
   const applyStartRef = React.useRef(0);
   const ignoreAppearanceUntilRef = React.useRef(0);
 
-  React.useEffect(() => {
-    isModalOpenRef.current = isSwipeLocked;
-  }, [isSwipeLocked]);
+  React.useEffect(() => { isModalOpenRef.current = isSwipeLocked; }, [isSwipeLocked]);
 
   const clearPrewarm = React.useCallback(() => {
     prewarmSeqRef.current += 1;
@@ -97,14 +97,14 @@ export function ThemePreferenceProvider({ children }: { children: React.ReactNod
   const cleanupOverlayNow = React.useCallback(() => {
     if (hardTimeoutRef.current) { clearTimeout(hardTimeoutRef.current); hardTimeoutRef.current = null; }
     pendingRevealRef.current = null;
-    cancelAnimation(revealRadius);
-    revealRadius.set(0);
+    cancelAnimation(revealRadius); cancelAnimation(haloRadius); cancelAnimation(haloOpacity);
+    revealRadius.set(0); haloRadius.set(0); haloOpacity.set(0);
     const prevImage = activeImageRef.current;
     activeImageRef.current = null;
     setRevealState(null);
     disposeSkImage(prevImage);
     busyRef.current = false;
-  }, [revealRadius]);
+  }, [haloOpacity, haloRadius, revealRadius]);
 
   const prepareRevealSnapshot = React.useCallback(() => {
     if (busyRef.current || reduceMotionRef.current || isModalOpenRef.current) return;
@@ -183,6 +183,10 @@ export function ThemePreferenceProvider({ children }: { children: React.ReactNod
       busyRef.current = true;
       activeImageRef.current = readyImage;
       revealRadius.set(0);
+      haloRadius.set(0);
+      haloOpacity.set(1);
+      haloRadius.set(withTiming(64, { duration: 240, easing: Easing.out(Easing.cubic) }));
+      haloOpacity.set(withTiming(0, { duration: 280, easing: Easing.out(Easing.quad) }));
       pendingRevealRef.current = { runId, t0, maxRadius };
       hardTimeoutRef.current = setTimeout(() => {
         if (seqRef.current === runId && busyRef.current) {
@@ -191,13 +195,16 @@ export function ThemePreferenceProvider({ children }: { children: React.ReactNod
         }
       }, HARD_TIMEOUT_MS);
 
-      applyStartRef.current = performance.now();
-      logThemeDiag(runId, t0, 'overlay mounted + applyTheme start');
       setRevealState({ image: readyImage, cx, cy, maxRadius, width, height });
-      applyThemeImmediate(next);
-      logThemeDiag(runId, t0, 'applyTheme end', `${Math.round(performance.now() - applyStartRef.current)}ms`);
+      requestAnimationFrame(() => {
+        if (seqRef.current !== runId || !busyRef.current) return;
+        applyStartRef.current = performance.now();
+        logThemeDiag(runId, t0, 'overlay mounted + applyTheme start');
+        applyThemeImmediate(next);
+        logThemeDiag(runId, t0, 'applyTheme end', `${Math.round(performance.now() - applyStartRef.current)}ms`);
+      });
     },
-    [applyThemeImmediate, cleanupOverlayNow, prepareRevealSnapshot, revealRadius]
+    [applyThemeImmediate, cleanupOverlayNow, haloOpacity, haloRadius, prepareRevealSnapshot, revealRadius]
   );
 
   React.useLayoutEffect(() => {
@@ -252,21 +259,11 @@ export function ThemePreferenceProvider({ children }: { children: React.ReactNod
   }, [isReady, applyThemeImmediate]);
 
   React.useEffect(() => {
-    if (!isReady || !themeLoaded) return;
-    syncNativeThemeAppearance(preference, resolvedTheme);
+    if (isReady && themeLoaded) syncNativeThemeAppearance(preference, resolvedTheme);
   }, [isReady, themeLoaded, preference, resolvedTheme]);
 
   const value = React.useMemo<ThemeContextValue>(
-    () => ({
-      preference,
-      selectedPreference,
-      resolvedTheme,
-      themeLoaded,
-      tokens: getThemeTokens(resolvedTheme),
-      navTheme: NAV_THEME[resolvedTheme],
-      prepareRevealSnapshot,
-      setPreference,
-    }),
+    () => ({ preference, selectedPreference, resolvedTheme, themeLoaded, tokens: getThemeTokens(resolvedTheme), navTheme: NAV_THEME[resolvedTheme], prepareRevealSnapshot, setPreference }),
     [preference, selectedPreference, resolvedTheme, themeLoaded, prepareRevealSnapshot, setPreference]
   );
 
@@ -278,7 +275,12 @@ export function ThemePreferenceProvider({ children }: { children: React.ReactNod
         <View ref={rootRef} collapsable={false} style={[styles.root, { backgroundColor: rootBg }]}>
           {children}
         </View>
-        <ThemeRevealOverlay reveal={revealState} radius={revealRadius} />
+        <ThemeRevealOverlay
+          reveal={revealState}
+          radius={revealRadius}
+          haloRadius={haloRadius}
+          haloOpacity={haloOpacity}
+        />
       </View>
     </ThemePreferenceContext.Provider>
   );

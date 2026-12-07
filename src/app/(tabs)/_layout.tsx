@@ -41,6 +41,7 @@ export default function TabsLayout() {
         screenListeners={{ swipeStart: handleSwipeStart }}
         screenOptions={{
           swipeEnabled: !isSwipeLocked,
+          lazy: true,
           lazyPreloadDistance: 1,
         }}>
         <TopTabs.Screen name="index" options={{ title: 'Home' }} />
