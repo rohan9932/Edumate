@@ -1,3 +1,4 @@
+import * as React from 'react';
 import { View } from 'react-native';
 
 import { DateTimePicker } from '@/components/common/DateTimePicker';
@@ -10,7 +11,7 @@ interface Props {
   onToggle: (values: SettingsUpdate, enabled: boolean) => void;
 }
 
-export function NotificationSettings({ settings, update, onToggle }: Props) {
+export const NotificationSettings = React.memo(function NotificationSettings({ settings, update, onToggle }: Props) {
   return (
     <View className="gap-2">
       <SettingsHeading>NOTIFICATIONS</SettingsHeading>
@@ -27,4 +28,4 @@ export function NotificationSettings({ settings, update, onToggle }: Props) {
       <NumberRow label="Class lead minutes" value={settings.classAlertLeadMin} onChange={(value) => update({ classAlertLeadMin: value })} />
     </View>
   );
-}
+});

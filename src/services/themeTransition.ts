@@ -5,8 +5,21 @@ import type { View } from 'react-native';
 import { updateSettings } from '@/db/repositories/settings';
 import type { ThemePreference } from '@/lib/theme';
 
-export const REVEAL_DURATION_MS = 750;
-export const HARD_TIMEOUT_MS = 2000;
+export const REVEAL_DURATION_MS = 380;
+export const HALO_DURATION_MS = 320;
+export const HARD_TIMEOUT_MS = 1200;
+
+export interface ThemeOrigin {
+  x: number;
+  y: number;
+}
+
+export function computeRevealGeometry(width: number, height: number, origin?: ThemeOrigin) {
+  const cx = origin ? origin.x : width / 2;
+  const cy = origin ? origin.y : height / 2;
+  const maxRadius = Math.hypot(Math.max(cx, width - cx), Math.max(cy, height - cy));
+  return { cx, cy, maxRadius, width, height };
+}
 
 const DIAG_ENABLED = process.env.EXPO_PUBLIC_THEME_DIAG === '1';
 

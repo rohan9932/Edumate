@@ -19,8 +19,8 @@ interface ThemeRevealOverlayProps {
   haloOpacity: SharedValue<number>;
 }
 
-/** Full-window Skia overlay with instant tap halo and expanding circular reveal. */
-export function ThemeRevealOverlay({
+/** Full-window Skia overlay with button fade-out ripple and snappy circular reveal. */
+export const ThemeRevealOverlay = React.memo(function ThemeRevealOverlay({
   reveal,
   radius,
   haloRadius,
@@ -44,12 +44,21 @@ export function ThemeRevealOverlay({
         cx={reveal.cx}
         cy={reveal.cy}
         r={haloRadius}
-        color="rgba(161, 161, 170, 0.25)"
+        color="rgba(161, 161, 170, 0.2)"
+        opacity={haloOpacity}
+      />
+      <Circle
+        cx={reveal.cx}
+        cy={reveal.cy}
+        r={haloRadius}
+        style="stroke"
+        strokeWidth={2.5}
+        color="rgba(161, 161, 170, 0.45)"
         opacity={haloOpacity}
       />
     </Canvas>
   );
-}
+});
 
 const styles = StyleSheet.create({
   overlay: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, zIndex: 99999, elevation: 99999 },
