@@ -35,12 +35,12 @@ export function logThemeDiag(
 }
 
 export async function captureAndPrefetchSnapshot(
-  rootRef: React.RefObject<View | null>,
+  rootRef: React.RefObject<React.ComponentRef<typeof View> | null>,
   runId: number,
   startMs: number
 ): Promise<string> {
   logThemeDiag(runId, startMs, 'snapshot start');
-  const uri = await captureRef(rootRef, {
+  const uri = await captureRef(rootRef as Parameters<typeof captureRef>[0], {
     format: 'jpg',
     quality: 0.85,
     result: 'tmpfile',

@@ -59,7 +59,7 @@ export function ThemePreferenceProvider({ children }: { children: React.ReactNod
   const systemScheme = useSystemColorScheme();
   const resolvedTheme = resolveThemeMode(preference, systemScheme);
 
-  const rootRef = React.useRef<View>(null);
+  const rootRef = React.useRef<React.ComponentRef<typeof View>>(null);
   const overlayOpacity = useSharedValue(0);
   const busyRef = React.useRef(false);
   const seqRef = React.useRef(0);
@@ -286,7 +286,7 @@ export function ThemePreferenceProvider({ children }: { children: React.ReactNod
 
 const styles = StyleSheet.create({
   root: { flex: 1 },
-  overlay: { ...StyleSheet.absoluteFillObject, zIndex: 99999, elevation: 99999 },
+  overlay: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, zIndex: 99999, elevation: 99999 },
 });
 
 export function useThemePreference(): ThemeContextValue {

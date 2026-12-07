@@ -11,7 +11,6 @@ import { cn } from '@/lib/utils';
 interface CourseCardProps {
   course: CourseRecord;
   onPress: (id: number) => void;
-  onEdit?: (course: CourseRecord) => void;
   onDelete: (course: CourseRecord) => void;
 }
 
@@ -54,14 +53,16 @@ export const CourseCard = React.memo(function CourseCard({
           </Text>
         </View>
 
-        <Button
-          variant="ghost"
-          size="icon"
-          className="h-8 w-8"
-          accessibilityLabel={`Delete ${course.name}`}
-          onPress={() => onDelete(course)}>
-          <Icon as={Trash2} size={15} className="text-destructive" />
-        </Button>
+        <View className="flex-row items-center gap-0.5">
+          <Button
+            variant="ghost"
+            size="icon"
+            className="h-8 w-8"
+            accessibilityLabel={`Delete ${course.name}`}
+            onPress={() => onDelete(course)}>
+            <Icon as={Trash2} size={15} className="text-destructive" />
+          </Button>
+        </View>
       </View>
     </Pressable>
   );
