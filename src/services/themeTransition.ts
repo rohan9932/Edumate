@@ -6,7 +6,6 @@ import { updateSettings } from '@/db/repositories/settings';
 import type { ThemePreference } from '@/lib/theme';
 
 export const REVEAL_DURATION_MS = 250;
-export const CAPTURE_BUDGET_MS = 80;
 export const HARD_TIMEOUT_MS = 1000;
 
 const DIAG_ENABLED = process.env.EXPO_PUBLIC_THEME_DIAG === '1';
@@ -22,12 +21,6 @@ export function logThemeDiag(
   console.log(`[ThemeDiag #${runId}] +${elapsed}ms ${stage}${extra ? ` (${extra})` : ''}`);
 }
 
-export function nextFrame(): Promise<void> {
-  return new Promise((resolve) => {
-    requestAnimationFrame(() => resolve());
-  });
-}
-
 export function disposeSkImage(image: SkImage | null | undefined): void {
   if (!image) return;
   try {
@@ -38,18 +31,14 @@ export function disposeSkImage(image: SkImage | null | undefined): void {
 }
 
 export async function captureViewInMemory(
-  rootRef: React.RefObject<React.ComponentRef<typeof View> | null>,
-  runId: number,
-  startMs: number
+  rootRef: React.RefObject<React.ComponentRef<typeof View> | null>
 ): Promise<{ image: SkImage | null; captureMs: number }> {
   const captureStart = performance.now();
-  logThemeDiag(runId, startMs, 'capture start');
   if (!rootRef.current) {
     return { image: null, captureMs: 0 };
   }
   const image = await makeImageFromView(rootRef as unknown as React.RefObject<React.Component>);
   const captureMs = Math.round(performance.now() - captureStart);
-  logThemeDiag(runId, startMs, 'capture end', `${captureMs}ms`);
   return { image, captureMs };
 }
 

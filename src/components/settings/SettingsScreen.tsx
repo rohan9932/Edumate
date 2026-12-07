@@ -23,7 +23,12 @@ function goBackSafe() {
 
 export function SettingsScreen() {
   const { settings, update, error } = useSettings();
-  const { selectedPreference } = useThemePreference();
+  const { selectedPreference, prepareRevealSnapshot } = useThemePreference();
+
+  React.useEffect(() => {
+    const timer = setTimeout(() => prepareRevealSnapshot(), 350);
+    return () => clearTimeout(timer);
+  }, [prepareRevealSnapshot]);
   const [permissionDenied, setPermissionDenied] = React.useState(false);
   React.useEffect(() => {
     let active = true;
@@ -46,6 +51,8 @@ export function SettingsScreen() {
       <TopBar variant="secondary" title="Settings" onBack={goBackSafe} className="px-6" />
       <ScrollView
         contentContainerStyle={{ paddingHorizontal: 24, paddingTop: 16, paddingBottom: 32 }}
+        onScrollEndDrag={() => prepareRevealSnapshot()}
+        onMomentumScrollEnd={() => prepareRevealSnapshot()}
         keyboardShouldPersistTaps="handled">
         {error ? <Text className="text-destructive">Unable to load settings.</Text> : null}
         {settings ? <View className="gap-8">

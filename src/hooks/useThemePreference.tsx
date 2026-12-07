@@ -27,12 +27,10 @@ import {
 } from '@/lib/theme';
 import { syncNativeThemeAppearance } from '@/services/themeAppearance';
 import {
-  CAPTURE_BUDGET_MS,
   captureViewInMemory,
   disposeSkImage,
   HARD_TIMEOUT_MS,
   logThemeDiag,
-  nextFrame,
   persistThemeLater,
   REVEAL_DURATION_MS,
 } from '@/services/themeTransition';
@@ -49,12 +47,13 @@ interface ThemeContextValue {
   themeLoaded: boolean;
   tokens: ThemeTokens;
   navTheme: (typeof NAV_THEME)['light'];
+  prepareRevealSnapshot: () => void;
   setPreference: (next: ThemePreference, origin?: ThemeOrigin) => void;
 }
 
 const ThemePreferenceContext = React.createContext<ThemeContextValue | null>(null);
 
-/** Manages Light / Dark / System theme preference (PD-09) with Skia circular reveal. */
+/** Manages Light / Dark / System theme preference (PD-09) with 0ms-overhead Skia circular reveal. */
 export function ThemePreferenceProvider({ children }: { children: React.ReactNode }) {
   const { isReady } = useDbStatus();
   const { isSwipeLocked } = useSwipeLock();
@@ -70,6 +69,9 @@ export function ThemePreferenceProvider({ children }: { children: React.ReactNod
   const busyRef = React.useRef(false);
   const seqRef = React.useRef(0);
   const activeImageRef = React.useRef<SkImage | null>(null);
+  const prewarmImageRef = React.useRef<SkImage | null>(null);
+  const prewarmThemeRef = React.useRef<ResolvedTheme | null>(null);
+  const prewarmSeqRef = React.useRef(0);
   const hardTimeoutRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
   const pendingRevealRef = React.useRef<{ runId: number; t0: number; maxRadius: number } | null>(null);
   const appStateRef = React.useRef(AppState.currentState);
@@ -84,6 +86,14 @@ export function ThemePreferenceProvider({ children }: { children: React.ReactNod
     isModalOpenRef.current = isSwipeLocked;
   }, [isSwipeLocked]);
 
+  const clearPrewarm = React.useCallback(() => {
+    prewarmSeqRef.current += 1;
+    const stale = prewarmImageRef.current;
+    prewarmImageRef.current = null;
+    prewarmThemeRef.current = null;
+    disposeSkImage(stale);
+  }, []);
+
   const cleanupOverlayNow = React.useCallback(() => {
     if (hardTimeoutRef.current) { clearTimeout(hardTimeoutRef.current); hardTimeoutRef.current = null; }
     pendingRevealRef.current = null;
@@ -95,6 +105,26 @@ export function ThemePreferenceProvider({ children }: { children: React.ReactNod
     disposeSkImage(prevImage);
     busyRef.current = false;
   }, [revealRadius]);
+
+  const prepareRevealSnapshot = React.useCallback(() => {
+    if (busyRef.current || reduceMotionRef.current || isModalOpenRef.current) return;
+    clearPrewarm();
+    const prewarmId = ++prewarmSeqRef.current;
+    const capturedTheme = resolvedThemeRef.current;
+    void captureViewInMemory(rootRef)
+      .then(({ image, captureMs }) => {
+        if (prewarmSeqRef.current !== prewarmId || busyRef.current || !image) {
+          disposeSkImage(image);
+          return;
+        }
+        prewarmImageRef.current = image;
+        prewarmThemeRef.current = capturedTheme;
+        if (process.env.EXPO_PUBLIC_THEME_DIAG === '1') {
+          console.log(`[ThemeDiag] prewarm ready (${captureMs}ms, theme=${capturedTheme})`);
+        }
+      })
+      .catch(() => {});
+  }, [clearPrewarm]);
 
   const applyThemeImmediate = React.useCallback(
     (next: ThemePreference, osScheme?: 'light' | 'dark' | null) => {
@@ -111,30 +141,49 @@ export function ThemePreferenceProvider({ children }: { children: React.ReactNod
     []
   );
 
-  const switchWithCircularReveal = React.useCallback(
-    async (next: ThemePreference, origin?: ThemeOrigin, osScheme?: 'light' | 'dark' | null) => {
-      const targetResolved = resolveThemeMode(next, osScheme ?? Appearance.getColorScheme());
-      const fromResolved = resolvedThemeRef.current;
-      if (targetResolved === fromResolved && next === preferenceRef.current) return;
+  const setPreference = React.useCallback(
+    (next: ThemePreference, origin?: ThemeOrigin) => {
+      if (next === preferenceRef.current) return;
       if (busyRef.current) cleanupOverlayNow();
 
       const runId = ++seqRef.current;
       const t0 = performance.now();
+      const fromResolved = resolvedThemeRef.current;
+      const targetResolved = resolveThemeMode(next, Appearance.getColorScheme());
       logThemeDiag(runId, t0, 'onPress', `${fromResolved}->${targetResolved} (${next})`);
 
-      // Step 1: Optimistically update selected option synchronously on the tap frame
       setSelectedPreference(next);
 
-      if (reduceMotionRef.current || targetResolved === fromResolved || isModalOpenRef.current) {
+      const readyImage =
+        !reduceMotionRef.current &&
+        !isModalOpenRef.current &&
+        prewarmThemeRef.current === fromResolved
+          ? prewarmImageRef.current
+          : null;
+
+      prewarmImageRef.current = null;
+      prewarmThemeRef.current = null;
+      prewarmSeqRef.current += 1;
+
+      if (!readyImage) {
         applyStartRef.current = performance.now();
-        logThemeDiag(runId, t0, 'applyTheme start', 'instant-fallback');
-        applyThemeImmediate(next, osScheme);
+        logThemeDiag(runId, t0, 'applyTheme start', 'instant-no-prewarm');
+        applyThemeImmediate(next);
         logThemeDiag(runId, t0, 'applyTheme end', `${Math.round(performance.now() - applyStartRef.current)}ms`);
         persistThemeLater(next, runId, t0);
+        setTimeout(() => { if (!busyRef.current) prepareRevealSnapshot(); }, 350);
         return;
       }
 
+      const { width, height } = Dimensions.get('window');
+      const cx = origin ? origin.x : width / 2;
+      const cy = origin ? origin.y : height / 2;
+      const maxRadius = Math.hypot(Math.max(cx, width - cx), Math.max(cy, height - cy));
+
       busyRef.current = true;
+      activeImageRef.current = readyImage;
+      revealRadius.set(0);
+      pendingRevealRef.current = { runId, t0, maxRadius };
       hardTimeoutRef.current = setTimeout(() => {
         if (seqRef.current === runId && busyRef.current) {
           logThemeDiag(runId, t0, 'hard-timeout');
@@ -142,63 +191,15 @@ export function ThemePreferenceProvider({ children }: { children: React.ReactNod
         }
       }, HARD_TIMEOUT_MS);
 
-      try {
-        // Step 2: Wait 1 frame so the new selection state is painted, then capture OLD screen in memory
-        await nextFrame();
-        if (seqRef.current !== runId) return;
-        logThemeDiag(runId, t0, 'selection painted');
-
-        const { image, captureMs } = await captureViewInMemory(rootRef, runId, t0);
-        if (seqRef.current !== runId) {
-          disposeSkImage(image);
-          return;
-        }
-        if (!image || captureMs > CAPTURE_BUDGET_MS) {
-          disposeSkImage(image);
-          logThemeDiag(runId, t0, 'capture-budget-fallback', `${captureMs}ms`);
-          cleanupOverlayNow();
-          applyStartRef.current = performance.now();
-          logThemeDiag(runId, t0, 'applyTheme start');
-          applyThemeImmediate(next, osScheme);
-          logThemeDiag(runId, t0, 'applyTheme end', `${Math.round(performance.now() - applyStartRef.current)}ms`);
-          persistThemeLater(next, runId, t0);
-          return;
-        }
-
-        const { width, height } = Dimensions.get('window');
-        const cx = origin ? origin.x : width / 2;
-        const cy = origin ? origin.y : height / 2;
-        const maxRadius = Math.hypot(Math.max(cx, width - cx), Math.max(cy, height - cy));
-
-        // Step 3 & 4: Mount Skia Canvas overlay + apply new theme in ONE batched update
-        activeImageRef.current = image;
-        revealRadius.set(0);
-        pendingRevealRef.current = { runId, t0, maxRadius };
-        applyStartRef.current = performance.now();
-        logThemeDiag(runId, t0, 'overlay mounted + applyTheme start');
-        setRevealState({ image, cx, cy, maxRadius, width, height });
-        applyThemeImmediate(next, osScheme);
-        logThemeDiag(runId, t0, 'applyTheme end', `${Math.round(performance.now() - applyStartRef.current)}ms`);
-      } catch (err) {
-        if (seqRef.current === runId) {
-          logThemeDiag(runId, t0, 'reveal-error', err instanceof Error ? err.message : String(err));
-          cleanupOverlayNow();
-          applyThemeImmediate(next, osScheme);
-          persistThemeLater(next, runId, t0);
-        }
-      }
+      applyStartRef.current = performance.now();
+      logThemeDiag(runId, t0, 'overlay mounted + applyTheme start');
+      setRevealState({ image: readyImage, cx, cy, maxRadius, width, height });
+      applyThemeImmediate(next);
+      logThemeDiag(runId, t0, 'applyTheme end', `${Math.round(performance.now() - applyStartRef.current)}ms`);
     },
-    [applyThemeImmediate, cleanupOverlayNow, revealRadius]
+    [applyThemeImmediate, cleanupOverlayNow, prepareRevealSnapshot, revealRadius]
   );
 
-  const setPreference = React.useCallback(
-    (next: ThemePreference, origin?: ThemeOrigin) => {
-      void switchWithCircularReveal(next, origin);
-    },
-    [switchWithCircularReveal]
-  );
-
-  // Step 5: Once new theme is committed, wait 1 rAF then run circular reveal on UI thread
   React.useLayoutEffect(() => {
     resolvedThemeRef.current = resolvedTheme;
     const pending = pendingRevealRef.current;
@@ -218,6 +219,7 @@ export function ThemePreferenceProvider({ children }: { children: React.ReactNod
         logThemeDiag(runId, t0, 'reveal end', `revealDuration=${Math.round(performance.now() - revealStartAt)}ms`);
         cleanupOverlayNow();
         persistThemeLater(preferenceRef.current, runId, t0);
+        setTimeout(() => { if (!busyRef.current) prepareRevealSnapshot(); }, 250);
       };
       revealRadius.set(
         withTiming(maxRadius, { duration: REVEAL_DURATION_MS, easing: Easing.out(Easing.cubic) }, (finished) => {
@@ -226,7 +228,7 @@ export function ThemePreferenceProvider({ children }: { children: React.ReactNod
         })
       );
     });
-  }, [resolvedTheme, preference, cleanupOverlayNow, revealRadius]);
+  }, [resolvedTheme, preference, cleanupOverlayNow, prepareRevealSnapshot, revealRadius]);
 
   React.useEffect(() => {
     void AccessibilityInfo.isReduceMotionEnabled().then((e) => { reduceMotionRef.current = e; }).catch(() => {});
@@ -234,11 +236,11 @@ export function ThemePreferenceProvider({ children }: { children: React.ReactNod
     const appSub = AppState.addEventListener('change', (s) => { appStateRef.current = s; });
     const appearanceSub = Appearance.addChangeListener(({ colorScheme: nextOs }) => {
       if (preferenceRef.current !== 'system' || Date.now() < ignoreAppearanceUntilRef.current) return;
-      if (appStateRef.current === 'active') void switchWithCircularReveal('system', undefined, nextOs);
+      if (appStateRef.current === 'active') setPreference('system');
       else applyThemeImmediate('system', nextOs);
     });
-    return () => { motionSub.remove(); appSub.remove(); appearanceSub.remove(); cleanupOverlayNow(); };
-  }, [applyThemeImmediate, cleanupOverlayNow, switchWithCircularReveal]);
+    return () => { motionSub.remove(); appSub.remove(); appearanceSub.remove(); clearPrewarm(); cleanupOverlayNow(); };
+  }, [applyThemeImmediate, cleanupOverlayNow, clearPrewarm, setPreference]);
 
   React.useEffect(() => {
     if (!isReady) return;
@@ -265,9 +267,10 @@ export function ThemePreferenceProvider({ children }: { children: React.ReactNod
       themeLoaded,
       tokens: getThemeTokens(resolvedTheme),
       navTheme: NAV_THEME[resolvedTheme],
+      prepareRevealSnapshot,
       setPreference,
     }),
-    [preference, selectedPreference, resolvedTheme, themeLoaded, setPreference]
+    [preference, selectedPreference, resolvedTheme, themeLoaded, prepareRevealSnapshot, setPreference]
   );
 
   const rootBg = resolvedTheme === 'dark' ? '#09090B' : '#FAFAFA';
@@ -284,9 +287,7 @@ export function ThemePreferenceProvider({ children }: { children: React.ReactNod
   );
 }
 
-const styles = StyleSheet.create({
-  root: { flex: 1 },
-});
+const styles = StyleSheet.create({ root: { flex: 1 } });
 
 export function useThemePreference(): ThemeContextValue {
   const ctx = React.useContext(ThemePreferenceContext);
