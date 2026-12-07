@@ -17,14 +17,21 @@ export function useSettings() {
   const { setPreference } = useThemePreference();
 
   const update = React.useCallback((values: SettingsUpdate) => {
-    updateSettings(values);
     if (values.theme) setPreference(values.theme);
-    if (
-      Object.keys(values).some(
-        (key) => key !== 'theme' && key !== 'hapticsEnabled' && key !== 'dashboardRings'
-      )
-    ) {
-      requestReconcile();
+    const persist = () => {
+      updateSettings(values);
+      if (
+        Object.keys(values).some(
+          (key) => key !== 'theme' && key !== 'hapticsEnabled' && key !== 'dashboardRings'
+        )
+      ) {
+        requestReconcile();
+      }
+    };
+    if (values.theme) {
+      setTimeout(persist, 220);
+    } else {
+      void Promise.resolve().then(persist);
     }
     void triggerLightHaptic();
   }, [setPreference]);

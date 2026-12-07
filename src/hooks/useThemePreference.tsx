@@ -1,14 +1,8 @@
 import * as SystemUI from 'expo-system-ui';
 import { colorScheme } from 'nativewind';
 import * as React from 'react';
-import {
-  Animated,
-  Appearance,
-  Easing,
-  StyleSheet,
-  useColorScheme as useSystemColorScheme,
-  View,
-} from 'react-native';
+import { Appearance, StyleSheet, useColorScheme as useSystemColorScheme, View } from 'react-native';
+import Animated, { Easing, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 
 import { useDbStatus } from '@/db/DbProvider';
 import { getSettings } from '@/db/repositories/settings';
@@ -41,11 +35,17 @@ export function ThemePreferenceProvider({ children }: { children: React.ReactNod
   const [themeLoaded, setThemeLoaded] = React.useState(false);
   const systemScheme = useSystemColorScheme();
 
-  const [fadeOpacity] = React.useState(() => new Animated.Value(0));
-  const [overlayColor, setOverlayColor] = React.useState('#09090B');
+  const rootOpacity = useSharedValue(1);
+  const [containerBg, setContainerBg] = React.useState('#09090B');
   const transitionSeqRef = React.useRef(0);
+  const switchTimerRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const resolvedTheme = resolveThemeMode(preference, systemScheme);
+
+  const animatedStyle = useAnimatedStyle(() => ({
+    flex: 1,
+    opacity: rootOpacity.value,
+  }));
 
   const setPreference = React.useCallback(
     (next: ThemePreference) => {
@@ -53,36 +53,46 @@ export function ThemePreferenceProvider({ children }: { children: React.ReactNod
       const nextBg = nextResolved === 'dark' ? '#09090B' : '#FAFAFA';
       const seq = ++transitionSeqRef.current;
 
-      setOverlayColor(nextBg);
-      fadeOpacity.stopAnimation();
+      if (switchTimerRef.current) {
+        clearTimeout(switchTimerRef.current);
+      }
 
-      Animated.timing(fadeOpacity, {
-        toValue: 0.88,
-        duration: 110,
-        easing: Easing.out(Easing.quad),
-        useNativeDriver: true,
-      }).start(({ finished }) => {
-        if (!finished || seq !== transitionSeqRef.current) return;
+      setContainerBg(nextBg);
+      rootOpacity.set(
+        withTiming(0.18, {
+          duration: 160,
+          easing: Easing.out(Easing.cubic),
+        })
+      );
+
+      switchTimerRef.current = setTimeout(() => {
+        if (seq !== transitionSeqRef.current) return;
 
         colorScheme.set(next);
         void SystemUI.setBackgroundColorAsync(nextBg);
         setPreferenceState(next);
 
-        setTimeout(() => {
-          requestAnimationFrame(() => {
-            if (seq !== transitionSeqRef.current) return;
-            Animated.timing(fadeOpacity, {
-              toValue: 0,
-              duration: 240,
+        requestAnimationFrame(() => {
+          if (seq !== transitionSeqRef.current) return;
+          rootOpacity.set(
+            withTiming(1, {
+              duration: 260,
               easing: Easing.out(Easing.cubic),
-              useNativeDriver: true,
-            }).start();
-          });
-        }, 40);
-      });
+            })
+          );
+        });
+      }, 165);
     },
-    [fadeOpacity]
+    [rootOpacity]
   );
+
+  React.useEffect(() => {
+    return () => {
+      if (switchTimerRef.current) {
+        clearTimeout(switchTimerRef.current);
+      }
+    };
+  }, []);
 
   React.useEffect(() => {
     if (!isReady) return;
@@ -122,12 +132,8 @@ export function ThemePreferenceProvider({ children }: { children: React.ReactNod
 
   return (
     <ThemePreferenceContext.Provider value={value}>
-      <View style={styles.root}>
-        {children}
-        <Animated.View
-          pointerEvents="none"
-          style={[styles.overlay, { backgroundColor: overlayColor, opacity: fadeOpacity }]}
-        />
+      <View style={[styles.root, { backgroundColor: containerBg }]}>
+        <Animated.View style={animatedStyle}>{children}</Animated.View>
       </View>
     </ThemePreferenceContext.Provider>
   );
@@ -135,7 +141,6 @@ export function ThemePreferenceProvider({ children }: { children: React.ReactNod
 
 const styles = StyleSheet.create({
   root: { flex: 1 },
-  overlay: { ...StyleSheet.absoluteFillObject, zIndex: 9999 },
 });
 
 export function useThemePreference(): ThemeContextValue {
