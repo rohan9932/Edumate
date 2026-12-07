@@ -135,7 +135,7 @@ export function useTasks(): UseTasksResult {
 /** Provides live single-task state and edit/toggle/delete actions for TaskDetailScreen. */
 export function useTaskDetail(taskId: number) {
   const validId = Number.isInteger(taskId) && taskId > 0 ? taskId : -1;
-  const { data } = useCachedLiveQuery<TaskRecord[]>(
+  const { data, isLoading } = useCachedLiveQuery<TaskRecord[]>(
     validId > 0 ? `task:${validId}` : null,
     taskByIdQuery(validId),
     [validId]
@@ -169,5 +169,5 @@ export function useTaskDetail(taskId: number) {
     requestCalendarSync();
   }, [validId]);
 
-  return { task, toggleTask, editTask, removeTask };
+  return { task, isLoading, toggleTask, editTask, removeTask };
 }

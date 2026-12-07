@@ -10,13 +10,13 @@ export function SkeletonBlock({
   shimmer: AnimatedStyle<ViewStyle>;
 }) {
   return (
-    <View className={`overflow-hidden rounded-lg bg-muted ${className}`}>
+    <View className={`overflow-hidden rounded-lg bg-foreground/10 ${className}`}>
       <Animated.View
         pointerEvents="none"
-        className="absolute -bottom-2 -top-2 w-32 items-center justify-center bg-background/15"
+        className="absolute -bottom-2 -top-2 w-32 items-center justify-center bg-background/25"
         style={[shimmer, { transformOrigin: 'center' }]}>
-        <View className="h-full w-16 items-center justify-center bg-background/25">
-          <View className="h-full w-6 bg-background/35" />
+        <View className="h-full w-16 items-center justify-center bg-background/40">
+          <View className="h-full w-6 bg-background/55" />
         </View>
       </Animated.View>
     </View>

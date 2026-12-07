@@ -5,6 +5,7 @@ import { ScrollView, View } from 'react-native';
 
 import { ConfirmModal } from '@/components/common/ConfirmModal';
 import { EmptyState } from '@/components/common/EmptyState';
+import { PageSkeleton } from '@/components/common/PageSkeleton';
 import { ScreenShell } from '@/components/layout/ScreenShell';
 import { TopBar } from '@/components/layout/TopBar';
 import { Badge } from '@/components/ui/badge';
@@ -43,7 +44,7 @@ export function TaskDetailScreen() {
   const parsedId = Number(id);
   const taskId = Number.isInteger(parsedId) && parsedId > 0 ? parsedId : -1;
 
-  const { task, toggleTask, removeTask } = useTaskDetail(taskId);
+  const { task, isLoading, toggleTask, removeTask } = useTaskDetail(taskId);
   const [deleteOpen, setDeleteOpen] = React.useState(false);
 
   const handleDeleteConfirm = React.useCallback(() => {
@@ -70,6 +71,15 @@ export function TaskDetailScreen() {
       </Button>
     </View>
   ) : null;
+
+  if (isLoading && !task) {
+    return (
+      <ScreenShell edges={['top', 'bottom']}>
+        <TopBar variant="secondary" title="Task Details" onBack={goBackOrTasks} />
+        <PageSkeleton variant="course" />
+      </ScreenShell>
+    );
+  }
 
   if (!task) {
     return (

@@ -48,8 +48,8 @@ export function PageSkeleton({ variant }: { variant: PageSkeletonVariant }) {
 
   return (
     <Animated.View
-      style={containerPulse}
-      className="flex-1 overflow-hidden pt-4"
+      style={[{ flex: 1 }, containerPulse]}
+      className="overflow-hidden pt-4"
       accessibilityLabel="Loading"
       accessibilityRole="progressbar">
       {variant === 'habits' ? (
