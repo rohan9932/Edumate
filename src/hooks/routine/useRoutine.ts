@@ -19,6 +19,7 @@ import {
   type SaveRoutineSettingsInput,
 } from '@/db/repositories/routine';
 import { buildRoutineSlots, DEFAULT_ACTIVE_DAYS, parseActiveDays } from '@/lib/routine';
+import { requestCalendarSync } from '@/services/googleCalendar';
 import { triggerLightHaptic } from '@/services/haptics';
 import { requestReconcile } from '@/services/notifications';
 
@@ -84,6 +85,7 @@ export function useRoutine() {
       saveRoutineSettings({ ...input, semesterId: activeSemester.id });
       void triggerLightHaptic();
       requestReconcile();
+      requestCalendarSync();
     },
     [activeSemester]
   );
@@ -94,6 +96,7 @@ export function useRoutine() {
       createRoutineEntry({ ...input, semesterId: activeSemester.id });
       void triggerLightHaptic();
       requestReconcile();
+      requestCalendarSync();
     },
     [activeSemester]
   );
@@ -103,6 +106,7 @@ export function useRoutine() {
       updateRoutineEntry(id, input);
       void triggerLightHaptic();
       requestReconcile();
+      requestCalendarSync();
     },
     []
   );
@@ -111,6 +115,7 @@ export function useRoutine() {
     deleteRoutineEntry(id);
     void triggerLightHaptic();
     requestReconcile();
+    requestCalendarSync();
   }, []);
 
   const addQuickCourse = React.useCallback(

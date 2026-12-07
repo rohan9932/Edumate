@@ -16,6 +16,7 @@ import { Text } from '@/components/ui/text';
 import { DbProvider, useDbStatus } from '@/db/DbProvider';
 import { SwipeLockProvider } from '@/hooks/useSwipeLock';
 import { ThemePreferenceProvider, useThemePreference } from '@/hooks/useThemePreference';
+import { requestCalendarSync } from '@/services/googleCalendar';
 import {
   ensureNotificationPermission,
   registerNotificationChannels,
@@ -63,6 +64,7 @@ function RootNavigator() {
 
   React.useEffect(() => {
     if (!dbReady || dbError) return;
+    requestCalendarSync();
     return startNotificationReconciler();
   }, [dbReady, dbError]);
 

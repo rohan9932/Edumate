@@ -5,13 +5,13 @@ import { ScrollView, View } from 'react-native';
 import { ScreenShell } from '@/components/layout/ScreenShell';
 import { TopBar } from '@/components/layout/TopBar';
 import { DashboardRingsSettings } from '@/components/settings/DashboardRingsSettings';
+import { GoogleCalendarSettings } from '@/components/settings/GoogleCalendarSettings';
 import { NotificationSettings } from '@/components/settings/NotificationSettings';
 import { SettingsHeading, SwitchRow } from '@/components/settings/SettingsRows';
 import { Button } from '@/components/ui/button';
 import { Text } from '@/components/ui/text';
 import type { SettingsUpdate } from '@/db/repositories/settings';
 import { useSettings } from '@/hooks/settings/useSettings';
-import { useThemePreference } from '@/hooks/useThemePreference';
 import type { ThemePreference } from '@/lib/theme';
 import { ensureNotificationPermission, getNotificationPermissionStatus, requestReconcile } from '@/services/notifications';
 
@@ -22,7 +22,7 @@ function goBackSafe() {
 
 export function SettingsScreen() {
   const { settings, update, error } = useSettings();
-  const { preference } = useThemePreference();
+  const [selectedTheme, setSelectedTheme] = React.useState<ThemePreference | null>(null);
   const [permissionDenied, setPermissionDenied] = React.useState(false);
   React.useEffect(() => {
     let active = true;
@@ -53,13 +53,16 @@ export function SettingsScreen() {
             <Text className="text-sm">Theme</Text>
             <View className="flex-row gap-2">
               {(['system', 'light', 'dark'] as ThemePreference[]).map((theme) => {
-                const isSelected = preference === theme;
+                const isSelected = (selectedTheme ?? settings.theme) === theme;
                 return (
                   <Button
                     key={theme}
                     variant={isSelected ? 'default' : 'outline'}
                     className="flex-1"
-                    onPress={() => update({ theme })}
+                    onPress={() => {
+                      setSelectedTheme(theme);
+                      update({ theme });
+                    }}
                     accessibilityState={{ selected: isSelected }}>
                     <Text>{theme.charAt(0).toUpperCase() + theme.slice(1)}</Text>
                   </Button>
@@ -81,6 +84,7 @@ export function SettingsScreen() {
             <SettingsHeading>DATA</SettingsHeading>
             <Button variant="outline" onPress={() => router.push('/backup')}><Text>Backup</Text></Button>
           </View>
+          <GoogleCalendarSettings settings={settings} />
         </View> : null}
       </ScrollView>
     </ScreenShell>

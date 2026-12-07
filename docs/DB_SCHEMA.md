@@ -351,3 +351,21 @@ Singleton row (`id = 1`).
 | `class_alert_lead_min` | `INTEGER` | `NOT NULL DEFAULT 10` | Minutes before slot start |
 | `last_manual_export_at` | `INTEGER` | `NULL` | Epoch ms of last manual JSON export |
 | `dashboard_rings` | `TEXT` | `NOT NULL DEFAULT 'tasks,habits,classes,exams'` | Comma-separated dashboard ring IDs (1–4) |
+| `google_calendar_connected` | `INTEGER` | `NOT NULL DEFAULT 0` | Whether optional Google Calendar sync is connected |
+| `google_account_email` | `TEXT` | `NULL` | Connected Google account email |
+| `google_last_sync_at` | `INTEGER` | `NULL` | Epoch ms of last successful Google Calendar sync |
+| `google_last_sync_error` | `TEXT` | `NULL` | Last sync error message, if any |
+
+### 15. `google_calendar_events` (`src/db/schema/googleSync.ts`)
+Maps local tasks and routine entries to their synced Google Calendar events on the user's primary calendar.
+
+| Column | Type | Constraints / Default | Notes |
+| --- | --- | --- | --- |
+| `id` | `INTEGER` | PK, autoincrement | |
+| `entity_type` | `TEXT` | `NOT NULL` | `'task'` \| `'routine_entry'` |
+| `entity_id` | `INTEGER` | `NOT NULL` | Local task or routine entry ID |
+| `google_event_id` | `TEXT` | `NOT NULL` | Google Calendar event ID |
+| `sync_hash` | `TEXT` | `NOT NULL` | Hash of synced payload for diff detection |
+| `updated_at` | `INTEGER` | `NOT NULL` | Epoch ms |
+
+**Unique Index:** `uq_google_calendar_entity` on `(entity_type, entity_id)`.
