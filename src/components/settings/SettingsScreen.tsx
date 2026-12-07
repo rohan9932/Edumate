@@ -23,7 +23,7 @@ function goBackSafe() {
 
 export function SettingsScreen() {
   const { settings, update, error } = useSettings();
-  const { preference } = useThemePreference();
+  const { preference, prepareSnapshot } = useThemePreference();
   const [permissionDenied, setPermissionDenied] = React.useState(false);
   React.useEffect(() => {
     let active = true;
@@ -60,6 +60,7 @@ export function SettingsScreen() {
                     key={theme}
                     variant={isSelected ? 'default' : 'outline'}
                     className="flex-1"
+                    onPressIn={() => prepareSnapshot()}
                     onPress={() => update({ theme })}
                     accessibilityState={{ selected: isSelected }}>
                     <Text>{theme.charAt(0).toUpperCase() + theme.slice(1)}</Text>
