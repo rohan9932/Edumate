@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { View, type ViewStyle } from 'react-native';
+import { View } from 'react-native';
 import Animated, {
   cancelAnimation,
   Easing,
@@ -7,31 +7,60 @@ import Animated, {
   useSharedValue,
   withRepeat,
   withTiming,
-  type AnimatedStyle,
 } from 'react-native-reanimated';
 
-export type PageSkeletonVariant = 'routine' | 'course' | 'list' | 'dashboard';
+import {
+  CoursesSkeleton,
+  HabitDetailSkeleton,
+  HabitsSkeleton,
+  SkeletonBlock,
+  TasksSkeleton,
+} from '@/components/common/PageSkeletonVariants';
 
-function SkeletonBlock({ className, shimmer }: { className: string; shimmer: AnimatedStyle<ViewStyle> }) {
-  return (
-    <View className={`overflow-hidden rounded-lg bg-muted ${className}`}>
-      <Animated.View pointerEvents="none" className="absolute bottom-0 top-0 w-16 bg-background/40" style={shimmer} />
-    </View>
-  );
-}
+export type PageSkeletonVariant =
+  | 'routine'
+  | 'course'
+  | 'courses'
+  | 'list'
+  | 'dashboard'
+  | 'habits'
+  | 'habitDetail'
+  | 'tasks';
 
-/** Page-shaped loading placeholders with a moving highlight clipped to each block. */
+/** Page-shaped loading placeholders with a slow feathered shimmer animation. */
 export function PageSkeleton({ variant }: { variant: PageSkeletonVariant }) {
-  const position = useSharedValue(-80);
+  const position = useSharedValue(-140);
+  const pulse = useSharedValue(0.8);
+
   React.useEffect(() => {
-    position.set(withRepeat(withTiming(500, { duration: 1800, easing: Easing.linear }), -1, false));
-    return () => cancelAnimation(position);
-  }, [position]);
-  const shimmer = useAnimatedStyle(() => ({ transform: [{ translateX: position.value }] }));
+    position.set(withRepeat(withTiming(460, { duration: 2400, easing: Easing.inOut(Easing.ease) }), -1, false));
+    pulse.set(withRepeat(withTiming(1, { duration: 1200, easing: Easing.inOut(Easing.ease) }), -1, true));
+    return () => {
+      cancelAnimation(position);
+      cancelAnimation(pulse);
+    };
+  }, [position, pulse]);
+
+  const shimmer = useAnimatedStyle(() => ({
+    transform: [{ translateX: position.value }, { skewX: '-12deg' }],
+  }));
+  const containerPulse = useAnimatedStyle(() => ({ opacity: pulse.value }));
 
   return (
-    <View className="flex-1 overflow-hidden pt-4" accessibilityLabel="Loading" accessibilityRole="progressbar">
-      {variant === 'course' ? (
+    <Animated.View
+      style={[{ flex: 1 }, containerPulse]}
+      className="overflow-hidden pt-4"
+      accessibilityLabel="Loading"
+      accessibilityRole="progressbar">
+      {variant === 'habits' ? (
+        <HabitsSkeleton shimmer={shimmer} />
+      ) : variant === 'tasks' ? (
+        <TasksSkeleton shimmer={shimmer} />
+      ) : variant === 'courses' ? (
+        <CoursesSkeleton shimmer={shimmer} />
+      ) : variant === 'habitDetail' ? (
+        <HabitDetailSkeleton shimmer={shimmer} />
+      ) : variant === 'course' ? (
         <View className="gap-7">
           <View className="gap-3 rounded-xl border border-border p-4">
             <SkeletonBlock className="h-5 w-3/4" shimmer={shimmer} />
@@ -78,6 +107,6 @@ export function PageSkeleton({ variant }: { variant: PageSkeletonVariant }) {
           <SkeletonBlock className="h-9 w-28 self-end" shimmer={shimmer} />
         </View>
       )}
-    </View>
+    </Animated.View>
   );
 }

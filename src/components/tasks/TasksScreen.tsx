@@ -68,7 +68,7 @@ export function TasksScreen() {
   return (
     <ScreenShell edges={[]} className="relative">
       {isLoading && items.length === 0 ? (
-        <PageSkeleton variant="list" />
+        <PageSkeleton variant="tasks" />
       ) : items.length === 0 ? (
         <View className="flex-1 justify-center">
           <EmptyState
