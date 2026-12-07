@@ -7,6 +7,7 @@ import { View } from 'react-native';
 import { ConfirmModal } from '@/components/common/ConfirmModal';
 import { EmptyState } from '@/components/common/EmptyState';
 import { FloatingAddButton } from '@/components/common/FloatingAddButton';
+import { PageSkeleton } from '@/components/common/PageSkeleton';
 import { ScreenShell } from '@/components/layout/ScreenShell';
 import { TaskRow } from '@/components/tasks/TaskRow';
 import { Button } from '@/components/ui/button';
@@ -17,7 +18,7 @@ import type { TaskListItem } from '@/lib/tasks';
 
 /** Main Tasks tab screen with grouped FlashList, Completed Tasks section, and Quick-Add FAB. */
 export function TasksScreen() {
-  const { items, completedCount, toggleTask, deleteCompleted } = useTasks();
+  const { items, completedCount, isLoading, toggleTask, deleteCompleted } = useTasks();
   const [deleteCompletedOpen, setDeleteCompletedOpen] = React.useState(false);
 
   const handleOpenTask = React.useCallback((id: number) => {
@@ -66,7 +67,9 @@ export function TasksScreen() {
 
   return (
     <ScreenShell edges={[]} className="relative">
-      {items.length === 0 ? (
+      {isLoading && items.length === 0 ? (
+        <PageSkeleton variant="list" />
+      ) : items.length === 0 ? (
         <View className="flex-1 justify-center">
           <EmptyState
             icon={CheckSquare}

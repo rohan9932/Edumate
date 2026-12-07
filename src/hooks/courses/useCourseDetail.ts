@@ -1,4 +1,3 @@
-import { useLiveQuery } from 'drizzle-orm/expo-sqlite';
 import * as React from 'react';
 
 import {
@@ -18,15 +17,20 @@ import {
   updateExam,
   updateTopic,
   type AssignmentInput,
+  type AssignmentRecord,
   type AssignmentStatus,
   type ExamInput,
+  type ExamRecord,
   type TopicInput,
+  type TopicRecord,
 } from '@/db/repositories/courseItems';
 import {
   deleteCourse,
   updateCourse,
+  type CourseRecord,
   type UpdateCourseInput,
 } from '@/db/repositories/courses';
+import { useCachedLiveQuery } from '@/hooks/useCachedLiveQuery';
 import { triggerLightHaptic } from '@/services/haptics';
 import { requestReconcile } from '@/services/notifications';
 
@@ -34,10 +38,28 @@ import { requestReconcile } from '@/services/notifications';
 export function useCourseDetail(courseId: number) {
   const validId = Number.isInteger(courseId) && courseId > 0 ? courseId : -1;
 
-  const { data: courseRows, error: courseError } = useLiveQuery(courseByIdQuery(validId), [validId]);
-  const { data: topicRows } = useLiveQuery(topicsByCourseQuery(validId), [validId]);
-  const { data: assignmentRows } = useLiveQuery(assignmentsByCourseQuery(validId), [validId]);
-  const { data: examRows } = useLiveQuery(examsByCourseQuery(validId), [validId]);
+  const { data: courseRows, error: courseError, isLoading: courseLoading } =
+    useCachedLiveQuery<CourseRecord[]>(
+      validId > 0 ? `course:${validId}` : null,
+      courseByIdQuery(validId),
+      [validId]
+    );
+  const { data: topicRows, isLoading: topicsLoading } = useCachedLiveQuery<TopicRecord[]>(
+    validId > 0 ? `courseTopics:${validId}` : null,
+    topicsByCourseQuery(validId),
+    [validId]
+  );
+  const { data: assignmentRows, isLoading: assignmentsLoading } = useCachedLiveQuery<AssignmentRecord[]>(
+    validId > 0 ? `courseAssignments:${validId}` : null,
+    assignmentsByCourseQuery(validId),
+    [validId]
+  );
+  const { data: examRows, isLoading: examsLoading } = useCachedLiveQuery<ExamRecord[]>(
+    validId > 0 ? `courseExams:${validId}` : null,
+    examsByCourseQuery(validId),
+    [validId]
+  );
+  const isLoading = courseLoading || topicsLoading || assignmentsLoading || examsLoading;
 
   const course = courseRows.find((row) => row.id === validId) ?? (validId > 0 ? courseByIdQuery(validId).get() : undefined) ?? null;
   const topics = React.useMemo(() => {
@@ -153,6 +175,7 @@ export function useCourseDetail(courseId: number) {
   return {
     course,
     error: courseError,
+    isLoading,
     topics,
     assignments,
     exams,

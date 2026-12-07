@@ -1,4 +1,3 @@
-import { useLiveQuery } from "drizzle-orm/expo-sqlite";
 import * as React from "react";
 import { AppState } from "react-native";
 
@@ -7,12 +6,17 @@ import {
   allExamsQuery,
   allTopicsQuery,
   toggleTopicDone,
+  type AssignmentRecord,
+  type ExamRecord,
+  type TopicRecord,
 } from "@/db/repositories/courseItems";
-import { pomodoroStateQuery } from "@/db/repositories/pomodoro";
-import { settingsQuery } from "@/db/repositories/settings";
+import { pomodoroStateQuery, type PomodoroStateRecord } from "@/db/repositories/pomodoro";
+import { settingsQuery, type SettingsRecord } from "@/db/repositories/settings";
 import { allTasksQuery, toggleTaskCompletion } from "@/db/repositories/tasks";
 import { useHabits } from "@/hooks/habits/useHabits";
 import { useRoutine } from "@/hooks/routine/useRoutine";
+import { useCachedLiveQuery } from "@/hooks/useCachedLiveQuery";
+import type { TaskRecord } from "@/lib/tasks";
 import {
   computeAssignmentsRingStats,
   computeClassesRingStats,
@@ -49,14 +53,23 @@ export interface DashboardRingItem {
 }
 
 export function useDashboard() {
-  const tasksQuery = useLiveQuery(allTasksQuery());
-  const examsQuery = useLiveQuery(allExamsQuery());
-  const topicsQuery = useLiveQuery(allTopicsQuery());
-  const assignmentsQuery = useLiveQuery(allAssignmentsQuery());
-  const pomodoroQuery = useLiveQuery(pomodoroStateQuery());
-  const settingsLive = useLiveQuery(settingsQuery());
+  const tasksQuery = useCachedLiveQuery<TaskRecord[]>("tasks:all", allTasksQuery());
+  const examsQuery = useCachedLiveQuery<ExamRecord[]>("exams:all", allExamsQuery());
+  const topicsQuery = useCachedLiveQuery<TopicRecord[]>("topics:all", allTopicsQuery());
+  const assignmentsQuery = useCachedLiveQuery<AssignmentRecord[]>("assignments:all", allAssignmentsQuery());
+  const pomodoroQuery = useCachedLiveQuery<PomodoroStateRecord[]>("pomodoro:state", pomodoroStateQuery());
+  const settingsLive = useCachedLiveQuery<SettingsRecord[]>("settings:singleton", settingsQuery());
   const habits = useHabits();
   const routine = useRoutine();
+  const isLoading =
+    tasksQuery.isLoading ||
+    examsQuery.isLoading ||
+    topicsQuery.isLoading ||
+    assignmentsQuery.isLoading ||
+    pomodoroQuery.isLoading ||
+    settingsLive.isLoading ||
+    habits.isLoading ||
+    routine.isLoading;
   const [today, setToday] = React.useState(getTodayDateString);
   const [nowHHMM, setNowHHMM] = React.useState(getCurrentTimeHHMM);
   const [touchedTasks, setTouchedTasks] = React.useState<number[]>([]);
@@ -144,6 +157,7 @@ export function useDashboard() {
 
   return {
     today,
+    isLoading,
     tasks,
     exams,
     topics,

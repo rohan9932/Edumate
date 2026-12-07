@@ -5,6 +5,7 @@ import * as React from 'react';
 import { View } from 'react-native';
 
 import { EmptyState } from '@/components/common/EmptyState';
+import { PageSkeleton } from '@/components/common/PageSkeleton';
 import { ScreenShell } from '@/components/layout/ScreenShell';
 import { TopBar } from '@/components/layout/TopBar';
 import { Badge } from '@/components/ui/badge';
@@ -69,7 +70,7 @@ const NotificationRow = React.memo(function NotificationRow({ item }: { item: No
 
 /** Secondary Notifications History screen showing past non-cancelled notifications. */
 export function NotificationsScreen() {
-  const { history, permission, exactAlarm, requestPermission, openSettings } = useNotifications();
+  const { history, isLoading, permission, exactAlarm, requestPermission, openSettings } = useNotifications();
 
   const renderItem = React.useCallback(
     ({ item }: { item: NotificationRecord }) => <NotificationRow item={item} />,
@@ -112,7 +113,9 @@ export function NotificationsScreen() {
         </Card>
       ) : null}
 
-      {history.length === 0 ? (
+      {isLoading && history.length === 0 ? (
+        <PageSkeleton variant="list" />
+      ) : history.length === 0 ? (
         <View className="flex-1 justify-center">
           <EmptyState
             icon={Bell}

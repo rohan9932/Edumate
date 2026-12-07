@@ -5,6 +5,7 @@ import { ScrollView, View } from 'react-native';
 
 import { ConfirmModal } from '@/components/common/ConfirmModal';
 import { EmptyState } from '@/components/common/EmptyState';
+import { PageSkeleton } from '@/components/common/PageSkeleton';
 import { QuickAddMenu } from '@/components/common/QuickAddMenu';
 import { CourseCard } from '@/components/courses/CourseCard';
 import {
@@ -23,6 +24,7 @@ import { useCourses } from '@/hooks/courses/useCourses';
 export function CoursesScreen() {
   const {
     activeSemester,
+    isLoading,
     courses,
     theoryCourses,
     labCourses,
@@ -116,7 +118,9 @@ export function CoursesScreen() {
         </View>
       ) : null}
 
-      {courses.length === 0 ? (
+      {isLoading && courses.length === 0 ? (
+        <PageSkeleton variant="list" />
+      ) : courses.length === 0 ? (
         <View className="flex-1 justify-between pb-16">
           <View className="flex-1 justify-center">
             <EmptyState

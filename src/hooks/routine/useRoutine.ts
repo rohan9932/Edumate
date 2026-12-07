@@ -1,4 +1,3 @@
-import { useLiveQuery } from 'drizzle-orm/expo-sqlite';
 import * as React from 'react';
 
 import {
@@ -6,7 +5,9 @@ import {
   coursesBySemesterQuery,
   createCourse,
   createSemester,
+  type CourseRecord,
   type CreateCourseInput,
+  type SemesterRecord,
 } from '@/db/repositories/courses';
 import {
   createRoutineEntry,
@@ -15,9 +16,12 @@ import {
   routineSettingsBySemesterQuery,
   saveRoutineSettings,
   updateRoutineEntry,
+  type RoutineEntryWithCourse,
+  type RoutineSettingsRecord,
   type SaveRoutineEntryInput,
   type SaveRoutineSettingsInput,
 } from '@/db/repositories/routine';
+import { useCachedLiveQuery } from '@/hooks/useCachedLiveQuery';
 import { buildRoutineSlots, DEFAULT_ACTIVE_DAYS, parseActiveDays } from '@/lib/routine';
 import { requestCalendarSync } from '@/services/googleCalendar';
 import { triggerLightHaptic } from '@/services/haptics';
@@ -25,17 +29,31 @@ import { requestReconcile } from '@/services/notifications';
 
 /** Provides live active semester, routine settings, routine entries, and mutations. */
 export function useRoutine() {
-  const { data: semesterRows, error: semesterError } = useLiveQuery(activeSemesterQuery());
+  const { data: semesterRows, error: semesterError, isLoading: semesterLoading } =
+    useCachedLiveQuery<SemesterRecord[]>('semester:active', activeSemesterQuery());
   const activeSemester = semesterRows[0]
     ?? activeSemesterQuery().get()
     ?? null;
   const semesterId = activeSemester?.id ?? -1;
 
-  const { data: courseRows } = useLiveQuery(coursesBySemesterQuery(semesterId), [semesterId]);
-  const { data: settingsRows, error: settingsError } = useLiveQuery(routineSettingsBySemesterQuery(semesterId), [
-    semesterId,
-  ]);
-  const { data: entryRows } = useLiveQuery(routineEntriesWithCoursesQuery(semesterId), [semesterId]);
+  const { data: courseRows } = useCachedLiveQuery<CourseRecord[]>(
+    semesterId > 0 ? `courses:semester:${semesterId}` : null,
+    coursesBySemesterQuery(semesterId),
+    [semesterId]
+  );
+  const { data: settingsRows, error: settingsError, isLoading: settingsLoading } =
+    useCachedLiveQuery<RoutineSettingsRecord[]>(
+      semesterId > 0 ? `routineSettings:${semesterId}` : null,
+      routineSettingsBySemesterQuery(semesterId),
+      [semesterId]
+    );
+  const { data: entryRows, isLoading: entriesLoading } =
+    useCachedLiveQuery<RoutineEntryWithCourse[]>(
+      semesterId > 0 ? `routineEntries:${semesterId}` : null,
+      routineEntriesWithCoursesQuery(semesterId),
+      [semesterId]
+    );
+  const isLoading = semesterLoading || settingsLoading || entriesLoading;
 
   // Live queries retain their previous result while the semester changes. Read the
   // current semester when needed so the grid and course picker do not flash empty.
@@ -131,6 +149,7 @@ export function useRoutine() {
   return {
     activeSemester,
     error: semesterError ?? settingsError,
+    isLoading,
     courses,
     settings,
     activeDays,

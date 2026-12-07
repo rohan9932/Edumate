@@ -4,6 +4,7 @@ import * as React from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
 
 import { EmptyState } from '@/components/common/EmptyState';
+import { PageSkeleton } from '@/components/common/PageSkeleton';
 import { RoutineGrid } from '@/components/common/RoutineGrid';
 import { ScreenShell } from '@/components/layout/ScreenShell';
 import { TopBar } from '@/components/layout/TopBar';
@@ -156,6 +157,7 @@ export function ArchivedSemesterDetailScreen() {
 
   const {
     semester,
+    isLoading,
     theoryCourses,
     labCourses,
     itemsByCourseId,
@@ -166,6 +168,15 @@ export function ArchivedSemesterDetailScreen() {
   } = useArchivedSemesterDetail(semesterId);
 
   const [expandedCourseId, setExpandedCourseId] = React.useState<number | null>(null);
+
+  if (isLoading && !semester) {
+    return (
+      <ScreenShell edges={['top', 'bottom']}>
+        <TopBar variant="secondary" title="Archived Semester" onBack={goBackOrList} />
+        <PageSkeleton variant="course" />
+      </ScreenShell>
+    );
+  }
 
   if (!semester) {
     return (

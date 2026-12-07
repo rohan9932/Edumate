@@ -1,6 +1,8 @@
 import { useMigrations } from 'drizzle-orm/expo-sqlite/migrator';
 import * as React from 'react';
 
+import { clearQueryCache } from '@/lib/queryCache';
+
 import { db } from './client';
 import migrations from './migrations/migrations';
 import { pomodoroState, settings } from './schema';
@@ -34,6 +36,7 @@ export function DbProvider({ children }: { children: React.ReactNode }) {
   const [dbRevision, setDbRevision] = React.useState(0);
 
   const refreshDb = React.useCallback(() => {
+    clearQueryCache();
     setDbRevision((rev) => rev + 1);
   }, []);
 
