@@ -1,4 +1,4 @@
-import { router } from 'expo-router';
+import { router, useNavigation } from 'expo-router';
 import * as React from 'react';
 import { ScrollView, View } from 'react-native';
 
@@ -25,14 +25,25 @@ function goBackSafe() {
 export function SettingsScreen() {
   const { settings, isLoading, update, error } = useSettings();
   const { selectedPreference, prepareRevealSnapshot } = useThemePreference();
+  const navigation = useNavigation();
   const [contentReady, setContentReady] = React.useState(false);
 
   React.useEffect(() => {
-    const frame = requestAnimationFrame(() => {
-      setContentReady(true);
-    });
-    return () => cancelAnimationFrame(frame);
-  }, []);
+    let done = false;
+    const markReady = () => {
+      if (done) return;
+      done = true;
+      React.startTransition(() => setContentReady(true));
+    };
+    const unsub = (navigation as { addListener?: (e: string, cb: () => void) => () => void })
+      .addListener?.('transitionEnd', markReady);
+    const fallback = setTimeout(markReady, 280);
+    return () => {
+      done = true;
+      clearTimeout(fallback);
+      unsub?.();
+    };
+  }, [navigation]);
 
   React.useEffect(() => {
     if (!contentReady) return;
