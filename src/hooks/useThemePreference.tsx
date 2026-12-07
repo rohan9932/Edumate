@@ -222,7 +222,7 @@ export function ThemePreferenceProvider({ children }: { children: React.ReactNod
         setTimeout(() => { if (!busyRef.current) prepareRevealSnapshot(); }, 250);
       };
       revealRadius.set(
-        withTiming(maxRadius, { duration: REVEAL_DURATION_MS, easing: Easing.out(Easing.cubic) }, (finished) => {
+        withTiming(maxRadius, { duration: REVEAL_DURATION_MS, easing: Easing.out(Easing.quad) }, (finished) => {
           'worklet';
           if (finished) runOnJS(onRevealEnd)();
         })
