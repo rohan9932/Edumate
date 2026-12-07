@@ -1,6 +1,7 @@
-import { useColorScheme as useNativeWindColorScheme } from 'nativewind';
+import * as SystemUI from 'expo-system-ui';
+import { colorScheme } from 'nativewind';
 import * as React from 'react';
-import { useColorScheme as useSystemColorScheme } from 'react-native';
+import { Appearance, useColorScheme as useSystemColorScheme } from 'react-native';
 
 import { useDbStatus } from '@/db/DbProvider';
 import { getSettings } from '@/db/repositories/settings';
@@ -29,31 +30,32 @@ export function ThemePreferenceProvider({ children }: { children: React.ReactNod
   const { isReady } = useDbStatus();
   const [preference, setPreferenceState] = React.useState<ThemePreference>('system');
   const systemScheme = useSystemColorScheme();
-  const { setColorScheme } = useNativeWindColorScheme();
 
   const resolvedTheme = resolveThemeMode(preference, systemScheme);
 
-  const setPreference = React.useCallback(
-    (next: ThemePreference) => {
-      setPreferenceState(next);
-      setColorScheme(next);
-    },
-    [setColorScheme]
-  );
+  const setPreference = React.useCallback((next: ThemePreference) => {
+    colorScheme.set(next);
+    const nextResolved = resolveThemeMode(next, Appearance.getColorScheme());
+    void SystemUI.setBackgroundColorAsync(nextResolved === 'dark' ? '#09090B' : '#FAFAFA');
+    setPreferenceState(next);
+  }, []);
 
   React.useEffect(() => {
     if (!isReady) return;
     let active = true;
     void Promise.resolve().then(() => {
       const stored = getSettings();
-      if (active && stored) setPreferenceState(stored.theme);
+      if (active && stored) {
+        colorScheme.set(stored.theme);
+        setPreferenceState(stored.theme);
+      }
     });
     return () => { active = false; };
   }, [isReady]);
 
   React.useEffect(() => {
-    setColorScheme(preference);
-  }, [preference, setColorScheme]);
+    colorScheme.set(preference);
+  }, [preference]);
 
   const value = React.useMemo<ThemeContextValue>(
     () => ({

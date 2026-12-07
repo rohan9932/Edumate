@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { Pencil, Trash2 } from 'lucide-react-native';
+import { Trash2 } from 'lucide-react-native';
 import { Pressable, View } from 'react-native';
 
 import { Button } from '@/components/ui/button';
@@ -11,7 +11,7 @@ import { cn } from '@/lib/utils';
 interface CourseCardProps {
   course: CourseRecord;
   onPress: (id: number) => void;
-  onEdit: (course: CourseRecord) => void;
+  onEdit?: (course: CourseRecord) => void;
   onDelete: (course: CourseRecord) => void;
 }
 
@@ -23,7 +23,6 @@ function formatCredit(credit: number): string {
 export const CourseCard = React.memo(function CourseCard({
   course,
   onPress,
-  onEdit,
   onDelete,
 }: CourseCardProps) {
   const isLab = course.type === 'lab';
@@ -55,24 +54,14 @@ export const CourseCard = React.memo(function CourseCard({
           </Text>
         </View>
 
-        <View className="flex-row items-center gap-0.5">
-          <Button
-            variant="ghost"
-            size="icon"
-            className="h-8 w-8"
-            accessibilityLabel={`Edit ${course.name}`}
-            onPress={() => onEdit(course)}>
-            <Icon as={Pencil} size={15} className="text-muted-foreground" />
-          </Button>
-          <Button
-            variant="ghost"
-            size="icon"
-            className="h-8 w-8"
-            accessibilityLabel={`Delete ${course.name}`}
-            onPress={() => onDelete(course)}>
-            <Icon as={Trash2} size={15} className="text-destructive" />
-          </Button>
-        </View>
+        <Button
+          variant="ghost"
+          size="icon"
+          className="h-8 w-8"
+          accessibilityLabel={`Delete ${course.name}`}
+          onPress={() => onDelete(course)}>
+          <Icon as={Trash2} size={15} className="text-destructive" />
+        </Button>
       </View>
     </Pressable>
   );
