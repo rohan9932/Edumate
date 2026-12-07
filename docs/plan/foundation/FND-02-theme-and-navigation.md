@@ -5,7 +5,7 @@
 - **Read first:** `docs/DESIGN_SYSTEM.md`, `docs/PRODUCT_SPEC.md` (Section 1), `docs/reference/README.md`
 
 ## Goal
-Set up the monochrome NativeWind design tokens, Geist font (`400`/`500`/`600`/`700`), React Native Reusables base components, fixed `TopBar` (main variant fixed above `TopTabs`, secondary variant with ghost `ChevronLeft` back button), custom `BottomNav` with instant position-synced highlight, swipeable 5-tab `TopTabs` pager, thin route stubs, and themed splash screen.
+Set up the monochrome NativeWind design tokens, Geist font (`400`/`500`/`600`/`700`), React Native Reusables base components, fixed `"Edumate"` `TopBar` (main variant fixed above `TopTabs`, secondary variant with ghost `ChevronLeft` back button), custom `BottomNav` with optimistic swipe and direct-tap highlight, swipeable 5-tab `TopTabs` pager, thin route stubs, and themed splash screen.
 
 ## Overview for Learners
 This creates the "app shell" — like Django's `base.html` plus your Tailwind `theme.css` and URL router. Once this is done, every future feature simply plugs its screen component into a ready-made route.
