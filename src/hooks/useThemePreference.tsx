@@ -5,6 +5,7 @@ import { Appearance, useColorScheme as useSystemColorScheme } from 'react-native
 
 import { useDbStatus } from '@/db/DbProvider';
 import { getSettings } from '@/db/repositories/settings';
+import { syncNativeThemeAppearance } from '@/services/themeAppearance';
 
 import {
   getThemeTokens,
@@ -37,7 +38,9 @@ export function ThemePreferenceProvider({ children }: { children: React.ReactNod
     colorScheme.set(next);
     const nextResolved = resolveThemeMode(next, Appearance.getColorScheme());
     void SystemUI.setBackgroundColorAsync(nextResolved === 'dark' ? '#09090B' : '#FAFAFA');
-    setPreferenceState(next);
+    React.startTransition(() => {
+      setPreferenceState(next);
+    });
   }, []);
 
   React.useEffect(() => {
@@ -54,8 +57,9 @@ export function ThemePreferenceProvider({ children }: { children: React.ReactNod
   }, [isReady]);
 
   React.useEffect(() => {
-    colorScheme.set(preference);
-  }, [preference]);
+    if (!isReady) return;
+    syncNativeThemeAppearance(preference, resolvedTheme);
+  }, [isReady, preference, resolvedTheme]);
 
   const value = React.useMemo<ThemeContextValue>(
     () => ({
