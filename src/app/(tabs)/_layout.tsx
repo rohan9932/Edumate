@@ -2,22 +2,10 @@ import { TopTabs, type MaterialTopTabBarProps } from 'expo-router/js-top-tabs';
 import * as React from 'react';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { PageSkeleton, type PageSkeletonVariant } from '@/components/common/PageSkeleton';
 import { BottomNav } from '@/components/layout/BottomNav';
-import { ScreenShell } from '@/components/layout/ScreenShell';
 import { TopBar } from '@/components/layout/TopBar';
 import { useDbStatus } from '@/db/DbProvider';
 import { useSwipeLock } from '@/hooks/useSwipeLock';
-
-function tabPlaceholder(variant: PageSkeletonVariant) {
-  return function LazyTabPlaceholder() {
-    return (
-      <ScreenShell edges={[]}>
-        <PageSkeleton variant={variant} />
-      </ScreenShell>
-    );
-  };
-}
 
 /** Swipeable 5-tab main layout with fixed Edumate TopBar and flicker-free BottomNav. */
 export default function TabsLayout() {
@@ -53,14 +41,13 @@ export default function TabsLayout() {
         screenListeners={{ swipeStart: handleSwipeStart }}
         screenOptions={{
           swipeEnabled: !isSwipeLocked,
-          lazy: true,
           lazyPreloadDistance: 1,
         }}>
-        <TopTabs.Screen name="index" options={{ title: 'Home', lazyPlaceholder: tabPlaceholder('dashboard') }} />
-        <TopTabs.Screen name="tasks" options={{ title: 'Tasks', lazyPlaceholder: tabPlaceholder('tasks') }} />
-        <TopTabs.Screen name="pomodoro" options={{ title: 'Pomodoro', lazyPlaceholder: tabPlaceholder('list') }} />
-        <TopTabs.Screen name="habits" options={{ title: 'Habits', lazyPlaceholder: tabPlaceholder('habits') }} />
-        <TopTabs.Screen name="courses" options={{ title: 'Courses', lazyPlaceholder: tabPlaceholder('courses') }} />
+        <TopTabs.Screen name="index" options={{ title: 'Home' }} />
+        <TopTabs.Screen name="tasks" options={{ title: 'Tasks' }} />
+        <TopTabs.Screen name="pomodoro" options={{ title: 'Pomodoro' }} />
+        <TopTabs.Screen name="habits" options={{ title: 'Habits' }} />
+        <TopTabs.Screen name="courses" options={{ title: 'Courses' }} />
       </TopTabs>
     </SafeAreaView>
   );
