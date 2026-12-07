@@ -26,7 +26,7 @@ export function SettingsScreen() {
   const { selectedPreference, prepareRevealSnapshot } = useThemePreference();
 
   React.useEffect(() => {
-    const timer = setTimeout(() => prepareRevealSnapshot(), 350);
+    const timer = setTimeout(() => prepareRevealSnapshot(), 1000);
     return () => clearTimeout(timer);
   }, [prepareRevealSnapshot]);
   const [permissionDenied, setPermissionDenied] = React.useState(false);

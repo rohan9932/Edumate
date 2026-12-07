@@ -210,24 +210,21 @@ export function ThemePreferenceProvider({ children }: { children: React.ReactNod
     const commitMs = applyStartRef.current > 0 ? Math.round(performance.now() - applyStartRef.current) : 0;
     logThemeDiag(runId, t0, 'committed', `apply->commit=${commitMs}ms`);
 
-    requestAnimationFrame(() => {
-      if (seqRef.current !== runId || !busyRef.current) return;
-      const revealStartAt = performance.now();
-      logThemeDiag(runId, t0, 'reveal start', `maxRadius=${Math.round(maxRadius)}`);
-      const onRevealEnd = () => {
-        if (seqRef.current !== runId) return;
-        logThemeDiag(runId, t0, 'reveal end', `revealDuration=${Math.round(performance.now() - revealStartAt)}ms`);
-        cleanupOverlayNow();
-        persistThemeLater(preferenceRef.current, runId, t0);
-        setTimeout(() => { if (!busyRef.current) prepareRevealSnapshot(); }, 250);
-      };
-      revealRadius.set(
-        withTiming(maxRadius, { duration: REVEAL_DURATION_MS, easing: Easing.out(Easing.quad) }, (finished) => {
-          'worklet';
-          if (finished) runOnJS(onRevealEnd)();
-        })
-      );
-    });
+    const revealStartAt = performance.now();
+    logThemeDiag(runId, t0, 'reveal start', `maxRadius=${Math.round(maxRadius)}`);
+    const onRevealEnd = () => {
+      if (seqRef.current !== runId) return;
+      logThemeDiag(runId, t0, 'reveal end', `revealDuration=${Math.round(performance.now() - revealStartAt)}ms`);
+      cleanupOverlayNow();
+      persistThemeLater(preferenceRef.current, runId, t0);
+      setTimeout(() => { if (!busyRef.current) prepareRevealSnapshot(); }, 500);
+    };
+    revealRadius.set(
+      withTiming(maxRadius, { duration: REVEAL_DURATION_MS, easing: Easing.bezier(0.22, 1, 0.36, 1) }, (finished) => {
+        'worklet';
+        if (finished) runOnJS(onRevealEnd)();
+      })
+    );
   }, [resolvedTheme, preference, cleanupOverlayNow, prepareRevealSnapshot, revealRadius]);
 
   React.useEffect(() => {

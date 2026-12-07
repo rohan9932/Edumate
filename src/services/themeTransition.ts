@@ -5,8 +5,8 @@ import type { View } from 'react-native';
 import { updateSettings } from '@/db/repositories/settings';
 import type { ThemePreference } from '@/lib/theme';
 
-export const REVEAL_DURATION_MS = 420;
-export const HARD_TIMEOUT_MS = 1500;
+export const REVEAL_DURATION_MS = 600;
+export const HARD_TIMEOUT_MS = 1800;
 
 const DIAG_ENABLED = process.env.EXPO_PUBLIC_THEME_DIAG === '1';
 
