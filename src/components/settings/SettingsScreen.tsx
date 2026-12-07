@@ -16,7 +16,7 @@ import { Button } from '@/components/ui/button';
 import { Text } from '@/components/ui/text';
 import type { SettingsUpdate } from '@/db/repositories/settings';
 import { useSettings } from '@/hooks/settings/useSettings';
-import { type ThemeOrigin, useSettingsTheme } from '@/hooks/useThemePreference';
+import { useSettingsTheme } from '@/hooks/useThemePreference';
 import { THEME_CSS_VARS, type ThemePreference } from '@/lib/theme';
 import { ensureNotificationPermission, getNotificationPermissionStatus, requestReconcile } from '@/services/notifications';
 
@@ -27,7 +27,7 @@ function goBackSafe() {
 
 export function SettingsScreen() {
   const { settings, isLoading, update, error } = useSettings();
-  const { selectedPreference, localResolvedTheme, prepareRevealSnapshot, flushPendingTheme } = useSettingsTheme();
+  const { selectedPreference, localResolvedTheme, flushPendingTheme } = useSettingsTheme();
   const navigation = useNavigation();
   const [contentReady, setContentReady] = React.useState(false);
 
@@ -53,12 +53,6 @@ export function SettingsScreen() {
     };
   }, [navigation]);
 
-  React.useEffect(() => {
-    if (!contentReady) return;
-    const timer = setTimeout(() => prepareRevealSnapshot(true), 250);
-    return () => clearTimeout(timer);
-  }, [contentReady, prepareRevealSnapshot]);
-
   React.useEffect(() => () => flushPendingTheme(), [flushPendingTheme]);
 
   const [permissionDenied, setPermissionDenied] = React.useState(false);
@@ -72,7 +66,7 @@ export function SettingsScreen() {
   }, [contentReady]);
 
   const handleThemeSelect = React.useCallback(
-    (theme: ThemePreference, origin: ThemeOrigin) => update({ theme }, origin),
+    (theme: ThemePreference) => update({ theme }),
     [update]
   );
 

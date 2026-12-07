@@ -7,7 +7,7 @@ import {
   type SettingsUpdate,
 } from '@/db/repositories/settings';
 import { useCachedLiveQuery } from '@/hooks/useCachedLiveQuery';
-import { useSettingsTheme, type ThemeOrigin } from '@/hooks/useThemePreference';
+import { useSettingsTheme } from '@/hooks/useThemePreference';
 import { triggerLightHaptic } from '@/services/haptics';
 import { requestReconcile } from '@/services/notifications';
 
@@ -18,9 +18,9 @@ export function useSettings() {
   );
   const { setPreference } = useSettingsTheme();
 
-  const update = React.useCallback((values: SettingsUpdate, origin?: ThemeOrigin) => {
+  const update = React.useCallback((values: SettingsUpdate) => {
     if (values.theme) {
-      setPreference(values.theme, origin);
+      setPreference(values.theme);
       void triggerLightHaptic();
       return;
     }

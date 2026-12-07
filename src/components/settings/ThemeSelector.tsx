@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { type GestureResponderEvent, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import Animated, {
   Easing,
   useAnimatedStyle,
@@ -11,7 +11,6 @@ import Animated, {
 import { SettingsHeading } from '@/components/settings/SettingsRows';
 import { Button } from '@/components/ui/button';
 import { Text } from '@/components/ui/text';
-import type { ThemeOrigin } from '@/hooks/useThemePreference';
 import type { ThemePreference } from '@/lib/theme';
 
 const THEME_OPTIONS: ThemePreference[] = ['system', 'light', 'dark'];
@@ -19,7 +18,7 @@ const THEME_OPTIONS: ThemePreference[] = ['system', 'light', 'dark'];
 interface ThemeOptionButtonProps {
   theme: ThemePreference;
   isSelected: boolean;
-  onSelect: (theme: ThemePreference, origin: ThemeOrigin) => void;
+  onSelect: (theme: ThemePreference) => void;
 }
 
 const ThemeOptionButton = React.memo(function ThemeOptionButton({
@@ -27,7 +26,6 @@ const ThemeOptionButton = React.memo(function ThemeOptionButton({
   isSelected,
   onSelect,
 }: ThemeOptionButtonProps) {
-  const buttonRef = React.useRef<React.ComponentRef<typeof View>>(null);
   const pulseOpacity = useSharedValue(0);
   const pressScale = useSharedValue(1);
 
@@ -39,33 +37,22 @@ const ThemeOptionButton = React.memo(function ThemeOptionButton({
     transform: [{ scale: pressScale.value }],
   }));
 
-  const handlePress = React.useCallback(
-    (e: GestureResponderEvent) => {
-      pulseOpacity.set(0.4);
-      pulseOpacity.set(withTiming(0, { duration: 320, easing: Easing.out(Easing.quad) }));
-      pressScale.set(
-        withSequence(
-          withTiming(0.95, { duration: 80, easing: Easing.out(Easing.quad) }),
-          withTiming(1, { duration: 180, easing: Easing.out(Easing.cubic) })
-        )
-      );
-
-      const { pageX, pageY } = e.nativeEvent;
-      if (pageX > 0 || pageY > 0) {
-        onSelect(theme, { x: pageX, y: pageY });
-        return;
-      }
-      buttonRef.current?.measureInWindow((x, y, width, height) => {
-        onSelect(theme, { x: x + width / 2, y: y + height / 2 });
-      });
-    },
-    [onSelect, pressScale, pulseOpacity, theme]
-  );
+  const handlePress = React.useCallback(() => {
+    pulseOpacity.set(0.35);
+    pulseOpacity.set(withTiming(0, { duration: 200, easing: Easing.out(Easing.quad) }));
+    pressScale.set(
+      withSequence(
+        withTiming(0.96, { duration: 70, easing: Easing.out(Easing.quad) }),
+        withTiming(1, { duration: 130, easing: Easing.out(Easing.cubic) })
+      )
+    );
+    onSelect(theme);
+  }, [onSelect, pressScale, pulseOpacity, theme]);
 
   const label = theme.charAt(0).toUpperCase() + theme.slice(1);
 
   return (
-    <Animated.View ref={buttonRef} collapsable={false} style={[styles.buttonWrap, containerStyle]}>
+    <Animated.View style={[styles.buttonWrap, containerStyle]}>
       <Button
         variant={isSelected ? 'default' : 'outline'}
         className="overflow-hidden"
@@ -80,10 +67,10 @@ const ThemeOptionButton = React.memo(function ThemeOptionButton({
 
 interface ThemeSelectorProps {
   selectedPreference: ThemePreference;
-  onSelect: (theme: ThemePreference, origin: ThemeOrigin) => void;
+  onSelect: (theme: ThemePreference) => void;
 }
 
-/** Segmented theme selector with UI-thread Reanimated feedback and circular reveal origin. */
+/** Segmented theme selector with instant UI-thread Reanimated 200ms feedback. */
 export const ThemeSelector = React.memo(function ThemeSelector({
   selectedPreference,
   onSelect,
@@ -114,7 +101,7 @@ const styles = StyleSheet.create({
     right: 0,
     bottom: 0,
     left: 0,
-    backgroundColor: 'rgba(161, 161, 170, 0.45)',
+    backgroundColor: 'rgba(161, 161, 170, 0.4)',
     borderRadius: 12,
   },
 });
