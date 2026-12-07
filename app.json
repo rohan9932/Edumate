@@ -5,7 +5,10 @@
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "edumate",
+    "scheme": [
+      "edumate",
+      "com.googleusercontent.apps.334087674028-620tb26mone19puhojpgrg95gdfo0f11"
+    ],
     "userInterfaceStyle": "automatic",
     "ios": {
       "bundleIdentifier": "com.edumate.app"
