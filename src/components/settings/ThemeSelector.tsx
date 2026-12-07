@@ -96,7 +96,8 @@ export const ThemeSelector = React.memo(function ThemeSelector({
   const darkProgress = useSharedValue(resolvedTheme === 'dark' ? 1 : 0);
 
   React.useEffect(() => {
-    activeIndex.set(Math.max(0, THEME_OPTIONS.indexOf(selectedPreference)));
+    const idx = Math.max(0, THEME_OPTIONS.indexOf(selectedPreference));
+    if (activeIndex.value !== idx) activeIndex.set(idx);
     darkProgress.set(withTiming(resolvedTheme === 'dark' ? 1 : 0, ANIM_CONFIG));
   }, [activeIndex, darkProgress, resolvedTheme, selectedPreference]);
 
