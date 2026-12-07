@@ -1,7 +1,7 @@
 import * as SystemUI from 'expo-system-ui';
 import { colorScheme } from 'nativewind';
 import * as React from 'react';
-import { Appearance, useColorScheme as useSystemColorScheme } from 'react-native';
+import { Animated, Appearance, StyleSheet, useColorScheme as useSystemColorScheme, View } from 'react-native';
 
 import { useDbStatus } from '@/db/DbProvider';
 import { getSettings } from '@/db/repositories/settings';
@@ -32,16 +32,46 @@ export function ThemePreferenceProvider({ children }: { children: React.ReactNod
   const [preference, setPreferenceState] = React.useState<ThemePreference>('system');
   const systemScheme = useSystemColorScheme();
 
+  const [fadeOpacity] = React.useState(() => new Animated.Value(0));
+  const [overlayColor, setOverlayColor] = React.useState('#09090B');
+  const transitionSeqRef = React.useRef(0);
+
   const resolvedTheme = resolveThemeMode(preference, systemScheme);
 
-  const setPreference = React.useCallback((next: ThemePreference) => {
-    colorScheme.set(next);
-    const nextResolved = resolveThemeMode(next, Appearance.getColorScheme());
-    void SystemUI.setBackgroundColorAsync(nextResolved === 'dark' ? '#09090B' : '#FAFAFA');
-    React.startTransition(() => {
-      setPreferenceState(next);
-    });
-  }, []);
+  const setPreference = React.useCallback(
+    (next: ThemePreference) => {
+      const nextResolved = resolveThemeMode(next, Appearance.getColorScheme());
+      const nextBg = nextResolved === 'dark' ? '#09090B' : '#FAFAFA';
+      const seq = ++transitionSeqRef.current;
+
+      setOverlayColor(nextBg);
+      fadeOpacity.stopAnimation();
+
+      Animated.timing(fadeOpacity, {
+        toValue: 0.92,
+        duration: 110,
+        useNativeDriver: true,
+      }).start(({ finished }) => {
+        if (!finished || seq !== transitionSeqRef.current) return;
+
+        colorScheme.set(next);
+        void SystemUI.setBackgroundColorAsync(nextBg);
+        React.startTransition(() => {
+          setPreferenceState(next);
+        });
+
+        requestAnimationFrame(() => {
+          if (seq !== transitionSeqRef.current) return;
+          Animated.timing(fadeOpacity, {
+            toValue: 0,
+            duration: 170,
+            useNativeDriver: true,
+          }).start();
+        });
+      });
+    },
+    [fadeOpacity]
+  );
 
   React.useEffect(() => {
     if (!isReady) return;
@@ -72,8 +102,23 @@ export function ThemePreferenceProvider({ children }: { children: React.ReactNod
     [preference, resolvedTheme, setPreference]
   );
 
-  return <ThemePreferenceContext.Provider value={value}>{children}</ThemePreferenceContext.Provider>;
+  return (
+    <ThemePreferenceContext.Provider value={value}>
+      <View style={styles.root}>
+        {children}
+        <Animated.View
+          pointerEvents="none"
+          style={[styles.overlay, { backgroundColor: overlayColor, opacity: fadeOpacity }]}
+        />
+      </View>
+    </ThemePreferenceContext.Provider>
+  );
 }
+
+const styles = StyleSheet.create({
+  root: { flex: 1 },
+  overlay: { ...StyleSheet.absoluteFillObject, zIndex: 9999 },
+});
 
 export function useThemePreference(): ThemeContextValue {
   const ctx = React.useContext(ThemePreferenceContext);
