@@ -143,3 +143,43 @@ export function HabitDetailSkeleton({ shimmer }: ShimmerProps) {
     </View>
   );
 }
+
+export function SettingsSkeleton({ shimmer }: ShimmerProps) {
+  return (
+    <View className="flex-1 gap-7 px-6">
+      <View className="gap-3">
+        <SkeletonBlock className="h-3.5 w-24" shimmer={shimmer} />
+        <SkeletonBlock className="h-4 w-14" shimmer={shimmer} />
+        <View className="flex-row gap-2">
+          <SkeletonBlock className="h-10 flex-1 rounded-xl" shimmer={shimmer} />
+          <SkeletonBlock className="h-10 flex-1 rounded-xl" shimmer={shimmer} />
+          <SkeletonBlock className="h-10 flex-1 rounded-xl" shimmer={shimmer} />
+        </View>
+      </View>
+      <View className="gap-2">
+        <SkeletonBlock className="h-3.5 w-20" shimmer={shimmer} />
+        <View className="flex-row items-center justify-between py-2">
+          <SkeletonBlock className="h-4 w-36" shimmer={shimmer} />
+          <SkeletonBlock className="h-5 w-9 rounded-full" shimmer={shimmer} />
+        </View>
+      </View>
+      <View className="gap-3">
+        <SkeletonBlock className="h-3.5 w-32" shimmer={shimmer} />
+        <View className="flex-row flex-wrap gap-2">
+          {[0, 1, 2, 3].map((item) => (
+            <SkeletonBlock key={item} className="h-12 min-w-[47%] flex-1 rounded-lg" shimmer={shimmer} />
+          ))}
+        </View>
+      </View>
+      <View className="gap-3">
+        <SkeletonBlock className="h-3.5 w-28" shimmer={shimmer} />
+        {[0, 1, 2].map((item) => (
+          <View key={item} className="flex-row items-center justify-between py-1.5">
+            <SkeletonBlock className="h-4 w-40" shimmer={shimmer} />
+            <SkeletonBlock className="h-5 w-9 rounded-full" shimmer={shimmer} />
+          </View>
+        ))}
+      </View>
+    </View>
+  );
+}

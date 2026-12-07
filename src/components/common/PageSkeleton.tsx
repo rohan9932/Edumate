@@ -13,6 +13,7 @@ import {
   CoursesSkeleton,
   HabitDetailSkeleton,
   HabitsSkeleton,
+  SettingsSkeleton,
   SkeletonBlock,
   TasksSkeleton,
 } from '@/components/common/PageSkeletonVariants';
@@ -25,6 +26,7 @@ export type PageSkeletonVariant =
   | 'dashboard'
   | 'habits'
   | 'habitDetail'
+  | 'settings'
   | 'tasks';
 
 /** Page-shaped loading placeholders with a slow feathered shimmer animation. */
@@ -60,6 +62,8 @@ export function PageSkeleton({ variant }: { variant: PageSkeletonVariant }) {
         <CoursesSkeleton shimmer={shimmer} />
       ) : variant === 'habitDetail' ? (
         <HabitDetailSkeleton shimmer={shimmer} />
+      ) : variant === 'settings' ? (
+        <SettingsSkeleton shimmer={shimmer} />
       ) : variant === 'course' ? (
         <View className="gap-7">
           <View className="gap-3 rounded-xl border border-border p-4">

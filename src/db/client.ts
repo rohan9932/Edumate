@@ -12,6 +12,9 @@ export const expoDb = openDatabaseSync(DATABASE_NAME, {
 
 expoDb.execSync('PRAGMA foreign_keys = ON;');
 expoDb.execSync('PRAGMA journal_mode = WAL;');
+expoDb.execSync('PRAGMA synchronous = NORMAL;');
+expoDb.execSync('PRAGMA temp_store = MEMORY;');
+expoDb.execSync('PRAGMA cache_size = -4000;');
 
 export function checkpointWalOnBackground(state: AppStateStatus): void {
   if (state !== 'background') {

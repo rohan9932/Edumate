@@ -88,72 +88,103 @@ export function useDashboard() {
       clearInterval(timer);
     };
   }, []);
-  const courses = new Map(routine.courses.map((course) => [course.id, course]));
-  const activeExams = examsQuery.data.filter((exam) => courses.has(exam.courseId));
-  const exams = filterWeeklyExams(activeExams, today)
-    .map((exam) => ({
-      ...exam,
-      courseName: courses.get(exam.courseId)?.name ?? "",
-    }));
-  const topics = filterWeeklyTopics(
-    topicsQuery.data.map((topic) =>
-      touchedTopics.includes(topic.id) ? { ...topic, isDone: false } : topic,
-    ),
-    today,
-  )
-    .filter((topic) => courses.has(topic.courseId))
-    .map((topic) => ({
-      ...topic,
-      isDone:
-        topicsQuery.data.find((row) => row.id === topic.id)?.isDone ?? false,
-      courseName: courses.get(topic.courseId)?.name ?? "",
-    }));
-  const tasks = tasksQuery.data
-    .filter(
-      (task) =>
-        (task.completedAt === null || touchedTasks.includes(task.id)) &&
-        task.hiddenAt === null &&
-        task.dueDate !== null &&
-        task.dueDate <= today,
-    )
-    .sort(compareTasks);
-  const classes = routine.entries.filter(
-    (entry) => entry.dayOfWeek === parseLocalDate(today).getDay(),
+  const courses = React.useMemo(
+    () => new Map(routine.courses.map((course) => [course.id, course])),
+    [routine.courses],
   );
-  const toggleTask = (id: number) => {
+  const activeExams = React.useMemo(
+    () => examsQuery.data.filter((exam) => courses.has(exam.courseId)),
+    [examsQuery.data, courses],
+  );
+  const exams = React.useMemo(
+    () =>
+      filterWeeklyExams(activeExams, today).map((exam) => ({
+        ...exam,
+        courseName: courses.get(exam.courseId)?.name ?? "",
+      })),
+    [activeExams, today, courses],
+  );
+  const topics = React.useMemo(() => {
+    const topicDoneById = new Map(topicsQuery.data.map((row) => [row.id, row.isDone]));
+    return filterWeeklyTopics(
+      topicsQuery.data.map((topic) =>
+        touchedTopics.includes(topic.id) ? { ...topic, isDone: false } : topic,
+      ),
+      today,
+    )
+      .filter((topic) => courses.has(topic.courseId))
+      .map((topic) => ({
+        ...topic,
+        isDone: topicDoneById.get(topic.id) ?? false,
+        courseName: courses.get(topic.courseId)?.name ?? "",
+      }));
+  }, [topicsQuery.data, touchedTopics, today, courses]);
+  const tasks = React.useMemo(
+    () =>
+      tasksQuery.data
+        .filter(
+          (task) =>
+            (task.completedAt === null || touchedTasks.includes(task.id)) &&
+            task.hiddenAt === null &&
+            task.dueDate !== null &&
+            task.dueDate <= today,
+        )
+        .sort(compareTasks),
+    [tasksQuery.data, touchedTasks, today],
+  );
+  const classes = React.useMemo(() => {
+    const day = parseLocalDate(today).getDay();
+    return routine.entries.filter((entry) => entry.dayOfWeek === day);
+  }, [routine.entries, today]);
+  const toggleTask = React.useCallback((id: number) => {
     setTouchedTasks((ids) => (ids.includes(id) ? ids : [...ids, id]));
     toggleTaskCompletion(id);
     void triggerLightHaptic();
     requestReconcile();
     requestCalendarSync();
-  };
-  const toggleTopic = (id: number) => {
+  }, []);
+  const toggleTopic = React.useCallback((id: number) => {
     setTouchedTopics((ids) => (ids.includes(id) ? ids : [...ids, id]));
     toggleTopicDone(id);
     void triggerLightHaptic();
     requestReconcile();
-  };
-  const activeTopics = topicsQuery.data.filter((topic) => courses.has(topic.courseId));
-  const activeAssignments = assignmentsQuery.data.filter((a) => courses.has(a.courseId));
-  const ringStatsById: Record<DashboardRingId, { done: number; total: number }> = {
-    tasks: computeTasksRingStats(tasksQuery.data, today),
-    habits: computeHabitsRingStats(habits.items),
-    classes: computeClassesRingStats(classes, routine.slots, nowHHMM),
-    exams: computeExamsRingStats(activeExams, today),
-    pomodoro: computePomodoroRingStats(pomodoroQuery.data[0]),
-    topics: computeTopicsRingStats(activeTopics, today),
-    assignments: computeAssignmentsRingStats(activeAssignments),
-  };
-  const selectedRingIds = parseDashboardRings(settingsLive.data[0]?.dashboardRings);
-  const rings: DashboardRingItem[] = selectedRingIds.map((id) => {
-    const meta = DASHBOARD_RING_OPTIONS.find((opt) => opt.id === id) ?? DASHBOARD_RING_OPTIONS[0]!;
-    return {
-      id,
-      label: meta.shortLabel,
-      colorKey: meta.colorKey,
-      ...ringStatsById[id],
+  }, []);
+  const rings = React.useMemo<DashboardRingItem[]>(() => {
+    const activeTopics = topicsQuery.data.filter((topic) => courses.has(topic.courseId));
+    const activeAssignments = assignmentsQuery.data.filter((a) => courses.has(a.courseId));
+    const ringStatsById: Record<DashboardRingId, { done: number; total: number }> = {
+      tasks: computeTasksRingStats(tasksQuery.data, today),
+      habits: computeHabitsRingStats(habits.items),
+      classes: computeClassesRingStats(classes, routine.slots, nowHHMM),
+      exams: computeExamsRingStats(activeExams, today),
+      pomodoro: computePomodoroRingStats(pomodoroQuery.data[0]),
+      topics: computeTopicsRingStats(activeTopics, today),
+      assignments: computeAssignmentsRingStats(activeAssignments),
     };
-  });
+    const selectedRingIds = parseDashboardRings(settingsLive.data[0]?.dashboardRings);
+    return selectedRingIds.map((id) => {
+      const meta = DASHBOARD_RING_OPTIONS.find((opt) => opt.id === id) ?? DASHBOARD_RING_OPTIONS[0]!;
+      return {
+        id,
+        label: meta.shortLabel,
+        colorKey: meta.colorKey,
+        ...ringStatsById[id],
+      };
+    });
+  }, [
+    topicsQuery.data,
+    assignmentsQuery.data,
+    tasksQuery.data,
+    habits.items,
+    classes,
+    routine.slots,
+    nowHHMM,
+    activeExams,
+    today,
+    pomodoroQuery.data,
+    settingsLive.data,
+    courses,
+  ]);
 
   return {
     today,

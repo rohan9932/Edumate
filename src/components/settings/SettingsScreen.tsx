@@ -2,6 +2,7 @@ import { router } from 'expo-router';
 import * as React from 'react';
 import { ScrollView, View } from 'react-native';
 
+import { PageSkeleton } from '@/components/common/PageSkeleton';
 import { ScreenShell } from '@/components/layout/ScreenShell';
 import { TopBar } from '@/components/layout/TopBar';
 import { DashboardRingsSettings } from '@/components/settings/DashboardRingsSettings';
@@ -22,21 +23,31 @@ function goBackSafe() {
 }
 
 export function SettingsScreen() {
-  const { settings, update, error } = useSettings();
+  const { settings, isLoading, update, error } = useSettings();
   const { selectedPreference, prepareRevealSnapshot } = useThemePreference();
+  const [contentReady, setContentReady] = React.useState(false);
 
   React.useEffect(() => {
+    const frame = requestAnimationFrame(() => {
+      setContentReady(true);
+    });
+    return () => cancelAnimationFrame(frame);
+  }, []);
+
+  React.useEffect(() => {
+    if (!contentReady) return;
     const timer = setTimeout(() => prepareRevealSnapshot(), 1000);
     return () => clearTimeout(timer);
-  }, [prepareRevealSnapshot]);
+  }, [contentReady, prepareRevealSnapshot]);
   const [permissionDenied, setPermissionDenied] = React.useState(false);
   React.useEffect(() => {
+    if (!contentReady) return;
     let active = true;
     void getNotificationPermissionStatus().then((result) => {
       if (active) setPermissionDenied(!result.granted);
     }).catch(() => {});
     return () => { active = false; };
-  }, []);
+  }, [contentReady]);
   const toggleNotification = (values: SettingsUpdate, enabled: boolean) => {
     update(values);
     if (enabled) {
@@ -49,11 +60,14 @@ export function SettingsScreen() {
   return (
     <ScreenShell edges={['top', 'bottom']} padded={false}>
       <TopBar variant="secondary" title="Settings" onBack={goBackSafe} className="px-6" />
-      <ScrollView
-        contentContainerStyle={{ paddingHorizontal: 24, paddingTop: 16, paddingBottom: 32 }}
-        keyboardShouldPersistTaps="handled">
-        {error ? <Text className="text-destructive">Unable to load settings.</Text> : null}
-        {settings ? <View className="gap-8">
+      {!contentReady || (isLoading && !settings) ? (
+        <PageSkeleton variant="settings" />
+      ) : (
+        <ScrollView
+          contentContainerStyle={{ paddingHorizontal: 24, paddingTop: 16, paddingBottom: 32 }}
+          keyboardShouldPersistTaps="handled">
+          {error ? <Text className="text-destructive">Unable to load settings.</Text> : null}
+          {settings ? <View className="gap-8">
           <View className="gap-3">
             <SettingsHeading>APPEARANCE</SettingsHeading>
             <Text className="text-sm">Theme</Text>
@@ -91,7 +105,8 @@ export function SettingsScreen() {
           </View>
           <GoogleCalendarSettings settings={settings} />
         </View> : null}
-      </ScrollView>
+        </ScrollView>
+      )}
     </ScreenShell>
   );
 }

@@ -40,6 +40,22 @@ export function allHabitLogsQuery() {
   return db.select().from(habitLogs);
 }
 
+export function habitByIdQuery(id: number) {
+  return db.select().from(habits).where(eq(habits.id, id)).limit(1);
+}
+
+export function habitSchedulesByHabitQuery(habitId: number) {
+  return db
+    .select()
+    .from(habitSchedules)
+    .where(eq(habitSchedules.habitId, habitId))
+    .orderBy(asc(habitSchedules.effectiveFrom), asc(habitSchedules.id));
+}
+
+export function habitLogsByHabitQuery(habitId: number) {
+  return db.select().from(habitLogs).where(eq(habitLogs.habitId, habitId));
+}
+
 export function createHabit(
   input: CreateHabitInput,
   todayDateStr: string = getTodayDateString()

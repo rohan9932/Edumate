@@ -2,10 +2,10 @@ import * as React from 'react';
 import { AppState } from 'react-native';
 
 import {
-  allHabitLogsQuery,
-  allHabitSchedulesQuery,
-  allHabitsQuery,
   deleteHabit,
+  habitByIdQuery,
+  habitLogsByHabitQuery,
+  habitSchedulesByHabitQuery,
   toggleHabitToday,
   updateHabit,
   type HabitLogRecord,
@@ -37,14 +37,21 @@ const detailCache = new Map<number, HabitDetailView>();
 
 /** Provides live detail data, 30-day rolling progress trend, and mutations for one habit. */
 export function useHabitDetail(habitId: number) {
-  const { data: habitRows, isLoading: habitsLoading } = useCachedLiveQuery<HabitRecord[]>('habits:all', allHabitsQuery());
+  const validId = Number.isInteger(habitId) && habitId > 0 ? habitId : -1;
+  const { data: habitRows, isLoading: habitsLoading } = useCachedLiveQuery<HabitRecord[]>(
+    validId > 0 ? `habit:${validId}` : null,
+    habitByIdQuery(validId),
+    [validId]
+  );
   const { data: scheduleRows, isLoading: schedulesLoading } = useCachedLiveQuery<HabitScheduleRecord[]>(
-    'habitSchedules:all',
-    allHabitSchedulesQuery()
+    validId > 0 ? `habitSchedules:${validId}` : null,
+    habitSchedulesByHabitQuery(validId),
+    [validId]
   );
   const { data: logRows, isLoading: logsLoading } = useCachedLiveQuery<HabitLogRecord[]>(
-    'habitLogs:all',
-    allHabitLogsQuery()
+    validId > 0 ? `habitLogs:${validId}` : null,
+    habitLogsByHabitQuery(validId),
+    [validId]
   );
   const [todayDateStr, setTodayDateStr] = React.useState(() => getTodayDateString());
   const isLoading = habitsLoading || schedulesLoading || logsLoading;
