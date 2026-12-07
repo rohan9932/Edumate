@@ -5,7 +5,6 @@ import {
   Animated,
   Appearance,
   Easing,
-  InteractionManager,
   StyleSheet,
   useColorScheme as useSystemColorScheme,
   View,
@@ -58,9 +57,9 @@ export function ThemePreferenceProvider({ children }: { children: React.ReactNod
       fadeOpacity.stopAnimation();
 
       Animated.timing(fadeOpacity, {
-        toValue: 1,
-        duration: 130,
-        easing: Easing.out(Easing.cubic),
+        toValue: 0.88,
+        duration: 110,
+        easing: Easing.out(Easing.quad),
         useNativeDriver: true,
       }).start(({ finished }) => {
         if (!finished || seq !== transitionSeqRef.current) return;
@@ -69,17 +68,17 @@ export function ThemePreferenceProvider({ children }: { children: React.ReactNod
         void SystemUI.setBackgroundColorAsync(nextBg);
         setPreferenceState(next);
 
-        InteractionManager.runAfterInteractions(() => {
+        setTimeout(() => {
           requestAnimationFrame(() => {
             if (seq !== transitionSeqRef.current) return;
             Animated.timing(fadeOpacity, {
               toValue: 0,
               duration: 240,
-              easing: Easing.inOut(Easing.cubic),
+              easing: Easing.out(Easing.cubic),
               useNativeDriver: true,
             }).start();
           });
-        });
+        }, 40);
       });
     },
     [fadeOpacity]
