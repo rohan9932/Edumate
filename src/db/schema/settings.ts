@@ -32,4 +32,10 @@ export const settings = sqliteTable('settings', {
   classAlertLeadMin: integer('class_alert_lead_min').notNull().default(10),
   lastManualExportAt: integer('last_manual_export_at'),
   dashboardRings: text('dashboard_rings').notNull().default('tasks,habits,classes,exams'),
+  googleCalendarConnected: integer('google_calendar_connected', { mode: 'boolean' })
+    .notNull()
+    .default(sql`0`),
+  googleAccountEmail: text('google_account_email'),
+  googleLastSyncAt: integer('google_last_sync_at'),
+  googleLastSyncError: text('google_last_sync_error'),
 });

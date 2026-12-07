@@ -14,6 +14,7 @@ import {
   type SemesterRecord,
   type UpdateCourseInput,
 } from '@/db/repositories/courses';
+import { requestCalendarSync } from '@/services/googleCalendar';
 import { triggerLightHaptic } from '@/services/haptics';
 import { requestReconcile } from '@/services/notifications';
 
@@ -69,12 +70,14 @@ export function useCourses(): UseCoursesResult {
   const editCourse = React.useCallback((id: number, input: UpdateCourseInput) => {
     updateCourse(id, input);
     void triggerLightHaptic();
+    requestCalendarSync();
   }, []);
 
   const removeCourse = React.useCallback((id: number) => {
     deleteCourse(id);
     void triggerLightHaptic();
     requestReconcile();
+    requestCalendarSync();
   }, []);
 
   const archiveCurrentSemester = React.useCallback(() => {
@@ -82,6 +85,7 @@ export function useCourses(): UseCoursesResult {
     archiveSemester(activeSemester.id);
     void triggerLightHaptic();
     requestReconcile();
+    requestCalendarSync();
   }, [activeSemester]);
 
   return {

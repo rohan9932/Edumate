@@ -73,11 +73,6 @@ export function CoursesScreen() {
     router.push(`/courses/${id}`);
   }, []);
 
-  const handleEditCourse = React.useCallback((course: CourseRecord) => {
-    setEditingCourse(course);
-    setFormOpen(true);
-  }, []);
-
   const handleDeleteConfirm = React.useCallback(() => {
     if (!courseToDelete) return;
     removeCourse(courseToDelete.id);
@@ -164,7 +159,6 @@ export function CoursesScreen() {
                   key={course.id}
                   course={course}
                   onPress={handleOpenCourse}
-                  onEdit={handleEditCourse}
                   onDelete={setCourseToDelete}
                 />
               ))}
@@ -181,7 +175,6 @@ export function CoursesScreen() {
                   key={course.id}
                   course={course}
                   onPress={handleOpenCourse}
-                  onEdit={handleEditCourse}
                   onDelete={setCourseToDelete}
                 />
               ))}

@@ -25,6 +25,9 @@
 |                                       |
 | DATA                                  |
 | Backup                            [>] |  <- Opens /backup
+|                                       |
+| GOOGLE CALENDAR                       |
+| Connect Google Calendar / Sync now    |  <- Optional OAuth + one-way sync
 +---------------------------------------+
 ```
 
