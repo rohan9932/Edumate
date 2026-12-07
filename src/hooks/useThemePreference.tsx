@@ -78,6 +78,7 @@ export function ThemePreferenceProvider({ children }: { children: React.ReactNod
   const resolvedThemeRef = React.useRef<ResolvedTheme>(resolvedTheme);
   const isModalOpenRef = React.useRef(isSwipeLocked);
   const applyStartRef = React.useRef(0);
+  const ignoreAppearanceUntilRef = React.useRef(0);
 
   React.useEffect(() => {
     isModalOpenRef.current = isSwipeLocked;
@@ -101,6 +102,7 @@ export function ThemePreferenceProvider({ children }: { children: React.ReactNod
       const nextBg = nextResolved === 'dark' ? '#09090B' : '#FAFAFA';
       preferenceRef.current = next;
       resolvedThemeRef.current = nextResolved;
+      ignoreAppearanceUntilRef.current = Date.now() + 500;
       colorScheme.set(next);
       void SystemUI.setBackgroundColorAsync(nextBg);
       setPreferenceState(next);
@@ -177,8 +179,9 @@ export function ThemePreferenceProvider({ children }: { children: React.ReactNod
         setRevealState({ image, cx, cy, maxRadius, width, height });
         applyThemeImmediate(next, osScheme);
         logThemeDiag(runId, t0, 'applyTheme end', `${Math.round(performance.now() - applyStartRef.current)}ms`);
-      } catch {
+      } catch (err) {
         if (seqRef.current === runId) {
+          logThemeDiag(runId, t0, 'reveal-error', err instanceof Error ? err.message : String(err));
           cleanupOverlayNow();
           applyThemeImmediate(next, osScheme);
           persistThemeLater(next, runId, t0);
@@ -228,18 +231,13 @@ export function ThemePreferenceProvider({ children }: { children: React.ReactNod
   React.useEffect(() => {
     void AccessibilityInfo.isReduceMotionEnabled().then((e) => { reduceMotionRef.current = e; }).catch(() => {});
     const motionSub = AccessibilityInfo.addEventListener('reduceMotionChanged', (e) => { reduceMotionRef.current = e; });
-    const appSub = AppState.addEventListener('change', (nextState) => { appStateRef.current = nextState; });
+    const appSub = AppState.addEventListener('change', (s) => { appStateRef.current = s; });
     const appearanceSub = Appearance.addChangeListener(({ colorScheme: nextOs }) => {
-      if (preferenceRef.current !== 'system') return;
+      if (preferenceRef.current !== 'system' || Date.now() < ignoreAppearanceUntilRef.current) return;
       if (appStateRef.current === 'active') void switchWithCircularReveal('system', undefined, nextOs);
       else applyThemeImmediate('system', nextOs);
     });
-    return () => {
-      motionSub.remove();
-      appSub.remove();
-      appearanceSub.remove();
-      cleanupOverlayNow();
-    };
+    return () => { motionSub.remove(); appSub.remove(); appearanceSub.remove(); cleanupOverlayNow(); };
   }, [applyThemeImmediate, cleanupOverlayNow, switchWithCircularReveal]);
 
   React.useEffect(() => {

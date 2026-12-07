@@ -44,11 +44,10 @@ export async function captureViewInMemory(
 ): Promise<{ image: SkImage | null; captureMs: number }> {
   const captureStart = performance.now();
   logThemeDiag(runId, startMs, 'capture start');
-  const view = rootRef.current;
-  if (!view) {
+  if (!rootRef.current) {
     return { image: null, captureMs: 0 };
   }
-  const image = await makeImageFromView(view as unknown as React.RefObject<React.Component>);
+  const image = await makeImageFromView(rootRef as unknown as React.RefObject<React.Component>);
   const captureMs = Math.round(performance.now() - captureStart);
   logThemeDiag(runId, startMs, 'capture end', `${captureMs}ms`);
   return { image, captureMs };
