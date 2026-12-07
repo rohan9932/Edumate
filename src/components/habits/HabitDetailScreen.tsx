@@ -44,7 +44,7 @@ export function HabitDetailScreen() {
     return (
       <ScreenShell edges={['top', 'bottom']}>
         <TopBar variant="secondary" title="Habit Details" onBack={goBackOrHabits} />
-        <PageSkeleton variant="course" />
+        <PageSkeleton variant="habitDetail" />
       </ScreenShell>
     );
   }

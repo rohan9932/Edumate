@@ -67,7 +67,7 @@ export function HabitsScreen() {
       ) : null}
 
       {isLoading && items.length === 0 ? (
-        <PageSkeleton variant="list" />
+        <PageSkeleton variant="habits" />
       ) : items.length === 0 ? (
         <View className="flex-1 justify-center">
           <EmptyState

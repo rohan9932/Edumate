@@ -119,7 +119,7 @@ export function CoursesScreen() {
       ) : null}
 
       {isLoading && courses.length === 0 ? (
-        <PageSkeleton variant="list" />
+        <PageSkeleton variant="courses" />
       ) : courses.length === 0 ? (
         <View className="flex-1 justify-between pb-16">
           <View className="flex-1 justify-center">
