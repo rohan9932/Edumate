@@ -18,18 +18,23 @@ test('registers a custom Pomodoro channel and leaves other channels on the defau
     const calls = jest.mocked(setNotificationChannelAsync).mock.calls;
     expect(calls).toHaveLength(5);
     for (const [id, options] of calls) {
-      if (id === 'pomodoro_alert_v5') {
+      if (id === 'pomodoro_alert_v6') {
         expect(options.sound).toBe('pomodoro.wav');
+        expect(options.bypassDnd).toBe(true);
         expect(options.audioAttributes).toEqual({
           usage: 4,
           contentType: 4,
+          flags: {
+            enforceAudibility: true,
+            requestHardwareAudioVideoSynchronization: false,
+          },
         });
       } else {
         expect(options).not.toHaveProperty('sound');
         expect(options).not.toHaveProperty('audioAttributes');
       }
     }
-    expect(calls.some(([id]) => id === 'pomodoro_alert_v5')).toBe(true);
+    expect(calls.some(([id]) => id === 'pomodoro_alert_v6')).toBe(true);
   } finally {
     jest.restoreAllMocks();
   }
