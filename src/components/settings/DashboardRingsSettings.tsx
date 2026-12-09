@@ -85,7 +85,12 @@ export const DashboardRingsSettings = React.memo(function DashboardRingsSettings
                     </Pressable>
                   );
                 })}
-                {pair.length === 1 ? <View className="flex-1" /> : null}
+                {pair.length === 1 ? (
+                  <View
+                    aria-hidden
+                    className="flex-1 flex-row items-center gap-2 rounded-lg border border-transparent px-3 py-2.5 opacity-0"
+                  />
+                ) : null}
               </View>
             );
           }
