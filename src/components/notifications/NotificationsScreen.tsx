@@ -45,8 +45,8 @@ function goBackOrHome() {
 
 const NotificationRow = React.memo(function NotificationRow({ item }: { item: NotificationRecord }) {
   return (
-    <Card className="mb-2.5">
-      <CardContent className="gap-1.5 py-3">
+    <Card className="mb-2 rounded-xl py-2.5">
+      <CardContent className="gap-0.5 px-3.5 py-0">
         <View className="flex-row items-center justify-between gap-2">
           <View className="flex-1 flex-row items-center gap-2">
             <Text className="font-semibold flex-shrink text-sm text-foreground" numberOfLines={1}>

@@ -19,7 +19,7 @@ let debounceTimer: ReturnType<typeof setTimeout> | null = null;
 let runningPromise: Promise<void> | null = null;
 let rerunRequested = false;
 
-async function runReconcilePass(): Promise<void> {
+async function runReconcilePass(forceReschedule = false): Promise<void> {
   await registerNotificationChannels();
   const nowMs = Date.now();
   const existingRows = getFuturePlannedRows(nowMs);
@@ -44,6 +44,7 @@ async function runReconcilePass(): Promise<void> {
   for (const row of existingRows) {
     const next = desiredByKey.get(row.dedupeKey);
     const unchanged =
+      !forceReschedule &&
       next !== undefined &&
       next.fireAt === row.fireAt &&
       next.title === row.title &&
@@ -62,6 +63,7 @@ async function runReconcilePass(): Promise<void> {
   for (const item of desired) {
     const existing = existingByKey.get(item.dedupeKey);
     const alreadyScheduled =
+      !forceReschedule &&
       existing !== undefined &&
       existing.fireAt === item.fireAt &&
       existing.title === item.title &&
@@ -87,8 +89,13 @@ async function runReconcilePass(): Promise<void> {
   }
 }
 
+let forceRescheduleRequested = false;
+
 /** Runs a serialized 14-day / 60-pending notification reconcile pass. */
-export async function reconcileNotifications(): Promise<void> {
+export async function reconcileNotifications(forceReschedule = false): Promise<void> {
+  if (forceReschedule) {
+    forceRescheduleRequested = true;
+  }
   if (runningPromise) {
     rerunRequested = true;
     return runningPromise;
@@ -98,8 +105,10 @@ export async function reconcileNotifications(): Promise<void> {
     try {
       do {
         rerunRequested = false;
-        await runReconcilePass();
-      } while (rerunRequested);
+        const shouldForce = forceRescheduleRequested;
+        forceRescheduleRequested = false;
+        await runReconcilePass(shouldForce);
+      } while (rerunRequested || forceRescheduleRequested);
     } finally {
       runningPromise = null;
     }

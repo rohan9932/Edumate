@@ -19,8 +19,12 @@ test('uses the custom channel for scheduled and immediate Android Pomodoro alert
   await triggerImmediateNotification(input);
   const calls = jest.mocked(Notifications.scheduleNotificationAsync).mock.calls;
   expect(calls).toHaveLength(2);
-  for (const [request] of calls) expect(request.trigger).toMatchObject({ channelId: 'pomodoro_alert_v4' });
-  expect(calls[1]?.[0].trigger).toEqual({ channelId: 'pomodoro_alert_v4' });
+  for (const [request] of calls) expect(request.trigger).toMatchObject({ channelId: 'pomodoro_alert_v5' });
+  expect(calls[0]?.[0].trigger).toMatchObject({
+    channelId: 'pomodoro_alert_v5',
+    delivery: 'alarmClock',
+  });
+  expect(calls[1]?.[0].trigger).toEqual({ channelId: 'pomodoro_alert_v5' });
 });
 
 test('uses pomodoro.wav on iOS for Pomodoro alerts and default sound for other channels', async () => {

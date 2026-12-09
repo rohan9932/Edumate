@@ -35,7 +35,12 @@ export async function scheduleLocalNotification(
     trigger: {
       type: Notifications.SchedulableTriggerInputTypes.DATE,
       date: new Date(input.fireAtMs),
-      ...(Platform.OS === 'android' ? { channelId: getAndroidChannelId(input.channelId) } : {}),
+      ...(Platform.OS === 'android'
+        ? {
+            channelId: getAndroidChannelId(input.channelId),
+            delivery: 'alarmClock' as const,
+          }
+        : {}),
     },
   });
 
