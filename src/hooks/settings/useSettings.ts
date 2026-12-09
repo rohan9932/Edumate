@@ -8,7 +8,7 @@ import {
 } from '@/db/repositories/settings';
 import { useCachedLiveQuery } from '@/hooks/useCachedLiveQuery';
 import { useThemeActions } from '@/hooks/useThemePreference';
-import { triggerLightHaptic } from '@/services/haptics';
+import { setCachedHapticsEnabled, triggerLightHaptic } from '@/services/haptics';
 import { requestReconcile } from '@/services/notifications';
 
 export function useSettings() {
@@ -23,6 +23,9 @@ export function useSettings() {
       setPreference(values.theme);
       void triggerLightHaptic();
       return;
+    }
+    if (values.hapticsEnabled !== undefined) {
+      setCachedHapticsEnabled(values.hapticsEnabled);
     }
     void Promise.resolve().then(() => {
       updateSettings(values);
