@@ -23,17 +23,15 @@ export function WeeklyTopicsSection({
             <View
               key={topic.id}
               className={cn(
-                "flex-row items-start gap-3 py-2.5",
+                "flex-row items-center gap-3 py-2.5",
                 idx < topics.length - 1 && "border-b border-border/70",
               )}
             >
-              <View className="pt-1">
-                <Checkbox
-                  checked={topic.isDone}
-                  onCheckedChange={() => onToggle(topic.id)}
-                  accessibilityLabel={`Toggle ${topic.title}`}
-                />
-              </View>
+              <Checkbox
+                checked={topic.isDone}
+                onCheckedChange={() => onToggle(topic.id)}
+                accessibilityLabel={`Toggle ${topic.title}`}
+              />
               <View className="flex-1">
                 <Text>{topic.title}</Text>
                 <Text variant="muted" className="text-xs">

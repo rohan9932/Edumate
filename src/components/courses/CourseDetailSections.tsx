@@ -94,10 +94,8 @@ export function CourseDetailSections({
           {topics.map((topic) => (
             <View
               key={topic.id}
-              className="flex-row items-start gap-2.5 rounded-xl border border-border bg-card px-3 py-2.5">
-              <View className="pt-0.5">
-                <Checkbox checked={topic.isDone} onCheckedChange={() => onToggleTopic(topic.id)} />
-              </View>
+              className="flex-row items-center gap-2.5 rounded-xl border border-border bg-card px-3 py-2.5">
+              <Checkbox checked={topic.isDone} onCheckedChange={() => onToggleTopic(topic.id)} />
               <Pressable
                 onPress={() => onEditTopic(topic)}
                 accessibilityRole="button"
