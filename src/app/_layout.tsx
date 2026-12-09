@@ -45,22 +45,42 @@ function RootNavigator() {
   }, [themeLoaded, resolvedTheme]);
 
   React.useEffect(() => {
-    if (bootReady) {
-      SplashScreen.hideAsync();
-    }
-  }, [bootReady]);
+    if (!bootReady) return;
+    let cancelled = false;
+    let timerId: ReturnType<typeof setTimeout> | null = null;
+    let rafId: number | null = null;
 
-  React.useEffect(() => {
-    if (!bootReady || !dbReady || dbError || permissionsRequestedRef.current) return;
-    permissionsRequestedRef.current = true;
-    void registerNotificationChannels()
-      .then(() => ensureNotificationPermission())
-      .then((result) => {
-        if (result.granted) {
-          requestReconcile();
-        }
-      })
-      .catch(() => {});
+    void Promise.resolve(SplashScreen.hideAsync())
+      .catch(() => {})
+      .then(() => {
+        if (cancelled || !dbReady || dbError || permissionsRequestedRef.current) return;
+        rafId = requestAnimationFrame(() => {
+          timerId = setTimeout(() => {
+            if (cancelled || permissionsRequestedRef.current) return;
+            permissionsRequestedRef.current = true;
+            void ensureNotificationPermission()
+              .catch((err) => {
+                console.warn('[Notifications] Permission prompt failed:', err);
+                return { granted: false, canAskAgain: true };
+              })
+              .then(async (result) => {
+                await registerNotificationChannels();
+                if (result.granted) {
+                  requestReconcile();
+                }
+              })
+              .catch((err) => {
+                console.warn('[Notifications] Channel setup failed:', err);
+              });
+          }, 150);
+        });
+      });
+
+    return () => {
+      cancelled = true;
+      if (timerId !== null) clearTimeout(timerId);
+      if (rafId !== null) cancelAnimationFrame(rafId);
+    };
   }, [bootReady, dbReady, dbError]);
 
   React.useEffect(() => {
