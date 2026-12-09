@@ -22,39 +22,43 @@ export function DailyTasksSection({
       {tasks.length === 0 ? (
         <Text variant="muted">All caught up for today.</Text>
       ) : (
-        tasks.map((task, idx) => (
-          <View
-            key={task.id}
-            className={cn(
-              "flex-row items-center gap-3 py-2",
-              idx < tasks.length - 1 && "border-b border-border/70",
-            )}
-          >
-            <Checkbox
-              checked={task.completedAt !== null}
-              onCheckedChange={() => onToggle(task.id)}
-              accessibilityLabel={`Toggle ${task.name}`}
-            />
-            <Pressable
-              className="flex-1"
-              accessibilityRole="button"
-              onPress={() => router.push(`/tasks/${task.id}`)}
+        <View>
+          {tasks.map((task, idx) => (
+            <View
+              key={task.id}
+              className={cn(
+                "flex-row items-start gap-3 py-2.5",
+                idx < tasks.length - 1 && "border-b border-border/70",
+              )}
             >
-              <Text>{task.name}</Text>
-              {task.dueDate && task.dueDate < today ? (
-                <Text className="text-xs text-destructive">Overdue</Text>
-              ) : null}
-            </Pressable>
-            <Badge
-              variant="outline"
-              className={PRIORITY_COLORS[task.priority].badgeClass}
-            >
-              <Text className={PRIORITY_COLORS[task.priority].textClass}>
-                {task.priority}
-              </Text>
-            </Badge>
-          </View>
-        ))
+              <View className="pt-1">
+                <Checkbox
+                  checked={task.completedAt !== null}
+                  onCheckedChange={() => onToggle(task.id)}
+                  accessibilityLabel={`Toggle ${task.name}`}
+                />
+              </View>
+              <Pressable
+                className="flex-1"
+                accessibilityRole="button"
+                onPress={() => router.push(`/tasks/${task.id}`)}
+              >
+                <Text>{task.name}</Text>
+                {task.dueDate && task.dueDate < today ? (
+                  <Text className="text-xs text-destructive">Overdue</Text>
+                ) : null}
+              </Pressable>
+              <Badge
+                variant="outline"
+                className={cn("self-center", PRIORITY_COLORS[task.priority].badgeClass)}
+              >
+                <Text className={PRIORITY_COLORS[task.priority].textClass}>
+                  {task.priority}
+                </Text>
+              </Badge>
+            </View>
+          ))}
+        </View>
       )}
     </View>
   );

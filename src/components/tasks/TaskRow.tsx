@@ -27,12 +27,14 @@ export const TaskRow = React.memo(function TaskRow({
   const showDueDate = (group === 'overdue' || group === 'future') && task.dueDate !== null;
 
   return (
-    <View className="flex-row items-center gap-3 border-b border-border py-3">
-      <Checkbox
-        checked={isCompleted}
-        onCheckedChange={() => onToggle(task.id)}
-        accessibilityLabel={`Toggle ${task.name}`}
-      />
+    <View className="flex-row items-start gap-3 border-b border-border py-3">
+      <View className="pt-0.5">
+        <Checkbox
+          checked={isCompleted}
+          onCheckedChange={() => onToggle(task.id)}
+          accessibilityLabel={`Toggle ${task.name}`}
+        />
+      </View>
       <Pressable
         onPress={() => onPress(task.id)}
         accessibilityRole="button"
