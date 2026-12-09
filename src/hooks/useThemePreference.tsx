@@ -116,6 +116,10 @@ export function ThemePreferenceProvider({ children }: { children: React.ReactNod
       const runId = ++seqRef.current;
       const t0 = performance.now();
       const fromResolved = localResolvedRef.current;
+      if (next === 'system') {
+        ignoreAppearanceUntilRef.current = Date.now() + 500;
+        colorScheme.set('system');
+      }
       const targetResolved = resolveThemeMode(next, Appearance.getColorScheme());
       logThemeDiag(runId, t0, 'onPress', `${fromResolved}->${targetResolved} (${next})`);
 
@@ -127,7 +131,8 @@ export function ThemePreferenceProvider({ children }: { children: React.ReactNod
       if (fromResolved === targetResolved) {
         pendingGlobalThemeRef.current = null;
         pendingGlobalDiagRef.current = { runId, t0 };
-        applyGlobalTheme(next, true);
+        setLocalPreferenceState(next);
+        applyGlobalTheme(next, next !== 'system');
         persistThemeLater(next, runId, t0);
         return;
       }
@@ -163,7 +168,11 @@ export function ThemePreferenceProvider({ children }: { children: React.ReactNod
 
   React.useEffect(() => {
     const sub = Appearance.addChangeListener(({ colorScheme: nextOs }) => {
-      if (localPreferenceRef.current !== 'system' || Date.now() < ignoreAppearanceUntilRef.current) return;
+      if (localPreferenceRef.current !== 'system') return;
+      const nextResolved = resolveThemeMode('system', nextOs);
+      if (nextResolved === localResolvedRef.current && Date.now() < ignoreAppearanceUntilRef.current) {
+        return;
+      }
       applyThemeImmediate('system', nextOs);
     });
     return () => { sub.remove(); clearScheduledGlobalCommit(); cancelAnimation(fadeOpacity); };

@@ -12,7 +12,7 @@ export const SettingsHeading = React.memo(function SettingsHeading({ children }:
 
 export const SwitchRow = React.memo(function SwitchRow({ label, checked, onChange }: { label: string; checked: boolean; onChange: (value: boolean) => void }) {
   return (
-    <View className="flex-row items-center justify-between gap-3 py-2">
+    <View className="min-h-[44px] flex-row items-center justify-between gap-3 py-1.5">
       <Text className="flex-1 text-sm">{label}</Text>
       <Switch checked={checked} onCheckedChange={onChange} accessibilityLabel={label} />
     </View>
@@ -34,10 +34,17 @@ export const NumberRow = React.memo(function NumberRow({ label, value, onChange 
     if (next !== value) onChange(next);
   };
   return (
-    <View className="gap-1 py-2">
-      <View className="flex-row items-center justify-between gap-3">
+    <View className="gap-1 py-1.5">
+      <View className="min-h-[40px] flex-row items-center justify-between gap-3">
         <Text className="flex-1 text-sm">{label}</Text>
-        <Input className="w-24" value={text} onChangeText={setText} onBlur={save} keyboardType="number-pad" accessibilityLabel={label} />
+        <Input
+          className="h-10 w-32 rounded-md border-input bg-background px-3 text-left text-sm sm:h-10 dark:border-foreground/30 dark:bg-secondary/50"
+          value={text}
+          onChangeText={setText}
+          onBlur={save}
+          keyboardType="number-pad"
+          accessibilityLabel={label}
+        />
       </View>
       {error ? <Text className="text-xs text-destructive">Enter a whole number of 0 or more.</Text> : null}
     </View>
@@ -46,7 +53,7 @@ export const NumberRow = React.memo(function NumberRow({ label, value, onChange 
 
 export const TimeRow = React.memo(function TimeRow({ label, value, onChange }: { label: string; value: string; onChange: (value: string) => void }) {
   return (
-    <View className="flex-row items-center justify-between gap-3 py-2">
+    <View className="min-h-[40px] flex-row items-center justify-between gap-3 py-1.5">
       <Text className="flex-1 text-sm">{label}</Text>
       <DateTimePicker
         mode="time"
