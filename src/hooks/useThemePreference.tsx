@@ -131,6 +131,7 @@ export function ThemePreferenceProvider({ children }: { children: React.ReactNod
       if (fromResolved === targetResolved) {
         pendingGlobalThemeRef.current = null;
         pendingGlobalDiagRef.current = { runId, t0 };
+        setLocalPreferenceState(next);
         applyGlobalTheme(next, next !== 'system');
         persistThemeLater(next, runId, t0);
         return;
@@ -167,7 +168,11 @@ export function ThemePreferenceProvider({ children }: { children: React.ReactNod
 
   React.useEffect(() => {
     const sub = Appearance.addChangeListener(({ colorScheme: nextOs }) => {
-      if (localPreferenceRef.current !== 'system' || Date.now() < ignoreAppearanceUntilRef.current) return;
+      if (localPreferenceRef.current !== 'system') return;
+      const nextResolved = resolveThemeMode('system', nextOs);
+      if (nextResolved === localResolvedRef.current && Date.now() < ignoreAppearanceUntilRef.current) {
+        return;
+      }
       applyThemeImmediate('system', nextOs);
     });
     return () => { sub.remove(); clearScheduledGlobalCommit(); cancelAnimation(fadeOpacity); };
