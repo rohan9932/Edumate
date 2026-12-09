@@ -1,8 +1,7 @@
 import * as React from 'react';
 import { View } from 'react-native';
 
-import { DateTimePicker } from '@/components/common/DateTimePicker';
-import { NumberRow, SettingsHeading, SwitchRow } from '@/components/settings/SettingsRows';
+import { NumberRow, SettingsHeading, SwitchRow, TimeRow } from '@/components/settings/SettingsRows';
 import { Text } from '@/components/ui/text';
 import type { SettingsRecord, SettingsUpdate } from '@/db/repositories/settings';
 
@@ -42,11 +41,10 @@ export const NotificationSettings = React.memo(function NotificationSettings({ s
           checked={settings.dailySummaryEnabled}
           onChange={(enabled) => onToggle({ dailySummaryEnabled: enabled }, enabled)}
         />
-        <DateTimePicker
-          mode="time"
+        <TimeRow
           label="Summary time"
           value={settings.dailySummaryTime}
-          onChange={(value) => { if (value) update({ dailySummaryTime: value }); }}
+          onChange={(value) => update({ dailySummaryTime: value })}
         />
       </NotificationCategory>
 
@@ -69,11 +67,10 @@ export const NotificationSettings = React.memo(function NotificationSettings({ s
           value={settings.examAlertLeadDays}
           onChange={(value) => update({ examAlertLeadDays: value })}
         />
-        <DateTimePicker
-          mode="time"
+        <TimeRow
           label="Alert time"
           value={settings.examAlertTime}
-          onChange={(value) => { if (value) update({ examAlertTime: value }); }}
+          onChange={(value) => update({ examAlertTime: value })}
         />
       </NotificationCategory>
 
@@ -88,11 +85,10 @@ export const NotificationSettings = React.memo(function NotificationSettings({ s
           value={settings.assignmentAlertLeadDays}
           onChange={(value) => update({ assignmentAlertLeadDays: value })}
         />
-        <DateTimePicker
-          mode="time"
+        <TimeRow
           label="Alert time"
           value={settings.assignmentAlertTime}
-          onChange={(value) => { if (value) update({ assignmentAlertTime: value }); }}
+          onChange={(value) => update({ assignmentAlertTime: value })}
         />
       </NotificationCategory>
 

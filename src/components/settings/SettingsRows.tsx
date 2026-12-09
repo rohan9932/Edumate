@@ -1,6 +1,7 @@
 import * as React from 'react';
 import { View } from 'react-native';
 
+import { DateTimePicker } from '@/components/common/DateTimePicker';
 import { Input } from '@/components/ui/input';
 import { Switch } from '@/components/ui/switch';
 import { Text } from '@/components/ui/text';
@@ -39,6 +40,20 @@ export const NumberRow = React.memo(function NumberRow({ label, value, onChange 
         <Input className="w-24" value={text} onChangeText={setText} onBlur={save} keyboardType="number-pad" accessibilityLabel={label} />
       </View>
       {error ? <Text className="text-xs text-destructive">Enter a whole number of 0 or more.</Text> : null}
+    </View>
+  );
+});
+
+export const TimeRow = React.memo(function TimeRow({ label, value, onChange }: { label: string; value: string; onChange: (value: string) => void }) {
+  return (
+    <View className="flex-row items-center justify-between gap-3 py-2">
+      <Text className="flex-1 text-sm">{label}</Text>
+      <DateTimePicker
+        mode="time"
+        value={value}
+        onChange={(next) => { if (next) onChange(next); }}
+        className="w-32"
+      />
     </View>
   );
 });
