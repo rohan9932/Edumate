@@ -18,7 +18,7 @@ export function DailyTasksSection({
 }) {
   return (
     <View className="gap-3">
-      <Text className="font-semibold text-lg">Daily Tasks</Text>
+      <Text className="font-semibold text-[19px]">Daily Tasks</Text>
       {tasks.length === 0 ? (
         <Text variant="muted">All caught up for today.</Text>
       ) : (
