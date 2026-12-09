@@ -4,6 +4,8 @@ import { Platform } from 'react-native';
 import { registerNotificationChannels } from '../channels';
 
 jest.mock('expo-notifications', () => ({
+  AndroidAudioContentType: { SONIFICATION: 4 },
+  AndroidAudioUsage: { ALARM: 4 },
   AndroidImportance: { HIGH: 4, DEFAULT: 3, LOW: 2 },
   setNotificationChannelAsync: jest.fn().mockResolvedValue(undefined),
   setNotificationHandler: jest.fn(),
@@ -16,10 +18,18 @@ test('registers a custom Pomodoro channel and leaves other channels on the defau
     const calls = jest.mocked(setNotificationChannelAsync).mock.calls;
     expect(calls).toHaveLength(5);
     for (const [id, options] of calls) {
-      if (id === 'pomodoro_alert_v4') expect(options.sound).toBe('pomodoro.wav');
-      else expect(options).not.toHaveProperty('sound');
+      if (id === 'pomodoro_alert_v5') {
+        expect(options.sound).toBe('pomodoro.wav');
+        expect(options.audioAttributes).toEqual({
+          usage: 4,
+          contentType: 4,
+        });
+      } else {
+        expect(options).not.toHaveProperty('sound');
+        expect(options).not.toHaveProperty('audioAttributes');
+      }
     }
-    expect(calls.some(([id]) => id === 'pomodoro_alert_v4')).toBe(true);
+    expect(calls.some(([id]) => id === 'pomodoro_alert_v5')).toBe(true);
   } finally {
     jest.restoreAllMocks();
   }
