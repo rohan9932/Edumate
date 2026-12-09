@@ -1,8 +1,10 @@
+import { Plus } from 'lucide-react-native';
 import * as React from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
 
 import { FormDialog } from '@/components/common/FormDialog';
 import { Button } from '@/components/ui/button';
+import { Icon } from '@/components/ui/icon';
 import { Input } from '@/components/ui/input';
 import { Text } from '@/components/ui/text';
 import type { CourseRecord, CourseType, CreateCourseInput } from '@/db/repositories/courses';
@@ -14,10 +16,12 @@ export function RoutineCourseSelector({
   courses,
   courseId,
   onSelectCourse,
+  onAddCourse,
 }: {
   courses: CourseRecord[];
   courseId: number | null;
   onSelectCourse: (id: number) => void;
+  onAddCourse?: () => void;
 }) {
   return (
     <View className="gap-1.5">
@@ -51,18 +55,30 @@ export function RoutineCourseSelector({
               </Pressable>
             );
           })}
+          {onAddCourse ? (
+            <Button
+              variant="outline"
+              size="icon"
+              onPress={onAddCourse}
+              accessibilityLabel="Add course"
+              className="h-9 w-9 rounded-md">
+              <Icon as={Plus} size={15} className="text-foreground" />
+            </Button>
+          ) : null}
         </View>
       </ScrollView>
     </View>
   );
 }
 
-/** Compact inline course creator shown inside RoutineEntryModal when the semester has no courses yet. */
+/** Compact inline course creator shown inside RoutineEntryModal. */
 export function QuickCoursePrompt({
+  description = 'Add a course to this semester first before scheduling a class.',
   onCancel,
   onCreateCourse,
   onCreated,
 }: {
+  description?: string;
   onCancel: () => void;
   onCreateCourse: (input: Omit<CreateCourseInput, 'semesterId'>) => CourseRecord | null;
   onCreated: (course: CourseRecord) => void;
@@ -92,7 +108,7 @@ export function QuickCoursePrompt({
   return (
     <View className="gap-3.5">
       <Text variant="muted" className="text-xs">
-        Add a course to this semester first before scheduling a class.
+        {description}
       </Text>
       <Input
         value={name}

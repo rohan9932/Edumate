@@ -58,18 +58,25 @@ function RoutineEntryFormBody({
   const dayOfWeek = initialEntry?.dayOfWeek ?? initialDay ?? activeDays[0] ?? 0;
   const startSlot = initialEntry?.startSlot ?? initialSlot ?? 0;
   const [room, setRoom] = React.useState(initialEntry?.room ?? '');
+  const [addingCourse, setAddingCourse] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
   const [pendingStack, setPendingStack] = React.useState<{
     input: Omit<SaveRoutineEntryInput, 'semesterId'>;
   } | null>(null);
 
-  if (courses.length === 0) {
+  if (courses.length === 0 || addingCourse) {
     return (
       <QuickCoursePrompt
-        onCancel={onClose}
+        description={
+          courses.length === 0
+            ? 'Add a course to this semester first before scheduling a class.'
+            : 'Add a new course to this semester.'
+        }
+        onCancel={courses.length === 0 ? onClose : () => setAddingCourse(false)}
         onCreateCourse={onQuickCreateCourse}
         onCreated={(created) => {
           setCourseId(created.id);
+          setAddingCourse(false);
           setError(null);
         }}
       />
@@ -125,6 +132,7 @@ function RoutineEntryFormBody({
           setCourseId(id);
           if (error) setError(null);
         }}
+        onAddCourse={() => setAddingCourse(true)}
       />
 
       <View className="gap-1.5">
