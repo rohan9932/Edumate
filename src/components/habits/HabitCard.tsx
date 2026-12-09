@@ -36,7 +36,7 @@ export const HabitCard = React.memo(function HabitCard({
             accessibilityRole="button"
             accessibilityLabel={`Open ${habit.name} details`}
             className="flex-1 flex-row flex-wrap items-center gap-2 active:opacity-75">
-            <Text className="font-semibold text-base text-foreground">{habit.name}</Text>
+            <Text className="font-semibold text-[19px] text-foreground">{habit.name}</Text>
             <Badge variant="secondary" className="gap-1">
               <Icon as={Flame} size={11} className="text-foreground" />
               <Text className="text-[11px]">Streak: {streak}</Text>
