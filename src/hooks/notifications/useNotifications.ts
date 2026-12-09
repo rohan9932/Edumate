@@ -9,9 +9,11 @@ import { useCachedLiveQuery } from '@/hooks/useCachedLiveQuery';
 import {
   checkExactAlarmPermission,
   ensureNotificationPermission,
+  getExactAlarmPermissionStatus,
   getNotificationPermissionStatus,
   openNotificationSystemSettings,
   reconcileNotifications,
+  requestExactAlarmPermission,
   type ExactAlarmStatus,
   type NotificationPermissionResult,
 } from '@/services/notifications';
@@ -27,14 +29,20 @@ export function useNotifications() {
     granted: true,
     canAskAgain: true,
   });
-  const [exactAlarm] = React.useState<ExactAlarmStatus>(() => checkExactAlarmPermission());
+  const [exactAlarm, setExactAlarm] = React.useState<ExactAlarmStatus>(() =>
+    checkExactAlarmPermission()
+  );
 
   React.useEffect(() => {
     let active = true;
     const sync = async () => {
-      const status = await getNotificationPermissionStatus();
+      const [status, alarmStatus] = await Promise.all([
+        getNotificationPermissionStatus(),
+        getExactAlarmPermissionStatus(),
+      ]);
       if (!active) return;
       setPermission(status);
+      setExactAlarm(alarmStatus);
       setNowMs(Date.now());
     };
     void sync();
@@ -66,12 +74,20 @@ export function useNotifications() {
     }
   }, []);
 
+  const requestExactAlarm = React.useCallback(async () => {
+    const next = await requestExactAlarmPermission();
+    setExactAlarm(next);
+    if (!next.mayUseApproximateTiming) {
+      await reconcileNotifications(true);
+    }
+  }, []);
+
   return {
     history,
     isLoading,
     permission,
     exactAlarm,
     requestPermission,
-    openSettings: openNotificationSystemSettings,
+    openSettings: requestExactAlarm,
   };
 }

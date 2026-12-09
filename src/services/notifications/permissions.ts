@@ -38,7 +38,7 @@ export async function ensureNotificationPermission(): Promise<NotificationPermis
 }
 
 /**
- * Checks whether Android 12+/14+ exact-alarm restrictions may apply.
+ * Synchronous fallback check for Android 12+/14+ exact-alarm restrictions.
  * On Android 14+ (API 34+), new installs default to approximate timing unless granted in Settings.
  */
 export function checkExactAlarmPermission(): ExactAlarmStatus {
@@ -51,6 +51,48 @@ export function checkExactAlarmPermission(): ExactAlarmStatus {
       ? 'Android 14+ may deliver reminders a few minutes late unless Alarms & Reminders permission is enabled in system settings. Approximate timing still works automatically.'
       : 'Exact alarm timing is supported on this device.',
   };
+}
+
+/** Queries the OS for whether exact alarms (`SCHEDULE_EXACT_ALARM`) are currently allowed. */
+export async function getExactAlarmPermissionStatus(): Promise<ExactAlarmStatus> {
+  if (Platform.OS !== 'android') {
+    return {
+      mayUseApproximateTiming: false,
+      explanation: 'Exact alarm timing is supported on this device.',
+    };
+  }
+
+  try {
+    const status = await Notifications.getExactAlarmPermissionsAsync();
+    return {
+      mayUseApproximateTiming: !status.granted,
+      explanation: status.granted
+        ? 'Exact alarm timing is enabled for reliable background delivery.'
+        : 'Enable Alarms & Reminders permission so reminders and Pomodoro alerts always fire on time when the app is closed.',
+    };
+  } catch {
+    return checkExactAlarmPermission();
+  }
+}
+
+/** Opens the Android Alarms & Reminders permission screen and returns the updated status. */
+export async function requestExactAlarmPermission(): Promise<ExactAlarmStatus> {
+  if (Platform.OS !== 'android') {
+    return getExactAlarmPermissionStatus();
+  }
+
+  try {
+    const status = await Notifications.requestExactAlarmPermissionsAsync();
+    return {
+      mayUseApproximateTiming: !status.granted,
+      explanation: status.granted
+        ? 'Exact alarm timing is enabled for reliable background delivery.'
+        : 'Enable Alarms & Reminders permission so reminders and Pomodoro alerts always fire on time when the app is closed.',
+    };
+  } catch {
+    await Linking.openSettings();
+    return getExactAlarmPermissionStatus();
+  }
 }
 
 /** Opens the OS app settings screen so the user can grant notification or exact-alarm access. */

@@ -6,8 +6,10 @@ export {
 export {
   checkExactAlarmPermission,
   ensureNotificationPermission,
+  getExactAlarmPermissionStatus,
   getNotificationPermissionStatus,
   openNotificationSystemSettings,
+  requestExactAlarmPermission,
   type ExactAlarmStatus,
   type NotificationPermissionResult,
 } from '@/services/notifications/permissions';
