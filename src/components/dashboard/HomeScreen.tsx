@@ -17,7 +17,9 @@ function DashboardContent({ onRetry }: { onRetry: () => void }) {
     return <PageSkeleton variant="dashboard" />;
   }
   return (
-    <ScrollView contentContainerStyle={{ paddingBottom: 32 }}>
+    <ScrollView
+      showsVerticalScrollIndicator={false}
+      contentContainerStyle={{ paddingBottom: 32 }}>
       {dashboard.error ? (
         <View className="flex-row items-center justify-between">
           <Text>Could not load dashboard.</Text>
