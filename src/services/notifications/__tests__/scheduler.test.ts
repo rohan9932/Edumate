@@ -20,6 +20,10 @@ test('uses the custom channel for scheduled and immediate Android Pomodoro alert
   const calls = jest.mocked(Notifications.scheduleNotificationAsync).mock.calls;
   expect(calls).toHaveLength(2);
   for (const [request] of calls) expect(request.trigger).toMatchObject({ channelId: 'pomodoro_alert_v4' });
+  expect(calls[0]?.[0].trigger).toMatchObject({
+    channelId: 'pomodoro_alert_v4',
+    delivery: 'alarmClock',
+  });
   expect(calls[1]?.[0].trigger).toEqual({ channelId: 'pomodoro_alert_v4' });
 });
 
