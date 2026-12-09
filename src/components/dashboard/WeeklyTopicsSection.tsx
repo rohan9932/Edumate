@@ -11,7 +11,7 @@ export function WeeklyTopicsSection({
 }) {
   return (
     <View className="gap-2">
-      <Text className="font-semibold text-[17px]">
+      <Text className="font-semibold text-lg">
         Topics to Finish This Week
       </Text>
       {topics.length === 0 ? (
