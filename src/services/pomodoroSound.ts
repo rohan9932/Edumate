@@ -1,4 +1,5 @@
 import { createAudioPlayer, setAudioModeAsync, type AudioPlayer } from 'expo-audio';
+import { Platform } from 'react-native';
 
 const POMODORO_SOUND_ASSET = require('../../assets/sounds/pomodoro.wav') as number;
 
@@ -6,6 +7,8 @@ let player: AudioPlayer | null = null;
 
 /** Plays the bundled Pomodoro completion chime on loop until stopped by user action. */
 export async function playPomodoroCompletionSound(): Promise<void> {
+  // On Android, pomodoro_alert_v5 uses AndroidAudioUsage.ALARM so Alarm volume controls the sound.
+  if (Platform.OS === 'android') return;
   try {
     await setAudioModeAsync({ playsInSilentMode: false });
     if (!player) {
