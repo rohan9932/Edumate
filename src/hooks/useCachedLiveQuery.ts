@@ -11,11 +11,22 @@ type LiveQueryResult<T> = {
   isLoading: boolean;
 };
 
+function readSyncFallback<T extends unknown[]>(query: LiveQueryArg): T | undefined {
+  if (!query || typeof query !== 'object' || !('all' in query) || typeof query.all !== 'function') {
+    return undefined;
+  }
+  try {
+    return (query as { all: () => T }).all();
+  } catch {
+    return undefined;
+  }
+}
+
 /**
- * Wraps Drizzle's useLiveQuery with an in-memory cache:
- * - On cold miss, `isLoading` is true until SQLite resolves the first result.
- * - On repeat visits, returns cached `data` immediately (`isLoading = false`) while
- *   staying subscribed to live SQLite updates.
+ * Wraps Drizzle's useLiveQuery with an in-memory cache and synchronous first-read seed:
+ * - On cold miss, seeds synchronously from SQLite (`query.all()`) so local screens render
+ *   real content on frame 1 (`isLoading = false`) with no skeleton flash.
+ * - Stays subscribed to Drizzle live SQLite updates and keeps the cache fresh.
  */
 export function useCachedLiveQuery<T extends unknown[]>(
   cacheKey: string | null,
@@ -23,7 +34,15 @@ export function useCachedLiveQuery<T extends unknown[]>(
   deps: unknown[] = []
 ): LiveQueryResult<T> {
   const { data: liveData, error, updatedAt } = useLiveQuery(query, deps);
-  const cached = cacheKey ? getCachedQuery<T>(cacheKey) : undefined;
+  let cached = cacheKey ? getCachedQuery<T>(cacheKey) : undefined;
+
+  if (cacheKey && cached === undefined && updatedAt === undefined && !error) {
+    const seeded = readSyncFallback<T>(query);
+    if (seeded !== undefined) {
+      setCachedQuery(cacheKey, seeded);
+      cached = seeded;
+    }
+  }
 
   React.useEffect(() => {
     if (cacheKey && updatedAt !== undefined) {
