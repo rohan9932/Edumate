@@ -136,6 +136,12 @@ export function useDashboard() {
     const day = parseLocalDate(today).getDay();
     return routine.entries.filter((entry) => entry.dayOfWeek === day);
   }, [routine.entries, today]);
+  const classesStats = React.useMemo(
+    () => computeClassesRingStats(classes, routine.slots, nowHHMM),
+    [classes, routine.slots, nowHHMM],
+  );
+  const allClassesCompleted =
+    classesStats.total > 0 && classesStats.done === classesStats.total;
   const toggleTask = React.useCallback((id: number) => {
     setTouchedTasks((ids) => (ids.includes(id) ? ids : [...ids, id]));
     toggleTaskCompletion(id);
@@ -155,7 +161,7 @@ export function useDashboard() {
     const ringStatsById: Record<DashboardRingId, { done: number; total: number }> = {
       tasks: computeTasksRingStats(tasksQuery.data, today),
       habits: computeHabitsRingStats(habits.items),
-      classes: computeClassesRingStats(classes, routine.slots, nowHHMM),
+      classes: classesStats,
       exams: computeExamsRingStats(activeExams, today),
       pomodoro: computePomodoroRingStats(pomodoroQuery.data[0]),
       topics: computeTopicsRingStats(activeTopics, today),
@@ -176,9 +182,7 @@ export function useDashboard() {
     assignmentsQuery.data,
     tasksQuery.data,
     habits.items,
-    classes,
-    routine.slots,
-    nowHHMM,
+    classesStats,
     activeExams,
     today,
     pomodoroQuery.data,
@@ -193,6 +197,7 @@ export function useDashboard() {
     exams,
     topics,
     classes,
+    allClassesCompleted,
     slots: routine.slots,
     hasRoutine: routine.settings !== null,
     rings,
