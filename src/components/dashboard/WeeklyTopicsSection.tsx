@@ -1,6 +1,7 @@
 import { View } from "react-native";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Text } from "@/components/ui/text";
+import { cn } from "@/lib/utils";
 
 export function WeeklyTopicsSection({
   topics,
@@ -10,17 +11,20 @@ export function WeeklyTopicsSection({
   onToggle: (id: number) => void;
 }) {
   return (
-    <View className="gap-2">
+    <View className="gap-3">
       <Text className="font-semibold text-lg">
         Topics to Finish This Week
       </Text>
       {topics.length === 0 ? (
         <Text variant="muted">No topics due this week.</Text>
       ) : (
-        topics.map((topic) => (
+        topics.map((topic, idx) => (
           <View
             key={topic.id}
-            className="flex-row items-center gap-3 border-b border-border py-2"
+            className={cn(
+              "flex-row items-center gap-3 py-2",
+              idx < topics.length - 1 && "border-b border-border/70",
+            )}
           >
             <Checkbox
               checked={topic.isDone}

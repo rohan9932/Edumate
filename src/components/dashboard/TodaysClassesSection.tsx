@@ -18,10 +18,12 @@ function ClassRow({
   entry,
   slots,
   nowHHMM,
+  isLast,
 }: {
   entry: RoutineEntryWithCourse;
   slots: RoutineSlot[];
   nowHHMM: string;
+  isLast: boolean;
 }) {
   const slot = slots[entry.startSlot];
   const startTime = slot ? formatClockTime12(slot.startTime) : "";
@@ -33,7 +35,8 @@ function ClassRow({
   return (
     <View
       className={cn(
-        "relative flex-row items-center justify-between gap-3 border-b border-border py-2 pl-3",
+        "relative flex-row items-center justify-between gap-3 py-2 pl-3",
+        !isLast && "border-b border-border/70",
         isActive && "bg-foreground/[0.04]",
         isCompleted && "opacity-55",
       )}
@@ -136,7 +139,7 @@ export function TodaysClassesSection({
       : `All ${classes.length} classes completed`;
 
   return (
-    <View className="gap-2">
+    <View className="gap-3">
       <View className="flex-row items-center justify-between">
         <Text className="font-semibold text-lg">
           Today&apos;s Classes
@@ -159,7 +162,10 @@ export function TodaysClassesSection({
               accessibilityRole="button"
               accessibilityState={{ expanded }}
               accessibilityLabel={`${completedLabel}. Tap to ${expanded ? "collapse" : "expand"} today's classes`}
-              className="flex-row items-center justify-between gap-3 border-b border-border py-2.5 active:opacity-70"
+              className={cn(
+                "flex-row items-center justify-between gap-3 py-2.5 active:opacity-70",
+                showList && "border-b border-border/70",
+              )}
             >
               <View className="flex-row items-center gap-2">
                 <Icon as={CheckCircle2} size={16} className="text-muted-foreground" />
@@ -180,8 +186,14 @@ export function TodaysClassesSection({
               entering={allClassesCompleted ? FadeIn.duration(150) : undefined}
               exiting={allClassesCompleted ? FadeOut.duration(120) : undefined}
             >
-              {classes.map((entry) => (
-                <ClassRow key={entry.id} entry={entry} slots={slots} nowHHMM={nowHHMM} />
+              {classes.map((entry, idx) => (
+                <ClassRow
+                  key={entry.id}
+                  entry={entry}
+                  slots={slots}
+                  nowHHMM={nowHHMM}
+                  isLast={idx === classes.length - 1}
+                />
               ))}
             </Animated.View>
           ) : null}
