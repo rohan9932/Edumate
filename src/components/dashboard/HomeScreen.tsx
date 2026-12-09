@@ -33,6 +33,7 @@ function DashboardContent({ onRetry }: { onRetry: () => void }) {
         <TodaysClassesSection
           classes={dashboard.classes}
           slots={dashboard.slots}
+          nowHHMM={dashboard.nowHHMM}
           hasRoutine={dashboard.hasRoutine}
           allClassesCompleted={dashboard.allClassesCompleted}
         />

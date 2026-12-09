@@ -192,6 +192,7 @@ export function useDashboard() {
 
   return {
     today,
+    nowHHMM,
     isLoading,
     tasks,
     exams,

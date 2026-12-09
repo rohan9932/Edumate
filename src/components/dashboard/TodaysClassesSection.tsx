@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { Text } from "@/components/ui/text";
 import type { RoutineEntryWithCourse } from "@/db/repositories/routine";
+import { getClassTimeStatus } from "@/lib/dashboard";
 import { formatClockTime12 } from "@/lib/dates";
 import type { RoutineSlot } from "@/lib/routine";
 import { cn } from "@/lib/utils";
@@ -16,20 +17,38 @@ import { cn } from "@/lib/utils";
 function ClassRow({
   entry,
   slots,
+  nowHHMM,
 }: {
   entry: RoutineEntryWithCourse;
   slots: RoutineSlot[];
+  nowHHMM: string;
 }) {
   const slot = slots[entry.startSlot];
   const startTime = slot ? formatClockTime12(slot.startTime) : "";
   const isLab = entry.courseType === "lab";
+  const status = getClassTimeStatus(entry, slots, nowHHMM);
+  const isActive = status === "active";
+  const isCompleted = status === "completed";
+
   return (
-    <View className="flex-row items-center justify-between gap-3 border-b border-border py-2">
+    <View
+      className={cn(
+        "relative flex-row items-center justify-between gap-3 border-b border-border py-2 pl-3",
+        isActive && "bg-foreground/[0.04]",
+        isCompleted && "opacity-55",
+      )}
+    >
+      {isActive ? (
+        <View className="absolute bottom-2 left-0 top-2 w-[3px] rounded-full bg-foreground" />
+      ) : null}
       <View className="min-w-0 flex-1 gap-0.5">
         <View className="flex-row items-center gap-1.5">
           {entry.courseCode ? (
             <Text
-              className="font-medium text-xs text-muted-foreground"
+              className={cn(
+                "font-medium text-xs",
+                isActive ? "text-foreground" : "text-muted-foreground",
+              )}
               numberOfLines={1}
             >
               {entry.courseCode}
@@ -47,7 +66,13 @@ function ClassRow({
             </Text>
           </Badge>
         </View>
-        <Text className="text-sm text-foreground" numberOfLines={1}>
+        <Text
+          className={cn(
+            "text-sm text-foreground",
+            isActive && "font-medium",
+          )}
+          numberOfLines={1}
+        >
           {entry.courseName}
         </Text>
       </View>
@@ -55,7 +80,10 @@ function ClassRow({
         <View className="shrink-0 items-end gap-0.5 pr-3">
           {startTime ? (
             <Text
-              className="font-medium text-right text-sm text-muted-foreground"
+              className={cn(
+                "font-medium text-right text-sm",
+                isActive ? "text-foreground" : "text-muted-foreground",
+              )}
               numberOfLines={1}
             >
               {startTime}
@@ -63,7 +91,10 @@ function ClassRow({
           ) : null}
           {entry.room.trim() ? (
             <Text
-              className="text-right text-xs text-muted-foreground"
+              className={cn(
+                "text-right text-xs",
+                isActive ? "text-foreground/80" : "text-muted-foreground",
+              )}
               numberOfLines={1}
             >
               {entry.room.trim()}
@@ -78,11 +109,13 @@ function ClassRow({
 export function TodaysClassesSection({
   classes,
   slots,
+  nowHHMM,
   hasRoutine,
   allClassesCompleted,
 }: {
   classes: RoutineEntryWithCourse[];
   slots: RoutineSlot[];
+  nowHHMM: string;
   hasRoutine: boolean;
   allClassesCompleted: boolean;
 }) {
@@ -148,7 +181,7 @@ export function TodaysClassesSection({
               exiting={allClassesCompleted ? FadeOut.duration(120) : undefined}
             >
               {classes.map((entry) => (
-                <ClassRow key={entry.id} entry={entry} slots={slots} />
+                <ClassRow key={entry.id} entry={entry} slots={slots} nowHHMM={nowHHMM} />
               ))}
             </Animated.View>
           ) : null}
