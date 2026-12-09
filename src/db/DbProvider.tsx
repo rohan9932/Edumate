@@ -2,6 +2,7 @@ import { useMigrations } from 'drizzle-orm/expo-sqlite/migrator';
 import * as React from 'react';
 
 import { clearQueryCache } from '@/lib/queryCache';
+import { resetHapticsCache } from '@/services/haptics';
 
 import { db } from './client';
 import migrations from './migrations/migrations';
@@ -37,6 +38,7 @@ export function DbProvider({ children }: { children: React.ReactNode }) {
 
   const refreshDb = React.useCallback(() => {
     clearQueryCache();
+    resetHapticsCache();
     setDbRevision((rev) => rev + 1);
   }, []);
 

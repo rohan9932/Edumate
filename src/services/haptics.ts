@@ -5,14 +5,30 @@ import { Platform, Vibration } from 'react-native';
 import { db } from '@/db/client';
 import { settings } from '@/db/schema';
 
+let cachedHapticsEnabled: boolean | null = null;
+
+/** Updates the in-memory haptics preference cache immediately when toggled in Settings. */
+export function setCachedHapticsEnabled(enabled: boolean): void {
+  cachedHapticsEnabled = enabled;
+}
+
+/** Clears the cached haptics flag (e.g., after a database restore). */
+export function resetHapticsCache(): void {
+  cachedHapticsEnabled = null;
+}
+
 function isHapticsEnabled(): boolean {
+  if (cachedHapticsEnabled !== null) {
+    return cachedHapticsEnabled;
+  }
   try {
     const row = db
       .select({ hapticsEnabled: settings.hapticsEnabled })
       .from(settings)
       .where(eq(settings.id, 1))
       .get();
-    return row ? row.hapticsEnabled : true;
+    cachedHapticsEnabled = row ? row.hapticsEnabled : true;
+    return cachedHapticsEnabled;
   } catch {
     return true;
   }
