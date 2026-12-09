@@ -5,6 +5,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Text } from "@/components/ui/text";
 import type { TaskRecord } from "@/lib/tasks";
 import { PRIORITY_COLORS } from "@/lib/theme";
+import { cn } from "@/lib/utils";
 
 export function DailyTasksSection({
   tasks,
@@ -16,15 +17,18 @@ export function DailyTasksSection({
   onToggle: (id: number) => void;
 }) {
   return (
-    <View className="gap-2">
-      <Text className="font-semibold text-lg">Daily Tasks</Text>
+    <View className="gap-3">
+      <Text className="font-semibold text-[19px]">Daily Tasks</Text>
       {tasks.length === 0 ? (
         <Text variant="muted">All caught up for today.</Text>
       ) : (
-        tasks.map((task) => (
+        tasks.map((task, idx) => (
           <View
             key={task.id}
-            className="flex-row items-center gap-3 border-b border-border py-2"
+            className={cn(
+              "flex-row items-center gap-3 py-2",
+              idx < tasks.length - 1 && "border-b border-border/70",
+            )}
           >
             <Checkbox
               checked={task.completedAt !== null}

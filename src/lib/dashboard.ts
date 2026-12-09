@@ -11,6 +11,22 @@ export function computeHabitsRingStats(
   };
 }
 
+export type ClassTimeStatus = "completed" | "active" | "upcoming";
+
+export function getClassTimeStatus(
+  entry: { startSlot: number; spanSlots: number },
+  slots: readonly { startTime: string; endTime: string }[],
+  currentTimeHHMM: string,
+): ClassTimeStatus {
+  const startTime = slots[entry.startSlot]?.startTime;
+  const endIdx = Math.min(slots.length - 1, entry.startSlot + entry.spanSlots - 1);
+  const endTime = slots[endIdx]?.endTime;
+  if (!startTime || !endTime) return "upcoming";
+  if (endTime <= currentTimeHHMM) return "completed";
+  if (startTime <= currentTimeHHMM && currentTimeHHMM < endTime) return "active";
+  return "upcoming";
+}
+
 export function computeClassesRingStats(
   classes: readonly { startSlot: number; spanSlots: number }[],
   slots: readonly { endTime: string }[],

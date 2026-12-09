@@ -8,6 +8,7 @@ import {
   computeTopicsRingStats,
   filterWeeklyExams,
   filterWeeklyTopics,
+  getClassTimeStatus,
   parseDashboardRings,
   toggleDashboardRing,
 } from "../dashboard";
@@ -150,5 +151,19 @@ describe("dashboard", () => {
         { status: "finished" },
       ]),
     ).toEqual({ done: 1, total: 3 });
+  });
+  it("classifies today classes as completed, active, or upcoming", () => {
+    const slots = [
+      { startTime: "08:00", endTime: "08:50" },
+      { startTime: "08:50", endTime: "09:40" },
+      { startTime: "09:40", endTime: "10:30" },
+    ];
+    const first = { startSlot: 0, spanSlots: 1 };
+    const lab = { startSlot: 1, spanSlots: 2 };
+    expect(getClassTimeStatus(first, slots, "07:59")).toBe("upcoming");
+    expect(getClassTimeStatus(first, slots, "08:00")).toBe("active");
+    expect(getClassTimeStatus(first, slots, "08:50")).toBe("completed");
+    expect(getClassTimeStatus(lab, slots, "09:30")).toBe("active");
+    expect(getClassTimeStatus(lab, slots, "10:30")).toBe("completed");
   });
 });
