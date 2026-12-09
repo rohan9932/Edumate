@@ -36,49 +36,60 @@ export const DashboardRingsSettings = React.memo(function DashboardRingsSettings
       <Text variant="muted" className="text-xs">
         Select 1 to 4 tracking rings to show on Home.
       </Text>
-      <View className="flex-row flex-wrap gap-2">
-        {DASHBOARD_RING_OPTIONS.map((option) => {
-          const isSelected = selected.includes(option.id);
-          const isDisabled = (!isSelected && atMax) || (isSelected && selected.length <= 1);
-          return (
-            <Pressable
-              key={option.id}
-              onPress={() => {
-                const next = toggleDashboardRing(selected, option.id);
-                if (next.length !== selected.length) {
-                  onChange(serializeDashboardRings(next));
-                }
-              }}
-              accessibilityRole="checkbox"
-              accessibilityState={{ checked: isSelected, disabled: isDisabled }}
-              className={cn(
-                'min-w-[47%] flex-1 flex-row items-center justify-between gap-2 rounded-lg border px-3 py-2.5',
-                isSelected ? 'border-foreground bg-secondary' : 'border-border bg-card',
-                !isSelected && atMax && 'opacity-50'
-              )}>
-              <View className="min-w-0 flex-1 flex-row items-center gap-2">
-                <View
-                  style={{ backgroundColor: tokens[option.colorKey] }}
-                  className="h-2.5 w-2.5 shrink-0 rounded-full"
-                />
-                <View className="min-w-0 flex-1">
-                  <Text
-                    className={cn(
-                      'text-xs',
-                      isSelected ? 'font-semibold text-foreground' : 'text-foreground'
-                    )}
-                    numberOfLines={1}>
-                    {option.label}
-                  </Text>
-                  <Text variant="muted" className="text-[10px]" numberOfLines={1}>
-                    {option.scope}
-                  </Text>
-                </View>
+      <View className="gap-2">
+        {Array.from(
+          { length: Math.ceil(DASHBOARD_RING_OPTIONS.length / 2) },
+          (_, rowIdx) => {
+            const pair = DASHBOARD_RING_OPTIONS.slice(rowIdx * 2, rowIdx * 2 + 2);
+            return (
+              <View key={rowIdx} className="flex-row gap-2">
+                {pair.map((option) => {
+                  const isSelected = selected.includes(option.id);
+                  const isDisabled = (!isSelected && atMax) || (isSelected && selected.length <= 1);
+                  return (
+                    <Pressable
+                      key={option.id}
+                      onPress={() => {
+                        const next = toggleDashboardRing(selected, option.id);
+                        if (next.length !== selected.length) {
+                          onChange(serializeDashboardRings(next));
+                        }
+                      }}
+                      accessibilityRole="checkbox"
+                      accessibilityState={{ checked: isSelected, disabled: isDisabled }}
+                      className={cn(
+                        'flex-1 flex-row items-center justify-between gap-2 rounded-lg border px-3 py-2.5',
+                        isSelected ? 'border-foreground bg-secondary' : 'border-border bg-card',
+                        !isSelected && atMax && 'opacity-50'
+                      )}>
+                      <View className="min-w-0 flex-1 flex-row items-center gap-2">
+                        <View
+                          style={{ backgroundColor: tokens[option.colorKey] }}
+                          className="h-2.5 w-2.5 shrink-0 rounded-full"
+                        />
+                        <View className="min-w-0 flex-1">
+                          <Text
+                            className={cn(
+                              'text-xs',
+                              isSelected ? 'font-semibold text-foreground' : 'text-foreground'
+                            )}
+                            numberOfLines={1}>
+                            {option.label}
+                          </Text>
+                          <Text variant="muted" className="text-[10px]" numberOfLines={1}>
+                            {option.scope}
+                          </Text>
+                        </View>
+                      </View>
+                      {isSelected ? <Icon as={Check} size={14} className="text-foreground" /> : null}
+                    </Pressable>
+                  );
+                })}
+                {pair.length === 1 ? <View className="flex-1" /> : null}
               </View>
-              {isSelected ? <Icon as={Check} size={14} className="text-foreground" /> : null}
-            </Pressable>
-          );
-        })}
+            );
+          }
+        )}
       </View>
     </View>
   );
