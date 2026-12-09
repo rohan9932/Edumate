@@ -18,22 +18,24 @@ export function UpcomingExamsSection({
       {exams.length === 0 ? (
         <Text variant="muted">No exams this week.</Text>
       ) : (
-        exams.map((exam, idx) => (
-          <View
-            key={exam.id}
-            className={cn(
-              "py-2",
-              idx < exams.length - 1 && "border-b border-border/70",
-            )}
-          >
-            <Text>
-              {exam.courseName} · {exam.title}
-            </Text>
-            <Text variant="muted" className="text-xs">
-              {formatDaysLeftLabel(exam.date, today)}
-            </Text>
-          </View>
-        ))
+        <View>
+          {exams.map((exam, idx) => (
+            <View
+              key={exam.id}
+              className={cn(
+                "py-2.5",
+                idx < exams.length - 1 && "border-b border-border/70",
+              )}
+            >
+              <Text>
+                {exam.courseName} · {exam.title}
+              </Text>
+              <Text variant="muted" className="text-xs">
+                {formatDaysLeftLabel(exam.date, today)}
+              </Text>
+            </View>
+          ))}
+        </View>
       )}
     </View>
   );
