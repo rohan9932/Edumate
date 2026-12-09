@@ -10,6 +10,7 @@ export const routineSettings = sqliteTable('routine_settings', {
     .references(() => semesters.id, { onDelete: 'cascade' }),
   slotCount: integer('slot_count').notNull(),
   slotDurationMin: integer('slot_duration_min').notNull(),
+  labSpanSlots: integer('lab_span_slots').notNull().default(3),
   startTime: text('start_time').notNull().default('08:00'),
   activeDays: text('active_days').notNull().default('[0,1,2,3,4]'),
   updatedAt: integer('updated_at').notNull(),

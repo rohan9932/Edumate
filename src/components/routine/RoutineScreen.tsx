@@ -146,6 +146,7 @@ export function RoutineScreen() {
         courses={courses}
         slots={slots}
         activeDays={activeDays}
+        labSpanSlots={settings?.labSpanSlots}
         existingEntries={entries}
         initialEntry={entryModal.entry}
         initialDay={entryModal.day}

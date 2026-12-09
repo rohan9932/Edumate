@@ -12,13 +12,20 @@ import { Input } from '@/components/ui/input';
 import { Text } from '@/components/ui/text';
 import type { CourseRecord, CreateCourseInput } from '@/db/repositories/courses';
 import type { RoutineEntryWithCourse, SaveRoutineEntryInput } from '@/db/repositories/routine';
-import { checkEntryPlacement, entriesOverlap, type RoutineSlot } from '@/lib/routine';
+import {
+  checkEntryPlacement,
+  DEFAULT_LAB_SPAN_SLOTS,
+  entriesOverlap,
+  resolveCourseSpanSlots,
+  type RoutineSlot,
+} from '@/lib/routine';
 
 interface RoutineEntryModalProps {
   open: boolean;
   courses: CourseRecord[];
   slots: RoutineSlot[];
   activeDays: number[];
+  labSpanSlots?: number;
   existingEntries: RoutineEntryWithCourse[];
   initialEntry?: RoutineEntryWithCourse | null;
   initialDay?: number;
@@ -34,6 +41,7 @@ function RoutineEntryFormBody({
   courses,
   slots,
   activeDays,
+  labSpanSlots = DEFAULT_LAB_SPAN_SLOTS,
   existingEntries,
   initialEntry,
   initialDay,
@@ -77,9 +85,7 @@ function RoutineEntryFormBody({
     const spanSlots =
       initialEntry && initialEntry.courseId === courseId
         ? initialEntry.spanSlots
-        : selectedCourse.type === 'lab'
-          ? 3
-          : 1;
+        : resolveCourseSpanSlots(selectedCourse.type, labSpanSlots, startSlot, slots.length);
 
     const placement = checkEntryPlacement(
       { id: initialEntry?.id, dayOfWeek, startSlot, spanSlots },
@@ -133,11 +139,12 @@ function RoutineEntryFormBody({
           {initialEntry && onDelete ? (
             <Button
               variant="ghost"
+              size="sm"
               onPress={() => {
                 onDelete(initialEntry.id);
                 onClose();
               }}>
-              <Text className="text-destructive">Delete</Text>
+              <Text className="text-xs text-destructive">Delete</Text>
             </Button>
           ) : null}
           {initialEntry &&
@@ -147,16 +154,16 @@ function RoutineEntryFormBody({
               variant="outline"
               size="sm"
               onPress={() => onStackNew(initialEntry.dayOfWeek, initialEntry.startSlot)}>
-              <Text className="text-xs">Stack another</Text>
+              <Text className="text-xs">Stack</Text>
             </Button>
           ) : null}
         </View>
         <View className="flex-row gap-2">
-          <Button variant="ghost" onPress={onClose}>
-            <Text>Cancel</Text>
+          <Button variant="ghost" size="sm" onPress={onClose}>
+            <Text className="text-xs">Cancel</Text>
           </Button>
-          <Button onPress={handleSave}>
-            <Text>{initialEntry ? 'Save' : 'Add class'}</Text>
+          <Button size="sm" onPress={handleSave}>
+            <Text className="text-xs">{initialEntry ? 'Save' : 'Add'}</Text>
           </Button>
         </View>
       </View>
@@ -196,6 +203,7 @@ export function RoutineEntryModal(props: RoutineEntryModalProps) {
           courses={props.courses}
           slots={props.slots}
           activeDays={props.activeDays}
+          labSpanSlots={props.labSpanSlots}
           existingEntries={props.existingEntries}
           initialEntry={props.initialEntry}
           initialDay={props.initialDay}

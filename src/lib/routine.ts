@@ -3,6 +3,29 @@ import { formatMinutesAsHHMM, parseHHMMToMinutes } from '@/lib/dates';
 export const DAY_NAMES_SHORT = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] as const;
 export const DEFAULT_ACTIVE_DAYS: readonly number[] = [0, 1, 2, 3, 4];
 export const MAX_STACKED_ENTRIES = 2;
+export const ROUTINE_START_TIME = '08:00';
+export const ROUTINE_END_TIME = '18:00';
+export const ROUTINE_WINDOW_MINUTES = 600;
+export const DEFAULT_LAB_SPAN_SLOTS = 3;
+
+/** Computes how many slots fit in the fixed 8:00 AM – 6:00 PM (600 min) window. */
+export function computeFixedWindowSlotCount(slotDurationMin: number): number {
+  const duration = Math.max(30, Math.min(240, Math.trunc(slotDurationMin)));
+  return Math.max(1, Math.floor(ROUTINE_WINDOW_MINUTES / duration));
+}
+
+/** Resolves automatic slot span: 1 for theory, up to labSpanSlots for lab within remaining slots. */
+export function resolveCourseSpanSlots(
+  courseType: 'theory' | 'lab',
+  labSpanSlots: number,
+  startSlot: number,
+  slotCount: number
+): number {
+  if (courseType !== 'lab') return 1;
+  const preferred = Math.max(1, Math.trunc(labSpanSlots));
+  const remaining = Math.max(1, slotCount - startSlot);
+  return Math.min(preferred, remaining);
+}
 
 export interface RoutineSlot {
   index: number;

@@ -89,10 +89,10 @@ Displays five sections in this exact order:
 
 ### 2.2 Routine
 - **Visual model:** University routine grid (`docs/reference/routine-sample.pdf`) with days as rows and equal time slots as columns (e.g., Sunday–Thursday, 12 slots of 50 minutes from 08:00 to 18:00).
-- **First visit:** Ask for number of slots and time per slot (plus first slot start time and active days preselected Sun–Thu per `PD-02`, and semester name if none exists yet per `PD-12`).
+- **First visit:** Fixed 08:00–18:00 (8:00 AM–6:00 PM) schedule window. Ask for class slot duration in minutes (slot count is computed automatically), usual lab duration in theory-equivalent slots (default `3`), active days (preselected Sun–Thu per `PD-02`), and semester name if none exists yet (`PD-12`).
 - **Adding/editing entries:**
   - Pick from existing current-semester courses. If none exist, offer to add a course.
-  - Choose how many consecutive slots the entry spans (e.g., a 2.5-hour lab spans 3 slots of 50 minutes).
+  - Theory courses automatically take `1` slot; lab courses automatically take up to the configured lab slot count (e.g., `3` slots of 50 minutes).
   - Cell shows course (or short `code` per `PD-03`), room, and teacher (no section label field needed).
   - One slot may hold up to **two stacked entries** (overlapping placement asks before stacking per `PD-04`; tapping a stacked cell opens a sheet listing both entries for edit/delete).
 - **Grid scrolling:** Scrolls horizontally with the day column and time header fixed.

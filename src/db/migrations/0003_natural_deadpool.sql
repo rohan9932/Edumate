@@ -1,0 +1,1 @@
+ALTER TABLE `routine_settings` ADD `lab_span_slots` integer DEFAULT 3 NOT NULL;
