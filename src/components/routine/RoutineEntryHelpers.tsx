@@ -56,12 +56,14 @@ export function RoutineCourseSelector({
             );
           })}
           {onAddCourse ? (
-            <Pressable
+            <Button
+              variant="outline"
+              size="icon"
               onPress={onAddCourse}
-              className="h-9 flex-row items-center justify-center gap-1 rounded-md border border-dashed border-border bg-background px-2.5 active:bg-accent">
-              <Icon as={Plus} size={13} className="text-foreground" />
-              <Text className="font-medium text-xs text-foreground">Add</Text>
-            </Pressable>
+              accessibilityLabel="Add course"
+              className="h-9 w-9 rounded-md">
+              <Icon as={Plus} size={15} className="text-foreground" />
+            </Button>
           ) : null}
         </View>
       </ScrollView>
