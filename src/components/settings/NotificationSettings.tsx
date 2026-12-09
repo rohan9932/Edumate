@@ -23,7 +23,7 @@ function NotificationCategory({
       <Text className="font-semibold text-xs tracking-wider text-muted-foreground">
         {title}
       </Text>
-      <View className="gap-1 rounded-xl border border-border bg-card px-3.5 py-2">
+      <View className="gap-1.5 rounded-xl border border-border bg-card px-3.5 py-2">
         {children}
       </View>
     </View>
