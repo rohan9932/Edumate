@@ -20,7 +20,7 @@ export function TodaysClassesSection({
   return (
     <View className="gap-2">
       <View className="flex-row items-center justify-between">
-        <Text className="font-semibold text-[17px]">
+        <Text className="font-semibold text-lg">
           Today&apos;s Classes
         </Text>
         <Button
