@@ -38,7 +38,7 @@ export const NumberRow = React.memo(function NumberRow({ label, value, onChange 
       <View className="min-h-[40px] flex-row items-center justify-between gap-3">
         <Text className="flex-1 text-sm">{label}</Text>
         <Input
-          className="h-10 w-32 rounded-md border-input bg-background px-3 text-right text-sm sm:h-10 dark:border-foreground/30 dark:bg-secondary/50"
+          className="h-10 w-32 rounded-md border-input bg-background px-3 text-left text-sm sm:h-10 dark:border-foreground/30 dark:bg-secondary/50"
           value={text}
           onChangeText={setText}
           onBlur={save}
@@ -58,7 +58,6 @@ export const TimeRow = React.memo(function TimeRow({ label, value, onChange }: {
       <DateTimePicker
         mode="time"
         value={value}
-        alignRight
         onChange={(next) => { if (next) onChange(next); }}
         className="w-32"
       />

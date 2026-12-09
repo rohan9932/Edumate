@@ -20,7 +20,6 @@ interface DateTimePickerProps {
   minimumDate?: Date;
   maximumDate?: Date;
   disabled?: boolean;
-  alignRight?: boolean;
   className?: string;
 }
 
@@ -35,7 +34,6 @@ export function DateTimePicker({
   minimumDate,
   maximumDate,
   disabled = false,
-  alignRight = false,
   className,
 }: DateTimePickerProps) {
   const [open, setOpen] = React.useState(false);
@@ -61,7 +59,6 @@ export function DateTimePicker({
           <Text
             className={cn(
               'text-sm',
-              alignRight && 'mr-2 flex-1 text-right',
               value ? 'text-foreground' : 'text-muted-foreground dark:text-foreground/75'
             )}
             numberOfLines={1}>
