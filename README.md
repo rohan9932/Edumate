@@ -55,8 +55,8 @@ Edumate is built around calm, distraction-free monochrome design. Your core data
   </tr>
   <tr>
     <td><img src="screenshots/home.jpg" width="240" alt="Home Screen" /></td>
-    <td><img src="screenshots/Screenshot_2026-12-07-03-03-16-785_com.edumate.app.jpg" width="240" alt="Tasks Screen" /></td>
-    <td><img src="screenshots/Screenshot_2026-12-07-03-03-24-633_com.edumate.app.jpg" width="240" alt="Pomodoro Screen" /></td>
+    <td><img src="screenshots/tasks.jpg" width="240" alt="Tasks Screen" /></td>
+    <td><img src="screenshots/pomodoro.jpg" width="240" alt="Pomodoro Screen" /></td>
   </tr>
   <tr>
     <td align="center"><strong>Habits</strong></td>
@@ -64,9 +64,9 @@ Edumate is built around calm, distraction-free monochrome design. Your core data
     <td align="center"><strong>Courses</strong></td>
   </tr>
   <tr>
-    <td><img src="screenshots/Screenshot_2026-12-07-03-03-27-756_com.edumate.app.jpg" width="240" alt="Habits Screen" /></td>
-    <td><img src="screenshots/Screenshot_2026-12-07-03-03-35-287_com.edumate.app.jpg" width="240" alt="Habit Detail Screen" /></td>
-    <td><img src="screenshots/Screenshot_2026-12-07-03-03-40-157_com.edumate.app.jpg" width="240" alt="Courses Screen" /></td>
+    <td><img src="screenshots/habits.jpg" width="240" alt="Habits Screen" /></td>
+    <td><img src="screenshots/habit-detail.jpg" width="240" alt="Habit Detail Screen" /></td>
+    <td><img src="screenshots/courses.jpg" width="240" alt="Courses Screen" /></td>
   </tr>
   <tr>
     <td align="center"><strong>Course Detail</strong></td>
@@ -74,8 +74,8 @@ Edumate is built around calm, distraction-free monochrome design. Your core data
     <td align="center"><strong>Settings</strong></td>
   </tr>
   <tr>
-    <td><img src="screenshots/Screenshot_2026-12-07-03-04-13-576_com.edumate.app.jpg" width="240" alt="Course Detail Screen" /></td>
-    <td><img src="screenshots/Screenshot_2026-12-07-03-04-37-055_com.edumate.app.jpg" width="240" alt="Routine Screen" /></td>
+    <td><img src="screenshots/course-detail.jpg" width="240" alt="Course Detail Screen" /></td>
+    <td><img src="screenshots/routine.jpg" width="240" alt="Routine Screen" /></td>
     <td><img src="screenshots/settings.jpg" width="240" alt="Settings Screen" /></td>
   </tr>
   <tr>
