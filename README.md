@@ -9,17 +9,27 @@
   <p><strong>A minimal, offline-first study and productivity app for students.</strong></p>
 
   <p>
+    <a href="https://github.com/rohan9932/Edumate/releases/latest"><img src="https://img.shields.io/github/v/release/rohan9932/Edumate?style=flat-square&color=09090B&label=Release" alt="Latest Release" /></a>
     <img src="https://img.shields.io/badge/Expo-58-09090B?style=flat-square" alt="Expo 58" />
     <img src="https://img.shields.io/badge/React_Native-0.88-09090B?style=flat-square" alt="React Native 0.88" />
     <img src="https://img.shields.io/badge/TypeScript-Strict-09090B?style=flat-square" alt="TypeScript Strict" />
     <img src="https://img.shields.io/badge/SQLite-Offline--First-09090B?style=flat-square" alt="SQLite Offline-First" />
     <img src="https://img.shields.io/badge/License-MIT-09090B?style=flat-square" alt="MIT License" />
   </p>
+
+  <p>
+    <a href="https://github.com/rohan9932/Edumate/releases/download/v1.0.0/EduMate-v1.0.0.apk">
+      <img src="https://img.shields.io/badge/Download_Latest_APK-v1.0.0-09090B?style=for-the-badge&logo=android&logoColor=white" alt="Download Latest APK (v1.0.0)" />
+    </a>
+  </p>
+  <p>
+    <a href="https://github.com/rohan9932/Edumate/releases/latest">View Release Notes</a>
+  </p>
 </div>
 
 ---
 
-Edumate is built around calm, distraction-free monochrome design. All data lives **100% locally in SQLite**—no accounts, no cloud sync, no network permissions, and no clutter.
+Edumate is built around calm, distraction-free monochrome design. Your core data lives **locally in SQLite**—offline-first by default, with optional **Google Calendar** one-way sync for your class routine and dated tasks.
 
 ## Features
 
@@ -29,6 +39,7 @@ Edumate is built around calm, distraction-free monochrome design. All data lives
 * **Habits** — Flexible interval scheduling (`every N days`), streak tracking, 14-day & 30-day rolling consistency charts, and an interactive monthly calendar heatmap.
 * **Courses & Semesters** — Separate Theory and Lab courses with Due Topics, Assignments (`Not started` / `Working` / `Finished`), Exams, and read-only Semester Archiving.
 * **Weekly Routine Grid** — Horizontal-scrolling timetable supporting multi-slot labs and stacked overlapping classes (up to 2 per slot).
+* **Google Calendar Sync** — Optional one-way sync of your class routine and dated tasks to your primary Google Calendar via Google OAuth.
 * **Local Notifications & Backup** — Configurable reminders for daily task summaries, habits, classes, exams, and assignments, plus full local backup/restore.
 * **Light & Dark Themes** — Monochrome UI supporting System, Light, and Dark modes.
 
@@ -43,7 +54,7 @@ Edumate is built around calm, distraction-free monochrome design. All data lives
     <td align="center"><strong>Pomodoro</strong></td>
   </tr>
   <tr>
-    <td><img src="screenshots/Screenshot_2026-12-07-03-03-13-296_com.edumate.app.jpg" width="240" alt="Home Screen" /></td>
+    <td><img src="screenshots/home.jpg" width="240" alt="Home Screen" /></td>
     <td><img src="screenshots/Screenshot_2026-12-07-03-03-16-785_com.edumate.app.jpg" width="240" alt="Tasks Screen" /></td>
     <td><img src="screenshots/Screenshot_2026-12-07-03-03-24-633_com.edumate.app.jpg" width="240" alt="Pomodoro Screen" /></td>
   </tr>
@@ -65,7 +76,13 @@ Edumate is built around calm, distraction-free monochrome design. All data lives
   <tr>
     <td><img src="screenshots/Screenshot_2026-12-07-03-04-13-576_com.edumate.app.jpg" width="240" alt="Course Detail Screen" /></td>
     <td><img src="screenshots/Screenshot_2026-12-07-03-04-37-055_com.edumate.app.jpg" width="240" alt="Routine Screen" /></td>
-    <td><img src="screenshots/Screenshot_2026-12-07-03-05-06-451_com.edumate.app.jpg" width="240" alt="Settings Screen" /></td>
+    <td><img src="screenshots/settings.jpg" width="240" alt="Settings Screen" /></td>
+  </tr>
+  <tr>
+    <td align="center" colspan="3"><strong>Google Calendar Sync</strong></td>
+  </tr>
+  <tr>
+    <td align="center" colspan="3"><img src="screenshots/google-calendar.jpg" width="240" alt="Google Calendar Sync in Settings" /></td>
   </tr>
 </table>
 
@@ -79,6 +96,7 @@ Edumate is built around calm, distraction-free monochrome design. All data lives
 * **Database:** `expo-sqlite` + Drizzle ORM (`drizzle-orm`)
 * **Animations & Lists:** `react-native-reanimated`, `react-native-svg`, `@shopify/flash-list`
 * **Notifications & Media:** `expo-notifications`, `expo-audio`, `expo-haptics`, `expo-file-system`, `expo-sharing`, `expo-document-picker`
+* **Auth & Secure Storage:** `expo-auth-session`, `expo-web-browser`, `expo-secure-store` (for optional Google Calendar OAuth)
 
 ---
 
@@ -97,6 +115,8 @@ cd Edumate
 npm install
 npm run android
 ```
+
+> **Optional:** Set `EXPO_PUBLIC_GOOGLE_CLIENT_ID` in your build environment to enable Google Calendar OAuth sync.
 
 ### Verification
 
