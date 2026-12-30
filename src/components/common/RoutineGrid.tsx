@@ -18,22 +18,26 @@ function dayHasStackedEntries(dayEntries: RoutineEntryWithCourse[]): boolean {
   );
 }
 
+export type RoutineViewMode = 'vertical' | 'horizontal';
+
 interface RoutineGridProps {
   slots: RoutineSlot[];
   activeDays: number[];
   entries: RoutineEntryWithCourse[];
   readOnly?: boolean;
+  showCourseTitle?: boolean;
   onPressEmptyCell?: (dayOfWeek: number, slotIndex: number) => void;
   onPressEntry?: (entry: RoutineEntryWithCourse) => void;
   onPressStackedCell?: (entries: RoutineEntryWithCourse[]) => void;
 }
 
-/** Horizontal-scrolling timetable grid with fixed day column and time header (editable or readOnly). */
+/** Horizontal-scrolling weekly timetable grid with fixed day column and time header. */
 export function RoutineGrid({
   slots,
   activeDays,
   entries,
   readOnly = false,
+  showCourseTitle = false,
   onPressEmptyCell,
   onPressEntry,
   onPressStackedCell,
@@ -66,7 +70,6 @@ export function RoutineGrid({
           })}
         </View>
 
-        {/* Horizontal-scrolling slot columns */}
         <ScrollView horizontal showsHorizontalScrollIndicator={false}>
           <View style={{ width: totalWidth }}>
             {/* Fixed top time header */}
@@ -77,11 +80,13 @@ export function RoutineGrid({
                 <View
                   key={slot.index}
                   style={{ width: SLOT_WIDTH }}
-                  className="items-center justify-center border-r border-border last:border-r-0">
-                  <Text className="font-semibold text-xs text-foreground">
+                  className="items-center justify-center border-r border-border px-0.5 last:border-r-0">
+                  <Text className="font-semibold text-xs text-foreground" numberOfLines={1}>
                     {formatClockTime12(slot.startTime)}
                   </Text>
-                  <Text className="text-[10px] text-muted-foreground">{formatClockTime12(slot.endTime)}</Text>
+                  <Text className="text-[10px] text-muted-foreground" numberOfLines={1}>
+                    {formatClockTime12(slot.endTime)}
+                  </Text>
                 </View>
               ))}
             </View>
@@ -118,8 +123,12 @@ export function RoutineGrid({
                     const height = isStacked ? rowHeight / 2 - 3 : rowHeight - 6;
                     const left = entry.startSlot * SLOT_WIDTH + 3;
                     const width = entry.spanSlots * SLOT_WIDTH - 6;
-                    const primaryLabel = entry.courseCode?.trim() || entry.courseName;
-                    const secondaryLabel = entry.room || (entry.courseCode?.trim() ? entry.courseName : '');
+                    const primaryLabel = showCourseTitle
+                      ? entry.courseName
+                      : entry.courseCode?.trim() || entry.courseName;
+                    const secondaryLabel = showCourseTitle
+                      ? entry.room
+                      : entry.room || (entry.courseCode?.trim() ? entry.courseName : '');
 
                     return (
                       <Pressable
@@ -142,15 +151,11 @@ export function RoutineGrid({
                             : 'border border-border border-l-4 border-l-foreground bg-secondary',
                           !readOnly && 'active:opacity-80'
                         )}>
-                        <Text
-                          className="font-semibold text-[11px] text-foreground"
-                          numberOfLines={1}>
+                        <Text className="font-semibold text-[11px] text-foreground" numberOfLines={1}>
                           {primaryLabel}
                         </Text>
                         {secondaryLabel ? (
-                          <Text
-                            className="text-[10px] text-muted-foreground"
-                            numberOfLines={1}>
+                          <Text className="text-[10px] text-muted-foreground" numberOfLines={1}>
                             {secondaryLabel}
                           </Text>
                         ) : null}

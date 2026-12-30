@@ -202,6 +202,8 @@ erDiagram
 | `lab_span_slots` | `INTEGER` | `NOT NULL DEFAULT 3` | Theory-equivalent slots automatically taken by lab classes |
 | `start_time` | `TEXT` | `NOT NULL DEFAULT '08:00'` | Fixed `08:00` (`HH:MM`, 8:00 AM–6:00 PM window) |
 | `active_days` | `TEXT` | `NOT NULL DEFAULT '[0,1,2,3,4]'` | JSON array of weekday indices `0=Sun..6=Sat` (`PD-02`) |
+| `view_mode` | `TEXT` | `NOT NULL DEFAULT 'vertical'` | `'vertical'` \| `'horizontal'` |
+| `show_course_title` | `INTEGER` | `NOT NULL DEFAULT 0` | Boolean (`0`/`1`): show course title instead of code |
 | `updated_at` | `INTEGER` | `NOT NULL` | Epoch ms |
 
 ### 4. `routine_entries` (`src/db/schema/routine.ts`)

@@ -5,15 +5,24 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/ui/button';
 import { Icon } from '@/components/ui/icon';
+import { Separator } from '@/components/ui/separator';
 import { Text } from '@/components/ui/text';
 import { useSwipeLock } from '@/hooks/useSwipeLock';
 import { cn } from '@/lib/utils';
+
+export interface FormDialogSection {
+  key?: string;
+  title: string;
+  description?: string;
+  content: React.ReactNode;
+}
 
 interface FormDialogProps {
   open: boolean;
   onClose: () => void;
   title?: string;
-  children: React.ReactNode;
+  sections?: FormDialogSection[];
+  children?: React.ReactNode;
   className?: string;
 }
 
@@ -22,7 +31,14 @@ interface FormDialogProps {
  * Adjusts for the on-screen keyboard, locks tab swiping while open,
  * and closes on Android system back before screen navigation.
  */
-export function FormDialog({ open, onClose, title, children, className }: FormDialogProps) {
+export function FormDialog({
+  open,
+  onClose,
+  title,
+  sections,
+  children,
+  className,
+}: FormDialogProps) {
   const insets = useSafeAreaInsets();
   const { lockSwipe } = useSwipeLock();
 
@@ -75,7 +91,31 @@ export function FormDialog({ open, onClose, title, children, className }: FormDi
                 bounces={false}
                 className="shrink"
                 contentContainerClassName="p-4">
-                {children}
+                {sections && sections.length > 0 ? (
+                  <View className="gap-4">
+                    {sections.map((section, index) => (
+                      <React.Fragment key={section.key ?? section.title}>
+                        {index > 0 ? <Separator /> : null}
+                        <View className="gap-3">
+                          <View className="gap-0.5">
+                            <Text className="font-semibold text-xs uppercase tracking-wider text-muted-foreground">
+                              {section.title}
+                            </Text>
+                            {section.description ? (
+                              <Text variant="muted" className="text-xs">
+                                {section.description}
+                              </Text>
+                            ) : null}
+                          </View>
+                          {section.content}
+                        </View>
+                      </React.Fragment>
+                    ))}
+                    {children}
+                  </View>
+                ) : (
+                  children
+                )}
               </ScrollView>
             </View>
           </View>

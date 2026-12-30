@@ -73,12 +73,12 @@ export function RoutineCourseSelector({
 
 /** Compact inline course creator shown inside RoutineEntryModal. */
 export function QuickCoursePrompt({
-  description = 'Add a course to this semester first before scheduling a class.',
+  description,
   onCancel,
   onCreateCourse,
   onCreated,
 }: {
-  description?: string;
+  description: string;
   onCancel: () => void;
   onCreateCourse: (input: Omit<CreateCourseInput, 'semesterId'>) => CourseRecord | null;
   onCreated: (course: CourseRecord) => void;

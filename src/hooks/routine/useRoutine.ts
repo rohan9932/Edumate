@@ -12,6 +12,7 @@ import {
 import {
   createRoutineEntry,
   deleteRoutineEntry,
+  importParsedRoutine,
   routineEntriesWithCoursesQuery,
   routineSettingsBySemesterQuery,
   saveRoutineSettings,
@@ -23,6 +24,7 @@ import {
 } from '@/db/repositories/routine';
 import { useCachedLiveQuery } from '@/hooks/useCachedLiveQuery';
 import { buildRoutineSlots, DEFAULT_ACTIVE_DAYS, parseActiveDays } from '@/lib/routine';
+import type { ParsedRoutine } from '@/lib/routineFormat';
 import { requestCalendarSync } from '@/services/googleCalendar';
 import { triggerLightHaptic } from '@/services/haptics';
 import { requestReconcile } from '@/services/notifications';
@@ -146,6 +148,17 @@ export function useRoutine() {
     [activeSemester]
   );
 
+  const importRoutine = React.useCallback(
+    (parsed: ParsedRoutine) => {
+      if (!activeSemester) return;
+      importParsedRoutine(activeSemester.id, parsed);
+      void triggerLightHaptic();
+      requestReconcile();
+      requestCalendarSync();
+    },
+    [activeSemester]
+  );
+
   return {
     activeSemester,
     error: semesterError ?? settingsError,
@@ -157,6 +170,7 @@ export function useRoutine() {
     entries,
     startSemesterAndSaveSettings,
     saveSettings,
+    importRoutine,
     addEntry,
     editEntry,
     removeEntry,

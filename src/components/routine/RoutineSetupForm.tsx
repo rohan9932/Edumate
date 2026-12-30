@@ -21,8 +21,8 @@ interface RoutineSetupFormProps {
   hasSemester: boolean;
   initialSettings?: RoutineSettingsRecord | null;
   existingEntries?: RoutineEntryWithCourse[];
-  submitLabel?: string;
-  onCancel?: () => void;
+  hideActions?: boolean;
+  submitRef?: React.MutableRefObject<(() => void) | null>;
   onSave: (payload: {
     semesterName?: string;
     slotCount: number;
@@ -39,8 +39,8 @@ export function RoutineSetupForm({
   hasSemester,
   initialSettings,
   existingEntries = [],
-  submitLabel = 'Save routine',
-  onCancel,
+  hideActions = false,
+  submitRef,
   onSave,
 }: RoutineSetupFormProps) {
   const [semesterName, setSemesterName] = React.useState('');
@@ -124,6 +124,14 @@ export function RoutineSetupForm({
     });
   };
 
+  React.useEffect(() => {
+    if (!submitRef) return;
+    submitRef.current = handleSubmit;
+    return () => {
+      submitRef.current = null;
+    };
+  });
+
   return (
     <View className="gap-4">
       {!hasSemester ? (
@@ -203,16 +211,13 @@ export function RoutineSetupForm({
 
       {error ? <Text className="text-xs text-destructive">{error}</Text> : null}
 
-      <View className="flex-row justify-end gap-2 pt-1">
-        {onCancel ? (
-          <Button variant="ghost" size="sm" onPress={onCancel}>
-            <Text>Cancel</Text>
+      {!hideActions ? (
+        <View className="flex-row justify-end gap-2 pt-1">
+          <Button size="sm" onPress={handleSubmit}>
+            <Text>Save routine</Text>
           </Button>
-        ) : null}
-        <Button size="sm" onPress={handleSubmit}>
-          <Text>{submitLabel}</Text>
-        </Button>
-      </View>
+        </View>
+      ) : null}
 
       <ConfirmModal
         open={pendingPrune !== null}

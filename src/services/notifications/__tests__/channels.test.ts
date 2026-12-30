@@ -33,6 +33,9 @@ test('registers a custom Pomodoro channel and leaves other channels on the defau
         expect(options).not.toHaveProperty('sound');
         expect(options).not.toHaveProperty('audioAttributes');
       }
+      if (id === 'daily_summary') {
+        expect(options).not.toHaveProperty('vibrationPattern');
+      }
     }
     expect(calls.some(([id]) => id === 'pomodoro_alert_v6')).toBe(true);
   } finally {

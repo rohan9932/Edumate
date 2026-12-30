@@ -103,12 +103,12 @@ export async function registerNotificationChannels(): Promise<void> {
           }
         : {}),
       enableVibrate: channel.enableVibrate,
-      vibrationPattern:
-        channel.id === 'pomodoro'
-          ? [0, 400, 200, 400]
-          : channel.enableVibrate
-            ? [0, 200, 150, 200]
-            : undefined,
+      ...(channel.enableVibrate
+        ? {
+            vibrationPattern:
+              channel.id === 'pomodoro' ? [0, 400, 200, 400] : [0, 200, 150, 200],
+          }
+        : {}),
     });
   }
 }

@@ -13,6 +13,10 @@ export const routineSettings = sqliteTable('routine_settings', {
   labSpanSlots: integer('lab_span_slots').notNull().default(3),
   startTime: text('start_time').notNull().default('08:00'),
   activeDays: text('active_days').notNull().default('[0,1,2,3,4]'),
+  viewMode: text('view_mode', { enum: ['vertical', 'horizontal'] })
+    .notNull()
+    .default('vertical'),
+  showCourseTitle: integer('show_course_title', { mode: 'boolean' }).notNull().default(false),
   updatedAt: integer('updated_at').notNull(),
 });
 

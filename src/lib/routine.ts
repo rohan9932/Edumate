@@ -4,8 +4,7 @@ export const DAY_NAMES_SHORT = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
 export const DEFAULT_ACTIVE_DAYS: readonly number[] = [0, 1, 2, 3, 4];
 export const MAX_STACKED_ENTRIES = 2;
 export const ROUTINE_START_TIME = '08:00';
-export const ROUTINE_END_TIME = '18:00';
-export const ROUTINE_WINDOW_MINUTES = 600;
+const ROUTINE_WINDOW_MINUTES = 600;
 export const DEFAULT_LAB_SPAN_SLOTS = 3;
 
 /** Computes how many slots fit in the fixed 8:00 AM – 6:00 PM (600 min) window. */
@@ -31,7 +30,6 @@ export interface RoutineSlot {
   index: number;
   startTime: string;
   endTime: string;
-  label: string;
 }
 
 export interface RoutineEntrySpan {
@@ -81,7 +79,6 @@ export function buildRoutineSlots(
       index: i,
       startTime: slotStart,
       endTime: slotEnd,
-      label: slotStart,
     });
   }
   return slots;
@@ -155,3 +152,4 @@ export function findOutOfBoundsEntryIds(
     )
     .map((entry) => entry.id);
 }
+

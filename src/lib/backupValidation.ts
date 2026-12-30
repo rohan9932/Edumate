@@ -7,6 +7,7 @@ const ENUMS: Record<string, readonly string[]> = {
   'pomodoro_state.phase': ['focus', 'short_break', 'long_break'],
   'pomodoro_state.status': ['idle', 'running', 'paused', 'waiting_next'],
   'settings.theme': ['light', 'dark', 'system'],
+  'routine_settings.view_mode': ['vertical', 'horizontal'],
   'notifications.type': ['daily_summary', 'habit', 'exam', 'assignment', 'class', 'pomodoro'],
 };
 const TIMES = new Set(['start_time', 'reminder_time', 'daily_summary_time', 'exam_alert_time', 'assignment_alert_time']);

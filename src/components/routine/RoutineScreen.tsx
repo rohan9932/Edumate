@@ -5,12 +5,16 @@ import { ScrollView, View } from 'react-native';
 
 import { FormDialog } from '@/components/common/FormDialog';
 import { PageSkeleton } from '@/components/common/PageSkeleton';
-import { RoutineGrid } from '@/components/common/RoutineGrid';
+import { RoutineGrid, type RoutineViewMode } from '@/components/common/RoutineGrid';
 import { ScreenShell } from '@/components/layout/ScreenShell';
 import { TopBar } from '@/components/layout/TopBar';
+import { RoutineDailyView } from '@/components/routine/RoutineDailyView';
 import { StackedEntriesModal } from '@/components/routine/RoutineEntryHelpers';
 import { RoutineEntryModal } from '@/components/routine/RoutineEntryModal';
+import { RoutineImportExport } from '@/components/routine/RoutineImportExport';
+import { RoutineImportModal } from '@/components/routine/RoutineImportModal';
 import { RoutineSetupForm } from '@/components/routine/RoutineSetupForm';
+import { RoutineViewSettings } from '@/components/routine/RoutineViewSettings';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Icon } from '@/components/ui/icon';
@@ -26,7 +30,7 @@ function goBackOrHome() {
   router.replace('/');
 }
 
-/** Secondary Routine screen: first-visit setup wizard or editable horizontal-scroll grid. */
+/** Secondary Routine screen: first-visit setup wizard, weekly grid, or daily timeline. */
 export function RoutineScreen() {
   const {
     activeSemester,
@@ -39,6 +43,7 @@ export function RoutineScreen() {
     entries,
     startSemesterAndSaveSettings,
     saveSettings,
+    importRoutine,
     addEntry,
     editEntry,
     removeEntry,
@@ -46,6 +51,19 @@ export function RoutineScreen() {
   } = useRoutine();
 
   const [settingsOpen, setSettingsOpen] = React.useState(false);
+  const viewMode: RoutineViewMode = settings?.viewMode ?? 'vertical';
+  const showCourseTitle = settings?.showCourseTitle ?? false;
+  const [draftViewMode, setDraftViewMode] = React.useState<RoutineViewMode>('vertical');
+  const [draftShowCourseTitle, setDraftShowCourseTitle] = React.useState(false);
+  const [importModalOpen, setImportModalOpen] = React.useState(false);
+  const setupSubmitRef = React.useRef<(() => void) | null>(null);
+  const importTimerRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  React.useEffect(() => {
+    return () => {
+      if (importTimerRef.current) clearTimeout(importTimerRef.current);
+    };
+  }, []);
   const [entryModal, setEntryModal] = React.useState<{
     open: boolean;
     entry: RoutineEntryWithCourse | null;
@@ -59,9 +77,13 @@ export function RoutineScreen() {
       variant="ghost"
       size="sm"
       className="h-8 px-2"
-      onPress={() => setSettingsOpen(true)}>
+      onPress={() => {
+        setDraftViewMode(viewMode);
+        setDraftShowCourseTitle(showCourseTitle);
+        setSettingsOpen(true);
+      }}>
       <Icon as={SlidersHorizontal} size={14} className="text-foreground" />
-      <Text className="text-xs">Slots</Text>
+      <Text className="text-xs">Settings</Text>
     </Button>
   ) : null;
 
@@ -103,6 +125,15 @@ export function RoutineScreen() {
             </CardContent>
           </Card>
         </ScrollView>
+      ) : viewMode === 'horizontal' ? (
+        <RoutineDailyView
+          slots={slots}
+          activeDays={activeDays}
+          entries={entries}
+          showCourseTitle={showCourseTitle}
+          onPressEmptyCell={(day, slot) => setEntryModal({ open: true, entry: null, day, slot })}
+          onPressEntry={(entry) => setEntryModal({ open: true, entry })}
+        />
       ) : (
         <View className="flex-1">
           <ScrollView
@@ -112,6 +143,7 @@ export function RoutineScreen() {
               slots={slots}
               activeDays={activeDays}
               entries={entries}
+              showCourseTitle={showCourseTitle}
               onPressEmptyCell={(day, slot) =>
                 setEntryModal({ open: true, entry: null, day, slot })
               }
@@ -125,21 +157,76 @@ export function RoutineScreen() {
       <FormDialog
         open={settingsOpen}
         onClose={() => setSettingsOpen(false)}
-        title="Slot Settings">
+        title="Settings"
+        sections={
+          settingsOpen && settings
+            ? [
+                {
+                  key: 'slot-settings',
+                  title: 'Slot Settings',
+                  content: (
+                    <RoutineSetupForm
+                      hasSemester
+                      initialSettings={settings}
+                      existingEntries={entries}
+                      hideActions
+                      submitRef={setupSubmitRef}
+                      onSave={(payload) => {
+                        saveSettings({
+                          ...payload,
+                          viewMode: draftViewMode,
+                          showCourseTitle: draftShowCourseTitle,
+                        });
+                        setSettingsOpen(false);
+                      }}
+                    />
+                  ),
+                },
+                {
+                  key: 'routine-view-settings',
+                  title: 'Routine View Settings',
+                  content: (
+                    <RoutineViewSettings
+                      viewMode={draftViewMode}
+                      onChangeViewMode={setDraftViewMode}
+                      showCourseTitle={draftShowCourseTitle}
+                      onToggleShowCourseTitle={setDraftShowCourseTitle}
+                    />
+                  ),
+                },
+                {
+                  key: 'routine-import-export',
+                  title: 'Import',
+                  content: (
+                    <RoutineImportExport
+                      onImport={() => {
+                        setSettingsOpen(false);
+                        if (importTimerRef.current) clearTimeout(importTimerRef.current);
+                        importTimerRef.current = setTimeout(() => setImportModalOpen(true), 80);
+                      }}
+                    />
+                  ),
+                },
+              ]
+            : undefined
+        }>
         {settingsOpen && settings ? (
-          <RoutineSetupForm
-            hasSemester
-            initialSettings={settings}
-            existingEntries={entries}
-            submitLabel="Save settings"
-            onCancel={() => setSettingsOpen(false)}
-            onSave={(payload) => {
-              saveSettings(payload);
-              setSettingsOpen(false);
-            }}
-          />
+          <View className="flex-row justify-end gap-2 pt-1">
+            <Button variant="ghost" size="sm" onPress={() => setSettingsOpen(false)}>
+              <Text>Cancel</Text>
+            </Button>
+            <Button size="sm" onPress={() => setupSubmitRef.current?.()}>
+              <Text>Save settings</Text>
+            </Button>
+          </View>
         ) : null}
       </FormDialog>
+
+      <RoutineImportModal
+        open={importModalOpen}
+        onClose={() => setImportModalOpen(false)}
+        onImport={importRoutine}
+      />
 
       <RoutineEntryModal
         open={entryModal.open}
